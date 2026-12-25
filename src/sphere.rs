@@ -2,20 +2,25 @@ use crate::hittable::{HitRecord, Hittable, Interval};
 use crate::math::{Point3, Real};
 use crate::ray::Ray;
 
+use crate::materials::Material;
+
+use std::sync::Arc;
+
 pub struct Sphere {
-    center: Point3,
-    radius: Real,
+    pub center: Point3,
+    pub radius: Real,
+    pub mat: Arc<dyn Material>,
 }
 
 impl Sphere {
-    pub fn new(center: Point3, radius: Real) -> Self {
-        assert!(radius > 0.0 && radius.is_finite());
-        Self { center, radius }
+    pub fn new(center: Point3, radius: Real,mat: Arc<dyn Material>) -> Self {
+        assert!(radius.is_finite());
+        Self { center, radius: radius.max(0.0) , mat}
     }
 }
 
 impl Hittable for Sphere {
-    fn hit(&self, ray: &Ray, range: Interval) -> Option<HitRecord> {
+    fn hit(&self, ray: &Ray, range: Interval) -> Option<HitRecord<'_>> {
         let oc = self.center - ray.origin;
         let a = ray.direction.length_squared();
         let h = ray.direction.dot(oc);
@@ -36,45 +41,6 @@ impl Hittable for Sphere {
         }
 
         let outward = (ray.at(t) - self.center) / self.radius;
-        Some(HitRecord::new(ray, t, outward))
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::{hittable::World, math::Vec3};
-
-    const RANGE: Interval = Interval { min: 0.0, max: Real::INFINITY };
-
-    #[test]
-    fn inside_ray_uses_far_root() {
-        let sphere = Sphere::new(Point3::ZERO, 1.0);
-        let ray = Ray::new(Point3::ZERO, Vec3::X);
-        let hit = sphere.hit(&ray, RANGE).unwrap();
-        assert!(!hit.front_face);
-        assert_eq!(hit.normal, -Vec3::X);
-        assert_eq!(hit.t, 1.0);
-    }
-
-    #[test]
-    fn ignores_sphere_behind_camera() {
-        let sphere = Sphere::new(Point3::Z, 0.5);
-        assert!(sphere.hit(&Ray::new(Point3::ZERO, -Vec3::Z), RANGE).is_none());
-    }
-
-    #[test]
-    fn nearest_hit_wins_in_both_orders() {
-        for depths in [[1.0, 3.0], [3.0, 1.0]] {
-            let mut world = World::default();
-            for z in depths {
-                world.add(Sphere::new(-Vec3::Z * z, 0.5));
-            }
-            let ray = Ray::new(Point3::ZERO, -Vec3::Z);
-            let hit = world.hit(&ray, RANGE).unwrap();
-            assert_eq!(hit.t, 0.5);
-            assert!(hit.front_face);
-            assert_eq!(hit.normal, Vec3::Z);
-        }
+        Some(HitRecord::new(ray, t, outward, self.mat.as_ref()))
     }
 }

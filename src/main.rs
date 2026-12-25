@@ -1,38 +1,50 @@
-use std::io;
 mod camera;
 mod color;
-pub mod hittable;
+mod hittable;
+mod materials;
 mod math;
+mod parser;
 mod ray;
+mod sampling;
 mod sphere;
 
-use camera::{Camera, Mode};
-use hittable::World;
-use math::Point3;
-use sphere::Sphere;
+
+use crate::parser::load_scene;
+
+use std::env;
+use std::error::Error;
+use std::time::Instant;
 
 
-fn main() -> io::Result<()> {
-     let arg = std::env::args().nth(1);
-    let mode = match arg.as_deref() {
-        Some("normals") => Mode::Normals,
-        Some("hemisphere") => Mode::Hemisphere,
-        Some("lambertian") | None => Mode::Lambertian,
-        _ => return Err(io::Error::new(io::ErrorKind::InvalidInput,
-            "Choose normals, hemisphere or lambertian")),
-    };
+fn main() -> Result<(), Box<dyn Error>> {
+    // Parse command-line arguments
+    let mut args = env::args().skip(1);
 
-    let mut world = World::default();
-    world.add(Sphere::new(Point3::new(0.0, 0.0, -1.0), 0.5));
-    world.add(Sphere::new(Point3::new(0.0, -100.5, -1.0), 100.0));
+    // Scene file
+    let scene_path = args.next().ok_or(
+        "Usage: cargo run --release -- <scene.json> [output.ppm]"
+    )?;
 
-    let camera = Camera {
-        aspect_ratio: 16.0 / 9.0,
-        image_width: 400,
-        samples_per_pixel: 100,
-        max_depth: 50,
-        mode,
-    };
-    let path = format!("{}.ppm", arg.as_deref().unwrap_or("lambertian"));
-    camera.render(&world, &path)
+    // Optional output file
+    let output_path = args.next()
+        .unwrap_or_else(|| String::from("image.ppm"));
+
+    // Load scene
+    println!("Loading scene: {scene_path}");
+
+    let scene = load_scene(&scene_path)?;
+
+    // Start timer
+    let start = Instant::now();
+
+    // Render
+    scene.camera.render(&scene.world, &output_path)?;
+
+    // Print render statistics
+    let elapsed = start.elapsed();
+
+    println!("Output: {output_path}");
+    println!("Render time: {:.3} seconds", elapsed.as_secs_f64());
+
+    Ok(())
 }

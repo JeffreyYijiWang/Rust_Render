@@ -1,21 +1,25 @@
 use crate::math::{Point3, Real, Vec3};
 use crate::ray::Ray;
+use crate::materials::Material;
 
-#[derive(Debug, Clone, Copy)]
-pub struct HitRecord {
+
+#[derive(Debug, Clone)]
+pub struct HitRecord<'a> {
     pub p: Point3,
     pub normal: Vec3,
     pub t: Real,
+    pub mat: &'a dyn Material,
     pub front_face: bool,
 }
 
-impl HitRecord {
-    pub fn new(ray: &Ray, t: Real, outward: Vec3) -> Self {
+impl<'a> HitRecord<'a>{
+    pub fn new(ray: &Ray, t: Real, outward: Vec3,  mat: &'a dyn Material,) -> Self {
         let front_face = ray.direction.dot(outward) < 0.0;
         Self {
             p: ray.at(t),
             normal: if front_face { outward } else { -outward },
             t,
+            mat, 
             front_face,
         }
     }
@@ -33,8 +37,8 @@ impl Interval {
     }
 }
 
-pub trait Hittable {
-    fn hit(&self, ray: &Ray, range: Interval) -> Option<HitRecord>;
+pub trait Hittable : Send + Sync {
+    fn hit(&self, ray: &Ray, range: Interval) -> Option<HitRecord<'_>>;
 }
 
 // The whole scene can be intersected just like a single sphere.
