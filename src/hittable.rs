@@ -1,10 +1,10 @@
+use crate::materials::Material;
 use crate::math::{Point3, Real, Vec3};
 use crate::ray::Ray;
-use crate::materials::Material;
-
 
 #[derive(Debug, Clone)]
 pub struct HitRecord<'a> {
+    pub uv: (Real, Real),
     pub p: Point3,
     pub normal: Vec3,
     pub t: Real,
@@ -12,14 +12,15 @@ pub struct HitRecord<'a> {
     pub front_face: bool,
 }
 
-impl<'a> HitRecord<'a>{
-    pub fn new(ray: &Ray, t: Real, outward: Vec3,  mat: &'a dyn Material,) -> Self {
+impl<'a> HitRecord<'a> {
+    pub fn new(ray: &Ray, t: Real, outward: Vec3, mat: &'a dyn Material) -> Self {
         let front_face = ray.direction.dot(outward) < 0.0;
         Self {
+            uv: (0.0, 0.0),
             p: ray.at(t),
             normal: if front_face { outward } else { -outward },
             t,
-            mat, 
+            mat,
             front_face,
         }
     }
@@ -37,31 +38,15 @@ impl Interval {
     }
 }
 
-pub trait Hittable : Send + Sync {
-    fn hit(&self, ray: &Ray, range: Interval) -> Option<HitRecord<'_>>;
-}
-
-// The whole scene can be intersected just like a single sphere.
-#[derive(Default)]
-pub struct World {
-    objects: Vec<Box<dyn Hittable>>,
-}
-
-impl World {
-    pub fn add(&mut self, object: impl Hittable + 'static) {
-        self.objects.push(Box::new(object));
+pub trait Hittable: Send + Sync {
+    fn occluded(&self, r: &Ray, range: Interval, rng: &mut rand::rngs::StdRng) -> bool {
+        self.hit(r, range, rng).is_some()
     }
-}
-
-impl Hittable for World {
-    fn hit(&self, ray: &Ray, mut range: Interval) -> Option<HitRecord> {
-        let mut nearest = None;
-        for object in &self.objects {
-            if let Some(hit) = object.hit(ray, range) {
-                range.max = hit.t;
-                nearest = Some(hit);
-            }
-        }
-        nearest
-    }
+    fn bounds(&self) -> crate::bvh::Bounds;
+    fn hit(
+        &self,
+        ray: &Ray,
+        range: Interval,
+        rng: &mut rand::rngs::StdRng,
+    ) -> Option<HitRecord<'_>>;
 }

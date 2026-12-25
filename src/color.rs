@@ -14,10 +14,7 @@ fn linear_to_gamma(linear_component: Real) -> Real {
         0.0
     }
 }
-pub fn write_color(
-    out: &mut impl Write,
-    pixel: Color,
-) -> io::Result<()> {
+pub fn write_color(out: &mut impl Write, pixel: Color) -> io::Result<()> {
     // Apply gamma correction
     let r = linear_to_gamma(pixel.x);
     let g = linear_to_gamma(pixel.y);
@@ -30,4 +27,3 @@ pub fn write_color(
 
     writeln!(out, "{rbyte} {gbyte} {bbyte}")
 }
-

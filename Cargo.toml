@@ -3,10 +3,41 @@ name = "Render"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = []
+gpu = ["dep:wgpu","dep:pollster","dep:bytemuck"]
+vulkan = ["dep:ash","dep:bytemuck"]
+viewer = ["dep:winit","dep:pixels"]
+preview = ["preview-pixels"]
+preview-pixels = ["viewer","dep:pixels"]
+preview-minifb = ["viewer","dep:minifb"]
+vulkan-rt = ["vulkan"]
+
 [dependencies]
+clap = {version="4.5",features=["derive"]}
+crossbeam-channel = "0.5"
+ctrlc = "3"
+wgpu = {version="27",optional=true}
+pollster = {version="0.4",optional=true}
+ash = {version="0.38",optional=true}
+bytemuck = {version="1",features=["derive"],optional=true}
+winit = {version="0.30",optional=true}
+pixels = {version="0.16",optional=true}
+minifb = {version="0.29",optional=true}
 glam = "0.34.4"
-image = "0.25.10"
+image = { version="0.25.10", default-features=false, features=["png","jpeg","pnm"] }
 rand = "0.10.5"
 rayon = "1.12.0"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
+
+[profile.profiling]
+inherits = "release"
+debug = 1
+
+[lib]
+name="render"
+
+[[bench]]
+name="kernels"
+harness=false
