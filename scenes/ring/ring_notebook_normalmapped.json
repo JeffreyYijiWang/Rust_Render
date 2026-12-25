@@ -1,0 +1,143 @@
+{
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "camera": {
+    "aspect_ratio": 1.3333333333333333,
+    "clip": [
+      0.0001,
+      1000000.0
+    ],
+    "image_height": 375,
+    "image_width": 500,
+    "lookat": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lookfrom": [
+      0.0,
+      40.0,
+      40.0
+    ],
+    "max_depth": 12,
+    "samples_per_pixel": 4,
+    "vfov": 21.18351301481158,
+    "vup": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "materials": {
+    "shape_0": {
+      "emission": [
+        70000.0,
+        70000.0,
+        70000.0
+      ],
+      "one_sided": true,
+      "type": "diffuse_light"
+    },
+    "shape_1": {
+      "albedo": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fuzz": 0.0,
+      "type": "metal"
+    },
+    "shape_2": {
+      "albedo": [
+        0.1,
+        0.1,
+        0.14
+      ],
+      "type": "lambertian"
+    }
+  },
+  "mitsuba": {
+    "defaults": {},
+    "far": 1000000.0,
+    "filter": "gaussian",
+    "integrator": "path",
+    "near": 0.0001,
+    "roles": {
+      "caustic_caster_single": 1,
+      "caustic_emitter_single": 0
+    },
+    "sampler": "independent"
+  },
+  "objects": [
+    {
+      "caustic_emitter_single": true,
+      "material": "shape_0",
+      "q": [
+        -12.1,
+        10.0,
+        7.9
+      ],
+      "type": "quad",
+      "u": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        1.2246467991473533e-17,
+        0.2
+      ]
+    },
+    {
+      "caustic_caster_single": true,
+      "material": "shape_1",
+      "normal_map": "input/textures/normalmap_gaussian.exr",
+      "p0": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "p1": [
+        1.5743755774683975e-16,
+        4.0,
+        -1.876267750540546e-16
+      ],
+      "radius": 10.0,
+      "seam": [
+        -0.7660444431189779,
+        0.0,
+        -0.6427876096865396
+      ],
+      "type": "cylinder"
+    },
+    {
+      "material": "shape_2",
+      "q": [
+        -100.0,
+        -6.123233995736766e-15,
+        100.0
+      ],
+      "type": "quad",
+      "u": [
+        200.0,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        1.2246467991473532e-14,
+        -200.0
+      ]
+    }
+  ],
+  "renderer": {
+    "acceleration": "sah",
+    "integrator": "path",
+    "roulette": 5,
+    "seed": 42
+  }
+}

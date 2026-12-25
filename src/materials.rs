@@ -15,6 +15,12 @@ pub struct ScatterRecord {
 
 // Material interface
 pub trait Material: Send + Sync + std::fmt::Debug {
+    fn wax(&self) -> Option<&crate::diffusion::Wax> {
+        None
+    }
+    fn surface(&self, _h: &HitRecord) -> Option<crate::brdf::Surface> {
+        None
+    }
     fn continuous(&self, _h: &HitRecord) -> Option<(Density, Color)> {
         None
     }
@@ -44,6 +50,19 @@ impl Lambertian {
 }
 
 impl Material for Lambertian {
+    fn surface(&self, h: &HitRecord) -> Option<crate::brdf::Surface> {
+        use crate::brdf::*;
+        Some(Surface::new(
+            Model::Lambertian,
+            Params {
+                base_color: self.albedo.value(h).into(),
+                ..Default::default()
+            },
+            h.normal,
+            h.front_face,
+        ))
+    }
+
     fn continuous(&self, h: &HitRecord) -> Option<(Density, Color)> {
         Some((Density::Cosine(h.normal), self.albedo.value(h)))
     }

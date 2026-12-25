@@ -1,0 +1,10 @@
+HDR (256, 512, 3) 0.0519244 132.6557 direct error 0.0
+metric rows 1344 nonfinite 0
+total valid 2708830 max [0. 0. 0.] relative 0.0
+diffuse valid 2708830 max [0. 0. 0.] relative 0.0
+sheen valid 2708830 max [0. 0. 0.] relative 0.0
+primary valid 2708830 max [0. 0. 0.] relative 0.0
+coat valid 2708830 max [0. 0. 0.] relative 0.0
+D valid 2708830 max [0. 0. 0.] relative 0.0
+F valid 2708830 max [0. 0. 0.] relative 0.0
+visibility valid 2708830 max [0. 0. 0.] relative 0.0

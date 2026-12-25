@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Material lab · Rust Render</title>
+<style>
+*{box-sizing:border-box}body{background:#11161d;color:#ecf1f4;font:15px system-ui;margin:3rem auto;padding:0 24px;max-width:850px}
+h1{font-weight:550;font-size:32px;letter-spacing:-1.3px}h1 small{color:#8fc7bb;font-size:13px;letter-spacing:2px}
+button,select{background:#24313f;color:inherit;border:1px solid #45505b;padding:10px 15px;border-radius:6px}button:hover{background:#365269;cursor:pointer}
+#save{background:#a9e1d0;color:#142c30}header,section{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+main{border:1px solid #304050;padding:22px;margin-top:22px;border-radius:12px;background:#18212c}
+label{display:grid;grid-template-columns:185px 1fr 65px;align-items:center;padding:10px;border-bottom:1px solid #293947}
+input{accent-color:#9bd8c6;width:100%}output{color:#9bd8c6;text-align:right;font-variant-numeric:tabular-nums}p{color:#b9c5cf;line-height:1.6}#note{color:#e5c587}select{max-width:250px}input[type=color]{border:0;background:none;height:40px}button:disabled{opacity:.45}
+</style>
+<h1><small>RUST RENDER &nbsp; / &nbsp; 25</small><br>Material lab</h1>
+<p>Run the scene with <code>--interactive --watch</code>. Open its JSON here in Edge or Chrome. Save applies changes to the watched scene. Duplicate first to edit only the selected object.</p>
+<header><button id="openScene">Open scene</button><button id="copy" disabled>Duplicate for object</button><button id="save" disabled>Save scene</button><button id="saveAs" disabled>Save a copy</button></header>
+<p id="note" role="status">No scene selected.</p>
+<section><select aria-label="Object" id="objects"></select><select aria-label="Material" id="materials"></select><select aria-label="Model" id="model"></select><select aria-label="Preset" id="preset"></select></section>
+<main id="fields">Select a sphere, quad or other top-level shape with a named material.</main>
+<script>
+const presets={"matte-plastic":{"type":"disney","base_color":[0.3,0.08,0.02],"roughness":0.78,"metallic":0},"glossy-plastic":{"type":"disney","base_color":[0.16,0.33,0.5],"roughness":0.2,"metallic":0},"polished-gold":{"type":"disney","base_color":[1,0.71,0.29],"roughness":0.14,"metallic":1},"rough-gold":{"type":"disney","base_color":[1,0.71,0.29],"roughness":0.52,"metallic":1},"copper":{"type":"disney","base_color":[0.95,0.64,0.54],"roughness":0.23,"metallic":1},"silver":{"type":"disney","base_color":[0.97,0.96,0.91],"roughness":0.15,"metallic":1},"brushed-aluminum":{"type":"disney","base_color":[0.91,0.92,0.92],"roughness":0.36,"metallic":1,"anisotropic":0.85},"ceramic":{"type":"disney","base_color":[0.85,0.8,0.72],"roughness":0.21,"metallic":0,"clearcoat":0.5},"automotive-paint":{"type":"disney","base_color":[0.015,0.08,0.54],"roughness":0.26,"metallic":0.22,"clearcoat":1,"clearcoat_gloss":0.9},"velvet":{"type":"disney","base_color":[0.35,0.012,0.045],"roughness":0.83,"metallic":0,"sheen":1,"sheen_tint":0.65},"rubber":{"type":"disney","base_color":[0.025,0.026,0.03],"roughness":0.82,"metallic":0},"glass":{"type":"disney_bsdf","base_color":[1,1,1],"roughness":0.025,"metallic":0,"ior":1.5,"specular_transmission":1},"rough-glass":{"type":"disney_bsdf","base_color":[0.95,1,0.99],"roughness":0.28,"metallic":0,"ior":1.5,"specular_transmission":1},"water":{"type":"disney_bsdf","base_color":[0.86,0.98,1],"roughness":0.06,"metallic":0,"ior":1.333,"specular_transmission":1},"diamond":{"type":"disney_bsdf","base_color":[1,1,1],"roughness":0.035,"metallic":0,"ior":2.417,"specular_transmission":1}};
+const $=k=>document.getElementById(k), note=t=>$("note").textContent=t;
+let scene,file,stamp;
+function option(target,text,value=text){$(target).add(new Option(text,value))}
+for(const k of ["lambertian","phong","blinn_phong","pbr","disney","disney_bsdf"])option("model",k);
+option("preset","Apply preset…","");for(const k of Object.keys(presets))option("preset",k);
+const shape=()=>scene.objects[+$("objects").value],mat=()=>scene.materials[shape().material];
+function fill(){
+ $("objects").replaceChildren();$("materials").replaceChildren();
+ scene.objects.forEach((o,i)=>{if(o.material)option("objects",i+" · "+o.type+" / "+o.material,i)});
+ for(const k of Object.keys(scene.materials))option("materials",k);
+ if(!$("objects").length)throw Error("This editor requires top-level shapes.");
+}
+function show(){
+ const m=mat(),type=m.type;
+ $("fields").replaceChildren();$("materials").value=shape().material;$("model").value=type;
+ note(shape().material+" · "+scene.objects.filter(o=>o.material===shape().material).length+" top-level uses. Edits are shared until duplicated.");
+ function field(key,start=0,lo=0,hi=1,step=.01){
+ const val=m[key]??start, label=document.createElement("label"),input=document.createElement("input"),out=document.createElement("output");
+ label.append(key.replaceAll("_"," "),input,out);$("fields").append(label);
+ if(m[key+"_map"]||typeof val==="string"||typeof val==="object"&&!Array.isArray(val)){label.textContent=key+" · mapped";return}
+ if(Array.isArray(val)){
+ input.type="color";input.value="#"+val.map(x=>Math.round(255*Math.min(1,Math.max(x,0))**(1/2.2)).toString(16).padStart(2,"0")).join("");
+ input.oninput=()=>m[key]=input.value.slice(1).match(/../g).map(h=>(parseInt(h,16)/255)**2.2);
+ }else if(typeof val==="boolean"){
+ input.type="checkbox";input.checked=val;input.onchange=()=>m[key]=input.checked
+ }else{
+ Object.assign(input,{type:"range",min:lo,max:hi,step,value:val});out.value=val;
+ input.oninput=()=>{out.value=input.value;m[key]=+input.value}
+ }}
+ if(type==="diffuse_light"){field("emission",[1,1,1]);return}
+ if(type==="lambertian"||type==="metal"){if(!m.texture)field("albedo",[.5,.5,.5]);if(type==="metal")field("fuzz");return}
+ if(type==="dielectric"){field("refractive_index",1.5,1,3);return}
+ field(m.diffuse?"diffuse":m.albedo?"albedo":"base_color",[.6,.6,.6]);
+ if(type.includes("phong")){field("shininess",32,1,1024,1);field("specular",[.2,.2,.2]);field("normalized",true);for(const k of ["ka","kd","ks"])field(k,k==="ka"?0:1)}
+ else{
+ field("roughness",.5);field("metallic");field("anisotropic");field("tangent_rotation",0,-180,180,1);
+ if(type!=="disney_bsdf")field("specular",type==="pbr"?.04:.5);
+ if(type.startsWith("disney"))for(const k of ["specular_tint","sheen","sheen_tint","clearcoat","clearcoat_gloss","subsurface"])field(k,k==="sheen_tint"?.5:k==="clearcoat_gloss"?1:0);
+ if(type!=="disney")field("ior",1.5,1.01,3);
+ if(type==="disney_bsdf"){field("specular_transmission");field("diffuse_transmission");field("thin",false)}
+ }
+ field("emission",[0,0,0]);field("emission_strength",1,0,50,.1)
+}
+function action(id,cb){$(id).onclick=async()=>{try{await cb()}catch(e){note(e.message)}}}
+const options={types:[{description:"JSON scene",accept:{"application/json":[".json"]}}]};
+action("openScene",async()=>{
+ const [handle]=await window.showOpenFilePicker(options),src=await handle.getFile(),json=JSON.parse(await src.text());
+ if(!json.objects?.some(o=>o.material)||!json.materials)throw Error("Select a scene JSON");
+ file=handle;scene=json;stamp=src.lastModified;fill();show();
+ for(const k of ["save","saveAs","copy"])$(k).disabled=false
+});
+$("objects").onchange=show;
+$("materials").onchange=()=>{shape().material=$("materials").value;show()};
+$("model").onchange=()=>{const type=$("model").value,old=mat(),key=type==="lambertian"?"albedo":"base_color";scene.materials[shape().material]={type,[key]:old.base_color??old.diffuse??old.albedo??[.6,.6,.6]};show()};
+$("preset").onchange=()=>{if($("preset").value)scene.materials[shape().material]=structuredClone(presets[$("preset").value]);$("preset").value="";show()};
+action("copy",()=>{let name=shape().material+"_copy";while(scene.materials[name])name+="_2";const index=$("objects").value;scene.materials[name]=structuredClone(mat());shape().material=name;fill();$("objects").value=index;show()});
+async function write(handle){const out=await handle.createWritable();await out.write(JSON.stringify(scene,null,2)+"\n");await out.close();note("Saved "+handle.name)}
+action("save",async()=>{if((await file.getFile()).lastModified!==stamp)throw Error("File changed externally. Reopen or save a copy.");await write(file);stamp=(await file.getFile()).lastModified});
+action("saveAs",async()=>write(await window.showSaveFilePicker({...options,suggestedName:"edited.json"})));
+</script></html>

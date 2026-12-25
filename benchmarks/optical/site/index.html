@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optical studies · Rust renderer</title>
+<style>
+body{font:16px/1.55 system-ui;background:#121516;color:#f6f3ea;margin:4% auto;width:92%;max-width:1440px}
+small,a{color:#e9bf85} h1,h2{font:normal clamp(32px,5vw,68px)/1.1 Georgia;margin:.35em 0}h2{font-size:36px}
+article{border-top:1px solid #525254;margin:36px 0;padding:20px 0}
+p{max-width:70ch;color:#c3caca}nav{display:flex;justify-content:space-between;margin:14px 0}
+figure{margin:0;position:relative;overflow:hidden;--split:50%}img{width:100%;display:block;height:auto}
+.before,input{position:absolute;inset:0}.before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+input{width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:2px solid #e9bf85}
+i{position:absolute;left:var(--split);top:0;bottom:0;background:white;width:2px;box-shadow:0 0 5px black}
+i:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:#14161be0;text-align:center;width:38px;font:24px/38px system-ui;border:2px solid;border-radius:50%}
+</style><small>RUST RENDERER &nbsp; / &nbsp; GPU PATH TRACING</small>
+<h1>Optical studies</h1><p>Drag the divider or use the arrow keys to compare the same samples before and after Open Image Denoise. Both versions share the same filmic display curve.</p><article><small>1440 × 900 · 512 spp · depth 24 · 57,280 triangles</small>
+<h2>Glass Lab</h2><p>Three rectangular lights illuminate coloured glass, polished brass and an ivory stage.</p>
+<nav><a href="glasslab-raw.png">Original PNG</a><a href="glasslab-denoised.png">Denoised PNG</a></nav>
+<figure><img src="glasslab-denoised.png" alt="Denoised Glass Lab">
+<img class="before" src="glasslab-raw.png" alt="Unfiltered Glass Lab">
+<i></i><input type="range" aria-label="Glass Lab original percentage" value="50" oninput="this.parentElement.style.setProperty('--split', this.value+'%')"></figure></article><article><small>1600 × 900 · 256 spp · depth 15 · 1,135,195 triangles</small>
+<h2>Bicycle</h2><p>Static PLT camera and directional sun. The missing environment uses Kloppenheim 06. Coatings, diffraction and polarisation are approximated with RGB shading.</p>
+<nav><a href="bicycle-raw.png">Original PNG</a><a href="bicycle-denoised.png">Denoised PNG</a></nav>
+<figure><img src="bicycle-denoised.png" alt="Denoised Bicycle">
+<img class="before" src="bicycle-raw.png" alt="Unfiltered Bicycle">
+<i></i><input type="range" aria-label="Bicycle original percentage" value="50" oninput="this.parentElement.style.setProperty('--split', this.value+'%')"></figure></article></html>

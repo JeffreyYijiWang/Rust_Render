@@ -1,0 +1,58 @@
+{
+  "window": [
+    960,
+    470
+  ],
+  "sphere": [
+    960,
+    960
+  ],
+  "mirror": [
+    960,
+    960
+  ],
+  "waves": [
+    960,
+    960
+  ],
+  "gaussian": [
+    960,
+    960
+  ],
+  "angle": [
+    960,
+    960
+  ],
+  "half": [
+    960,
+    960
+  ],
+  "ordinary": [
+    960,
+    470
+  ],
+  "glints": [
+    960,
+    470
+  ],
+  "single": [
+    960,
+    470
+  ],
+  "multi": [
+    960,
+    470
+  ],
+  "solutions_map_normalmapped": [
+    900,
+    900
+  ],
+  "solutions_map_smooth": [
+    900,
+    900
+  ],
+  "twostage_seeds": [
+    900,
+    900
+  ]
+}

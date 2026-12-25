@@ -1,0 +1,57 @@
+{
+  "camera": {
+    "image_width": 960,
+    "aspect_ratio": 5.184374999999999,
+    "samples_per_pixel": 64,
+    "max_depth": 12,
+    "lookfrom": [
+      0,
+      2.2800000000000002,
+      33.18
+    ],
+    "lookat": [
+      0,
+      1.4000000000000001,
+      0
+    ],
+    "focus_dist": 33.18,
+    "vfov": 5.5215364025849345
+  },
+  "background": [
+    0.095,
+    0.115,
+    0.16
+  ],
+  "renderer": {
+    "integrator": "mis",
+    "seed": 42,
+    "acceleration": "sah",
+    "roulette": 5
+  },
+  "materials": {
+    "floor": {"type":"lambertian","albedo":[0.16,0.18,0.21]},
+    "wall": {"type":"lambertian","albedo":[0.07,0.092,0.125]},
+    "softbox": {"type":"diffuse_light","emission":[13,12,10.5]},
+    "rim": {"type":"diffuse_light","emission":[5.8,7,10.2]},
+    "m0": {"type":"disney","base_color":[0.64,0.084,0.041],"roughness":0.32,"subsurface":0},
+    "m1": {"type":"disney","base_color":[0.64,0.084,0.041],"roughness":0.32,"subsurface":0.1667},
+    "m2": {"type":"disney","base_color":[0.64,0.084,0.041],"roughness":0.32,"subsurface":0.3333},
+    "m3": {"type":"disney","base_color":[0.64,0.084,0.041],"roughness":0.32,"subsurface":0.5},
+    "m4": {"type":"disney","base_color":[0.64,0.084,0.041],"roughness":0.32,"subsurface":0.6667},
+    "m5": {"type":"disney","base_color":[0.64,0.084,0.041],"roughness":0.32,"subsurface":0.8333},
+    "m6": {"type":"disney","base_color":[0.64,0.084,0.041],"roughness":0.32,"subsurface":1}
+  },
+  "objects": [
+    {"type":"sphere","center":[-6.96,1,0],"radius":0.98,"material":"m0"},
+    {"type":"sphere","center":[-4.64,1,0],"radius":0.98,"material":"m1"},
+    {"type":"sphere","center":[-2.32,1,0],"radius":0.98,"material":"m2"},
+    {"type":"sphere","center":[0,1,0],"radius":0.98,"material":"m3"},
+    {"type":"sphere","center":[2.32,1,0],"radius":0.98,"material":"m4"},
+    {"type":"sphere","center":[4.64,1,0],"radius":0.98,"material":"m5"},
+    {"type":"sphere","center":[6.96,1,0],"radius":0.98,"material":"m6"},
+    {"type":"quad","q":[-32,0,-12],"u":[0,0,48],"v":[64,0,0],"material":"floor"},
+    {"type":"quad","q":[-32,0,-3.8],"u":[64,0,0],"v":[0,48,0],"material":"wall"},
+    {"type":"quad","q":[-11.613,4.2,2],"u":[14.2674,0,0],"v":[0,0,2.4],"material":"softbox"},
+    {"type":"quad","q":[9.2904,0.1,-1],"u":[0,3.4000000000000004,0],"v":[0,0,1.75],"material":"rim"}
+  ]
+}

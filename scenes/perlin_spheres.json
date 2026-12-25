@@ -1,0 +1,22 @@
+{
+  "camera": {
+    "aspect_ratio": 1.7777777777777777,
+    "image_width": 400,
+    "samples_per_pixel": 100,
+    "max_depth": 50,
+    "background": [0.7, 0.8, 1],
+    "vfov": 20,
+    "lookfrom": [13, 2, 3],
+    "lookat": [0, 0, 0],
+    "vup": [0, 1, 0],
+    "defocus_angle": 0,
+    "focus_dist": 10
+  },
+  "materials": {
+    "marble": {"type": "lambertian", "albedo": {"type": "noise", "scale": 4}}
+  },
+  "objects": [
+    {"type": "sphere", "center": [0, -1000, 0], "radius": 1000, "material": "marble"},
+    {"type": "sphere", "center": [0, 2, 0], "radius": 2, "material": "marble"}
+  ]
+}

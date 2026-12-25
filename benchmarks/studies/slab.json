@@ -1,0 +1,17 @@
+{
+  "height": 720,
+  "light_paths": 9437184,
+  "mean": [
+    0.33377024744599776,
+    0.0833498893642924,
+    0.005058955238429347
+  ],
+  "samples": 12,
+  "scene": "slab",
+  "seconds": 14.1617266,
+  "seed": 42,
+  "source": "target/study-assets/Glints/SMS/results/Figure_18_DoubleRefraction/slab_sms.xml",
+  "threads": 10,
+  "triangles": 135172,
+  "width": 1280
+}

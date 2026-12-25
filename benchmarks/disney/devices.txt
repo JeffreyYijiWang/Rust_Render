@@ -1,0 +1,82 @@
+   Compiling Render v0.1.0 (C:\Users\Jeffr\OneDrive\Documents\PROJECTS\Rust_Render\Render)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 01s
+     Running tests\disney.rs (target\engine\debug\deps\disney-cbef4f7a0f3bb680.exe)
+
+running 1 test
+wgpu AdapterInfo { name: "NVIDIA GeForce RTX 4070 Laptop GPU", vendor: 4318, device: 10272, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "610.74", backend: Vulkan } | params,geometry,BVH,materials,textures,lights bytes [176, 64, 48, 256, 4, 4] | HDR 16 readback 16
+init+pack 4.908692s compile 773.284ms synchronized batches 5.5358ms GPU timestamp ms Some(0.0168) total 6.0287318s
+normal wgpu [0.2419155091047287, 0.14642255008220673, 0.08276056498289108] err [0.000000004394951291786242, 0.000000002437666735133348, 0.000000005424894922168022]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Query init 1.432076s AS 1.8256458s synchronized dispatch wall 4.166ms total 13.6794693s buffers 8928 bytes
+normal query [0.2419155091047287, 0.14642255008220673, 0.08276056498289108] err [0.000000004394951291786242, 0.000000002437666735133348, 0.000000005424894922168022]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Pipeline init 733.202ms AS 41.0797ms synchronized dispatch wall 21.3836ms total 14.4437916s buffers 9248 bytes
+normal pipeline [0.2419155091047287, 0.14642255008220673, 0.08276056498289108] err [0.000000004394951291786242, 0.000000002437666735133348, 0.000000005424894922168022]
+wgpu AdapterInfo { name: "NVIDIA GeForce RTX 4070 Laptop GPU", vendor: 4318, device: 10272, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "610.74", backend: Vulkan } | params,geometry,BVH,materials,textures,lights bytes [176, 64, 48, 256, 4, 4] | HDR 16 readback 16
+init+pack 4.0193593s compile 628.896ms synchronized batches 12.8498ms GPU timestamp ms Some(0.01664) total 4.7003289s
+coat wgpu [0.017107227817177773, 0.017107227817177773, 0.017107227817177773] err [0.00000000028705022733777064, 0.00000000028705022733777064, 0.00000000028705022733777064]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Query init 1.1117138s AS 24.2211ms synchronized dispatch wall 5.4234ms total 1.1731517s buffers 8928 bytes
+test device has been running for over 60 seconds
+coat query [0.017107227817177773, 0.017107227817177773, 0.017107227817177773] err [0.00000000028705022733777064, 0.00000000028705022733777064, 0.00000000028705022733777064]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Pipeline init 807.4739ms AS 34.7502ms synchronized dispatch wall 17.0253ms total 985.1581ms buffers 9248 bytes
+coat pipeline [0.017107227817177773, 0.017107227817177773, 0.017107227817177773] err [0.00000000028705022733777064, 0.00000000028705022733777064, 0.00000000028705022733777064]
+wgpu AdapterInfo { name: "NVIDIA GeForce RTX 4070 Laptop GPU", vendor: 4318, device: 10272, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "610.74", backend: Vulkan } | params,geometry,BVH,materials,textures,lights bytes [176, 64, 48, 256, 4, 4] | HDR 16 readback 16
+init+pack 5.1207606s compile 699.5807ms synchronized batches 7.1913ms GPU timestamp ms Some(0.016672) total 5.8454752s
+ss wgpu [0.11936619877815247, 0.05968309938907623, 0.019894367083907127] err [0.000000008540767537645877, 0.000000004270384768023661, 0.0000000008025798740873835]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Query init 1.5078922s AS 51.6052ms synchronized dispatch wall 7.7968ms total 1.6206525s buffers 8928 bytes
+ss query [0.11936619877815247, 0.05968309938907623, 0.019894367083907127] err [0.000000008540767537645877, 0.000000004270384768023661, 0.0000000008025798740873835]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Pipeline init 1.0591633s AS 138.1481ms synchronized dispatch wall 115.9722ms total 1.3741647s buffers 9248 bytes
+ss pipeline [0.11936620622873306, 0.05968310311436653, 0.019894368946552277] err [0.0000000010901869407220488, 0.0000000005450944695617466, 0.0000000010600652751435735]
+wgpu AdapterInfo { name: "NVIDIA GeForce RTX 4070 Laptop GPU", vendor: 4318, device: 10272, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "610.74", backend: Vulkan } | params,geometry,BVH,materials,textures,lights bytes [176, 64, 48, 256, 4, 4] | HDR 16 readback 16
+init+pack 2.0149575s compile 258.2231ms synchronized batches 4.8407ms GPU timestamp ms Some(0.016288) total 2.2869038s
+smith wgpu [32.80790693633033, 20.120170147174075, 11.661679205718487] err [0.000006338003331052278, 0.0000030452760739763107, 0.0000011014404872611294]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Query init 506.4904ms AS 19.314ms synchronized dispatch wall 3.2353ms total 552.3991ms buffers 8928 bytes
+smith query [32.80790693633033, 20.120170147174075, 11.661679205718487] err [0.000006338003331052278, 0.0000030452760739763107, 0.0000011014404872611294]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Pipeline init 700.1896ms AS 24.0519ms synchronized dispatch wall 13.402ms total 833.135ms buffers 9248 bytes
+smith pipeline [32.80790693633033, 20.120170147174075, 11.661679205718487] err [0.000006338003331052278, 0.0000030452760739763107, 0.0000011014404872611294]
+wgpu AdapterInfo { name: "NVIDIA GeForce RTX 4070 Laptop GPU", vendor: 4318, device: 10272, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "610.74", backend: Vulkan } | params,geometry,BVH,materials,textures,lights bytes [176, 64, 48, 256, 4, 4] | HDR 16 readback 16
+init+pack 2.1266486s compile 357.6024ms synchronized batches 4.9887ms GPU timestamp ms Some(0.016096) total 2.4975856s
+mixed wgpu [0.1829786455048916, 0.0930738706513683, 0.03313733246042] err [0.00000001909181840398233, 0.000000004098229297588851, 0.0000000020636730033163353]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Query init 580.9921ms AS 13.704ms synchronized dispatch wall 4.3341ms total 619.7665ms buffers 8928 bytes
+mixed query [0.1829786455048916, 0.0930738706513683, 0.03313733246042] err [0.00000001909181840398233, 0.000000004098229297588851, 0.0000000020636730033163353]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Pipeline init 461.4338ms AS 11.7431ms synchronized dispatch wall 9.8879ms total 553.3388ms buffers 9248 bytes
+mixed pipeline [0.1829786455048916, 0.09307385829597814, 0.03313733246042] err [0.00000001909181840398233, 0.000000008257160857838564, 0.0000000020636730033163353]
+wgpu AdapterInfo { name: "NVIDIA GeForce RTX 4070 Laptop GPU", vendor: 4318, device: 10272, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "610.74", backend: Vulkan } | params,geometry,BVH,materials,textures,lights bytes [176, 64, 48, 256, 4, 4] | HDR 16 readback 16
+init+pack 1.5972651s compile 335.7538ms synchronized batches 7.4476ms GPU timestamp ms Some(0.016672) total 1.9516628s
+rotated wgpu [0.2759175829403755, 0.14705248217827915, 0.06114242118124333] err [0.000000009276804491253898, 0.000000010356670854250183, 0.0000000048988806691796505]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Query init 526.7777ms AS 12.0285ms synchronized dispatch wall 1.8531ms total 555.6632ms buffers 8928 bytes
+rotated query [0.2759175829403755, 0.14705248217827915, 0.06114241500354825] err [0.000000009276804491253898, 0.000000010356670854250183, 0.000000011076575746893358]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Pipeline init 440.6327ms AS 143.825ms synchronized dispatch wall 6.9341ms total 672.8229ms buffers 9248 bytes
+rotated pipeline [0.2759176323619361, 0.1470524945336693, 0.061142427358938406] err [0.00000004014475613045576, 0.000000001998719301177232, 0.000000001278814408534057]
+wgpu AdapterInfo { name: "NVIDIA GeForce RTX 4070 Laptop GPU", vendor: 4318, device: 10272, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "610.74", backend: Vulkan } | params,geometry,BVH,materials,textures,lights bytes [176, 64, 48, 256, 4, 4] | HDR 16 readback 16
+init+pack 3.404674s compile 313.5207ms synchronized batches 61.0016ms GPU timestamp ms Some(0.010912) total 3.8277541s
+sheen wgpu [0.8550015165701986, 0.5129320176867984, 0.2848856977614169] err [0.00000006610972858034359, 0.00000003618470845179189, 0.000000028898246906550185]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Query init 320.5769ms AS 823.4603ms synchronized dispatch wall 890.8µs total 1.158871s buffers 8928 bytes
+sheen query [0.8550015165701986, 0.5129320176867984, 0.2848856977614169] err [0.00000006610972858034359, 0.00000003618470845179189, 0.000000028898246906550185]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Pipeline init 299.1125ms AS 13.1925ms synchronized dispatch wall 5.3485ms total 359.3625ms buffers 9248 bytes
+sheen pipeline [0.8550015165701986, 0.5129320176867984, 0.2848856977614169] err [0.00000006610972858034359, 0.00000003618470845179189, 0.000000028898246906550185]
+wgpu AdapterInfo { name: "NVIDIA GeForce RTX 4070 Laptop GPU", vendor: 4318, device: 10272, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "610.74", backend: Vulkan } | params,geometry,BVH,materials,textures,lights bytes [176, 64, 48, 256, 4, 4] | HDR 16 readback 16
+init+pack 2.6511797s compile 586.7105ms synchronized batches 4.8734ms GPU timestamp ms Some(0.010656) total 3.3947488s
+retro wgpu [0.4317648294978504, 0.2158824147489252, 0.07196080808219639] err [0.00000005768397959293736, 0.000000028841994792472292, 0.000000006448109615697639]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Query init 698.7614ms AS 6.9657ms synchronized dispatch wall 1.0967ms total 717.6453ms buffers 8928 bytes
+retro query [0.4317648294978504, 0.2158824147489252, 0.07196080808219639] err [0.00000005768397959293736, 0.000000028841994792472292, 0.000000006448109615697639]
+NVIDIA GeForce RTX 4070 Laptop GPU DISCRETE_GPU 10de:2820 API 1.4.341 driver 2559737856 compute Some(0) f64 true AS true BDA true query true pipeline true storage limit 4294967295 bytes heaps [(8335130624, DEVICE_LOCAL), (17007407104, )] heap 0 budget 7529824256 used 0, heap 1 budget 16202100736 used 0
+Vulkan Pipeline init 343.1048ms AS 436.7991ms synchronized dispatch wall 22.8601ms total 866.9176ms buffers 9248 bytes
+retro pipeline [0.4317648294978504, 0.2158824147489252, 0.07196080808219639] err [0.00000005768397959293736, 0.000000028841994792472292, 0.000000006448109615697639]
+test device ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 226.30s
+

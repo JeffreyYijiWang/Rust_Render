@@ -1,0 +1,23 @@
+{
+ "camera":{"image_width":480,"aspect_ratio":1.5,"samples_per_pixel":128,"max_depth":16,"lookfrom":[3,1.7,5],"lookat":[0,0.7,0],"vfov":35,"focus_dist":6,"shutter_open":0,"shutter_close":1},
+ "background":[0.015,0.02,0.035],
+ "renderer":{"integrator":"mis","acceleration":"sah","tile_size":16,"roulette":5,"seed":42,"progressive":true,"batch_size":4},
+ "textures":{"tiles":{"type":"checker","scale":0.5,"even":[0.65,0.68,0.72],"odd":[0.24,0.28,0.36]}},
+ "materials":{
+ "floor":{"type":"lambertian","texture":"tiles"},
+ "orange":{"type":"lambertian","albedo":[0.83,0.23,0.045]},
+ "glass":{"type":"dielectric","refractive_index":1.5},
+ "gold":{"type":"metal","albedo":[0.96,0.78,0.45],"fuzz":0.08},
+ "panel":{"type":"diffuse_light","emission":[9,10,12],"one_sided":true},
+ "bulb":{"type":"diffuse_light","emission":[36,21,11]}
+ },
+ "objects":[
+ {"type":"quad","origin":[-6,0,-6],"u":[12,0,0],"v":[0,0,12],"material":"floor"},
+ {"type":"quad","origin":[-2,4,-1],"u":[3,0,0],"v":[0,0,2],"material":"panel"},
+ {"type":"sphere","center":[1.8,2.2,-1.5],"radius":0.2,"material":"bulb"},
+ {"type":"sphere","center":[-1.3,0.7,0],"radius":0.7,"material":"orange"},
+ {"type":"sphere","center":[0,0.56,0.9],"radius":0.56,"material":"glass"},
+ {"type":"sphere","center":[1.2,0.78,0],"radius":0.78,"material":"gold"},
+ {"type":"triangle","q":[-2,0,-1.8],"u":[3,0,0],"v":[1.5,2.2,0],"material":"orange"}
+ ]
+}

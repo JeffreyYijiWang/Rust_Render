@@ -1,0 +1,5 @@
+Loaded scenes/optics/portrait.json in 0.0236 s
+360x240 | 256 spp | depth 8 | Rayon | Median | Mis | seed 42
+2 CPU workers | tile 16
+benchmarks/transport/portrait.png | 54.618 s | 404966 primary samples/s
+End to end 54.6419 s

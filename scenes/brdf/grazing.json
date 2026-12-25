@@ -1,0 +1,125 @@
+{
+  "camera": {
+    "image_width": 420,
+    "aspect_ratio": 1.5,
+    "samples_per_pixel": 48,
+    "max_depth": 12,
+    "lookfrom": [
+      3.5,
+      1.05,
+      3.5
+    ],
+    "lookat": [
+      0,
+      1,
+      0
+    ],
+    "vfov": 32,
+    "focus_dist": 5
+  },
+  "renderer": {
+    "integrator": "mis",
+    "seed": 42
+  },
+  "background": [
+    0.14,
+    0.18,
+    0.22
+  ],
+  "lights": [
+    {
+      "type": "directional",
+      "direction": [
+        -0.95,
+        -0.1,
+        0.27
+      ],
+      "radiance": [
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "textures": {},
+  "materials": {
+    "subject": {
+      "type": "pbr",
+      "metallic": 0.3,
+      "roughness": 0.31,
+      "distribution": "beckmann",
+      "fresnel": "exact",
+      "base_color": [
+        0.61,
+        0.31,
+        0.14
+      ]
+    },
+    "bulb": {
+      "type": "diffuse_light",
+      "emission": [
+        14,
+        14,
+        14
+      ]
+    },
+    "ground": {
+      "type": "lambertian",
+      "albedo": [
+        0.25,
+        0.28,
+        0.32
+      ]
+    }
+  },
+  "objects": [
+    {
+      "type": "sphere",
+      "radius": 1,
+      "center": [
+        0,
+        1,
+        0
+      ],
+      "material": "subject"
+    },
+    {
+      "type": "quad",
+      "origin": [
+        -2.5,
+        4,
+        0.3
+      ],
+      "u": [
+        2.5,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        2
+      ],
+      "material": "bulb"
+    },
+    {
+      "type": "quad",
+      "q": [
+        -7,
+        0,
+        -7
+      ],
+      "u": [
+        14,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        14
+      ],
+      "material": "ground"
+    }
+  ]
+}

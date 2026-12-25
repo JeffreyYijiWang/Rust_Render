@@ -1,0 +1,567 @@
+{
+  "transport": "optical_gpu",
+  "sms": {
+    "receiver": "Receiver",
+    "casters": ["Optical_ball", "Optical_ball.001", "Optical_ball.002", "Optical_ball.003"]
+  },
+  "camera": {
+    "eye": [
+      2.1500000953674316,
+      -11.699999809265137,
+      5.349999904632568
+    ],
+    "right": [
+      0.9835318922996521,
+      0.18073450028896332,
+      -7.28110016723349e-09
+    ],
+    "up": [
+      -0.05991552397608757,
+      0.3260519504547119,
+      0.9434512257575989
+    ],
+    "forward": [
+      -0.17051419615745544,
+      0.9279144406318665,
+      -0.3315112888813019
+    ],
+    "width": 1440,
+    "height": 900,
+    "vfov": 23.536577640237397
+  },
+  "objects": [
+    {
+      "name": "Receiver",
+      "triangles": 188,
+      "rgb": [
+        0.7300000190734863,
+        0.6499999761581421,
+        0.5299999713897705
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0
+    },
+    {
+      "name": "Backdrop",
+      "triangles": 12,
+      "rgb": [
+        0.01600000075995922,
+        0.04100000113248825,
+        0.06300000101327896
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0
+    },
+    {
+      "name": "Fluted_backdrop",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.001",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.002",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.003",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.004",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.005",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.006",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.007",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.008",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.009",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.010",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.011",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.012",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.013",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.014",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.015",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.016",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.017",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.018",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.019",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Fluted_backdrop.020",
+      "triangles": 188,
+      "rgb": [
+        0.7400000095367432,
+        0.4000000059604645,
+        0.12999999523162842
+      ],
+      "type": "principled",
+      "roughness": 0.26,
+      "metallic": 0.92
+    },
+    {
+      "name": "Decanter",
+      "triangles": 4028,
+      "rgb": [
+        0.7200000286102295,
+        0.9700000286102295,
+        0.9800000190734863
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Decanter.001",
+      "triangles": 500,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Decanter.002",
+      "triangles": 4028,
+      "rgb": [
+        1.0,
+        0.7799999713897705,
+        0.4699999988079071
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Decanter.003",
+      "triangles": 668,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Decanter.004",
+      "triangles": 4028,
+      "rgb": [
+        1.0,
+        0.7799999713897705,
+        0.7400000095367432
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Tumbler",
+      "triangles": 252,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Tumbler.001",
+      "triangles": 1532,
+      "rgb": [
+        1.0,
+        0.7799999713897705,
+        0.7400000095367432
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Tumbler.002",
+      "triangles": 1532,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Tumbler.003",
+      "triangles": 188,
+      "rgb": [
+        0.7200000286102295,
+        0.9700000286102295,
+        0.9800000190734863
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Optical_ball",
+      "triangles": 9024,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Optical_ball.001",
+      "triangles": 9024,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Optical_ball.002",
+      "triangles": 9024,
+      "rgb": [
+        1.0,
+        0.7799999713897705,
+        0.4699999988079071
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Optical_ball.003",
+      "triangles": 9024,
+      "rgb": [
+        0.7200000286102295,
+        0.9700000286102295,
+        0.9800000190734863
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Prism",
+      "triangles": 140,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    },
+    {
+      "name": "Prism.001",
+      "triangles": 140,
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "dielectric",
+      "ior": 1.52,
+      "roughness": 0
+    }
+  ],
+  "geometry": "target/optical/glasslab.bin",
+  "indirect_emitter_limit": 6,
+  "display_exposure": 0.72,
+  "max_depth": 24,
+  "lights": [
+    {
+      "p": [
+        -4.0,
+        2.5,
+        5.0
+      ],
+      "u": [
+        -0.09009983395933929,
+        -0.14415970596313166,
+        -1.1377604755884027e-08
+      ],
+      "v": [
+        -0.09833263441043005,
+        0.061457918038696935,
+        -0.1243125803433367
+      ],
+      "le": [
+        1982.5528826212746,
+        1625.693349569122,
+        1130.0551289138034
+      ]
+    },
+    {
+      "p": [
+        4.0,
+        1.0,
+        3.0
+      ],
+      "u": [
+        -0.050932513226334075,
+        0.20372991521861117,
+        -3.5993065536710034e-09
+      ],
+      "v": [
+        0.9760915637016296,
+        0.24402303993701935,
+        -1.7284958362579346
+      ],
+      "le": [
+        45.56757571985087,
+        58.18628996039156,
+        70.10396521732254
+      ]
+    },
+    {
+      "p": [
+        -4.0,
+        -2.0,
+        3.0
+      ],
+      "u": [
+        0.290688861674937,
+        -0.5813776458638387,
+        -8.977381282141851e-08
+      ],
+      "v": [
+        -0.6344167739152908,
+        -0.3172082304954529,
+        -1.321701318025589
+      ],
+      "le": [
+        17.1397637308869,
+        16.454172813871995,
+        15.4257869491544
+      ]
+    }
+  ],
+  "background": [
+    0.17,
+    0.21,
+    0.3
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "rust-13_scene-layers-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust shop lighting · partial",
+    "source": "final/13_scene-layers-42.png",
+    "sha256": "6f3dd7f0fb7d18e5823d74d188b6897e9e0af7a7e360bf4478b6ed73e52eb296",
+    "settings": {
+      "scene": "13_scene",
+      "variant": "layers",
+      "width": 960,
+      "height": 470,
+      "spp": 16,
+      "seed": 42,
+      "threads": 8,
+      "grid": 2048,
+      "rays_per_light": 4194304
+    },
+    "webp": [
+      "window.webp",
+      "window-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "window.webp": 32,
+      "window-sm.webp": 32
+    }
+  },
+  "rust-8_sphere-angle-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust SMS · angle difference",
+    "source": "final/8_sphere-angle-42.png",
+    "sha256": "9d0eb468dc3a96407cb0f68643adc09724bfbe1f864a63b41549166b84e4e11b",
+    "settings": {
+      "scene": "8_sphere",
+      "variant": "angle",
+      "width": 960,
+      "height": 960,
+      "spp": 128,
+      "seed": 42,
+      "threads": 8,
+      "grid": 2048
+    },
+    "webp": [
+      "sphere.webp",
+      "sphere-sm.webp",
+      "angle.webp",
+      "angle-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "sphere.webp": 16,
+      "sphere-sm.webp": 16,
+      "angle.webp": 0,
+      "angle-sm.webp": 0
+    }
+  },
+  "rust-9_plane-web-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust forward light tracing",
+    "source": "final/9_plane-web-42.png",
+    "sha256": "7e6b4de5a10f591d9e9509211bee09da28f07c7b163257d2e18e027b7f107b7a",
+    "settings": {
+      "scene": "9_plane",
+      "variant": "web",
+      "width": 960,
+      "height": 960,
+      "spp": 64,
+      "seed": 42,
+      "threads": 8,
+      "grid": 12288
+    },
+    "webp": [
+      "mirror.webp",
+      "mirror-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "mirror.webp": 16,
+      "mirror-sm.webp": 16
+    }
+  },
+  "rust-9_sphere-web-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust forward light tracing",
+    "source": "final/9_sphere-web-42.png",
+    "sha256": "27e1f44a1c2d838d87198cc305acda77a70d743fcc7689c41a5792979587948c",
+    "settings": {
+      "scene": "9_sphere",
+      "variant": "web",
+      "width": 960,
+      "height": 960,
+      "spp": 64,
+      "seed": 42,
+      "threads": 8,
+      "grid": 12288
+    },
+    "webp": [
+      "waves.webp",
+      "waves-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "waves.webp": 14,
+      "waves-sm.webp": 14
+    }
+  },
+  "rust-6_sphere_sms-web-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust forward light tracing",
+    "source": "final/6_sphere_sms-web-42.png",
+    "sha256": "76b1414e12e7b80180620737129eb5fbd5ebb89d7a84c76c33686acb91b035a6",
+    "settings": {
+      "scene": "6_sphere_sms",
+      "variant": "web",
+      "width": 960,
+      "height": 960,
+      "spp": 64,
+      "seed": 42,
+      "threads": 8,
+      "grid": 12288
+    },
+    "webp": [
+      "gaussian.webp",
+      "gaussian-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "gaussian.webp": 14,
+      "gaussian-sm.webp": 14
+    }
+  },
+  "rust-8_sphere-half-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust SMS · half-vector",
+    "source": "final/8_sphere-half-42.png",
+    "sha256": "3a33c978ada14bf44b954c60a57a552cde6c7e35f3a4bd4690a7da48378d7653",
+    "settings": {
+      "scene": "8_sphere",
+      "variant": "half",
+      "width": 960,
+      "height": 960,
+      "spp": 128,
+      "seed": 42,
+      "threads": 8,
+      "grid": 2048
+    },
+    "webp": [
+      "half.webp",
+      "half-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "half.webp": 0,
+      "half-sm.webp": 0
+    }
+  },
+  "rust-13_scene-layers-42-ordinary.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust shop lighting · partial",
+    "source": "final/13_scene-layers-42-ordinary.png",
+    "sha256": "77df9e1593f855c038bf156ba60155e8850e587d6794eb3435318df8949f2a42",
+    "settings": {
+      "scene": "13_scene",
+      "variant": "layers",
+      "width": 960,
+      "height": 470,
+      "spp": 16,
+      "seed": 42,
+      "threads": 8,
+      "grid": 2048,
+      "rays_per_light": 4194304
+    },
+    "webp": [
+      "ordinary.webp",
+      "ordinary-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "ordinary.webp": 0,
+      "ordinary-sm.webp": 0
+    }
+  },
+  "rust-13_scene-layers-42-glints.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust shop lighting · partial",
+    "source": "final/13_scene-layers-42-glints.png",
+    "sha256": "111d9ef870caec5a7794668066c0526128e1e526ed7226f3d9673c3fef22b032",
+    "settings": {
+      "scene": "13_scene",
+      "variant": "layers",
+      "width": 960,
+      "height": 470,
+      "spp": 16,
+      "seed": 42,
+      "threads": 8,
+      "grid": 2048,
+      "rays_per_light": 4194304
+    },
+    "webp": [
+      "glints.webp",
+      "glints-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "glints.webp": 0,
+      "glints-sm.webp": 0
+    }
+  },
+  "rust-13_scene-layers-42-single.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust shop lighting · partial",
+    "source": "final/13_scene-layers-42-single.png",
+    "sha256": "aa3da4edfb1256711d9f119412adffeed14e5cc120e610c26da50e8ec18a0343",
+    "settings": {
+      "scene": "13_scene",
+      "variant": "layers",
+      "width": 960,
+      "height": 470,
+      "spp": 16,
+      "seed": 42,
+      "threads": 8,
+      "grid": 2048,
+      "rays_per_light": 4194304
+    },
+    "webp": [
+      "single.webp",
+      "single-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "single.webp": 0,
+      "single-sm.webp": 0
+    }
+  },
+  "rust-13_scene-layers-42-multi.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust shop lighting · partial",
+    "source": "final/13_scene-layers-42-multi.png",
+    "sha256": "c53667f594a37d6983bb4aee9d2a51a54a024dd9b4fef79b22320715d801244a",
+    "settings": {
+      "scene": "13_scene",
+      "variant": "layers",
+      "width": 960,
+      "height": 470,
+      "spp": 16,
+      "seed": 42,
+      "threads": 8,
+      "grid": 2048,
+      "rays_per_light": 4194304
+    },
+    "webp": [
+      "multi.webp",
+      "multi-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "multi.webp": 0,
+      "multi-sm.webp": 0
+    }
+  },
+  "rust-solutions_map_normalmapped.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust solver plot",
+    "source": "solutions_map_normalmapped.png",
+    "sha256": "fb55f6fc42cda8bb477ea4249ce3df3b74bc0316762a18737b2caa27b0b4a2ca",
+    "settings": {
+      "scene": "10_plane_notebook",
+      "smooth": "10_plane_notebook_smoothed",
+      "variant": "plot",
+      "seed": 0,
+      "grid": 300
+    },
+    "webp": [
+      "solutions_map_normalmapped.webp",
+      "solutions_map_normalmapped-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "solutions_map_normalmapped.webp": 0,
+      "solutions_map_normalmapped-sm.webp": 0
+    }
+  },
+  "rust-solutions_map_smooth.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust solver plot",
+    "source": "solutions_map_smooth.png",
+    "sha256": "2139c0b9c1d9136dea9b61a2e607ed189eac5a312346176c3e8e33ac9194edf5",
+    "settings": {
+      "scene": "10_plane_notebook",
+      "smooth": "10_plane_notebook_smoothed",
+      "variant": "plot",
+      "seed": 0,
+      "grid": 300
+    },
+    "webp": [
+      "solutions_map_smooth.webp",
+      "solutions_map_smooth-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "solutions_map_smooth.webp": 0,
+      "solutions_map_smooth-sm.webp": 0
+    }
+  },
+  "rust-twostage_seeds.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust solver plot",
+    "source": "twostage_seeds.png",
+    "sha256": "7c7a80050a0d45f2758968d7a15006292f13fae7112297e2cc765ec86b214a61",
+    "settings": {
+      "scene": "10_plane_notebook",
+      "smooth": "10_plane_notebook_smoothed",
+      "variant": "plot",
+      "seed": 0,
+      "grid": 300
+    },
+    "webp": [
+      "twostage_seeds.webp",
+      "twostage_seeds-sm.webp"
+    ],
+    "bilateral_sigma_color": {
+      "twostage_seeds.webp": 0,
+      "twostage_seeds-sm.webp": 0
+    }
+  },
+  "9_plane-angle-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Angle · one stage",
+    "source": "panels/9_plane-angle-42.png",
+    "sha256": "a6129a824bf523d0f433da574834a62cfd7a06239d69480ddfba349c12f61afc",
+    "settings": {
+      "scene": "9_plane",
+      "variant": "angle",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": false,
+        "cap": 4096,
+        "constraint": "angle_difference",
+        "half": false,
+        "mnee": false,
+        "pt": false,
+        "two": false
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "9_plane-two-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Angle · two stages",
+    "source": "panels/9_plane-two-42.png",
+    "sha256": "f6cebf0c2ee4b4a5c6fa2a41bbe3569604520b8e896410ec6553a90daf778203",
+    "settings": {
+      "scene": "9_plane",
+      "variant": "two",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": false,
+        "cap": 4096,
+        "constraint": "angle_difference",
+        "half": false,
+        "mnee": false,
+        "pt": false,
+        "two": true
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "9_sphere-angle-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Angle · one stage",
+    "source": "panels/9_sphere-angle-42.png",
+    "sha256": "b0550f9041418d5363589f41e87f50f3a9f16c2ea5bae6575e7ca049b413acdb",
+    "settings": {
+      "scene": "9_sphere",
+      "variant": "angle",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": false,
+        "cap": 4096,
+        "constraint": "angle_difference",
+        "half": false,
+        "mnee": false,
+        "pt": false,
+        "two": false
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "9_sphere-two-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Angle · two stages",
+    "source": "panels/9_sphere-two-42.png",
+    "sha256": "8b081382e06656b96accd370e9a8e03977bf067934298ba27d9ff415ad5cb2bc",
+    "settings": {
+      "scene": "9_sphere",
+      "variant": "two",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": false,
+        "cap": 4096,
+        "constraint": "angle_difference",
+        "half": false,
+        "mnee": false,
+        "pt": false,
+        "two": true
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "6_sphere_sms-mnee-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · MNEE",
+    "source": "panels/6_sphere_sms-mnee-42.png",
+    "sha256": "35b94680e6daf6e044ee304048a9014f334324b6967079751e3f95d560fa5cdc",
+    "settings": {
+      "scene": "6_sphere_sms",
+      "variant": "mnee",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": false,
+        "cap": 4096,
+        "constraint": "half_vector",
+        "half": true,
+        "mnee": true,
+        "pt": false,
+        "two": false
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "6_sphere_sms-mnee-biased-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Biased MNEE",
+    "source": "panels/6_sphere_sms-mnee-biased-42.png",
+    "sha256": "de987300fe190cd8395d6c0adf5fd21076909c1869809e07d31f38cd94d9003d",
+    "settings": {
+      "scene": "6_sphere_sms",
+      "variant": "mnee-biased",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": true,
+        "cap": 4096,
+        "constraint": "half_vector",
+        "half": true,
+        "mnee": true,
+        "pt": false,
+        "two": false
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "6_sphere_sms-half-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Half-vector",
+    "source": "panels/6_sphere_sms-half-42.png",
+    "sha256": "af842747a402a0196a5357e4ae76904cdab4d445cb1b75fa2bb8f5b79420bbf4",
+    "settings": {
+      "scene": "6_sphere_sms",
+      "variant": "half",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": false,
+        "cap": 4096,
+        "constraint": "half_vector",
+        "half": true,
+        "mnee": false,
+        "pt": false,
+        "two": false
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "6_sphere_sms-angle-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Angle · one stage",
+    "source": "panels/6_sphere_sms-angle-42.png",
+    "sha256": "017ea5a460b49dc4d051756e1d7a3f4c3e8d86defb25ae99350f4ae920870814",
+    "settings": {
+      "scene": "6_sphere_sms",
+      "variant": "angle",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": false,
+        "cap": 4096,
+        "constraint": "angle_difference",
+        "half": false,
+        "mnee": false,
+        "pt": false,
+        "two": false
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "6_sphere_sms-two-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Angle · two stages",
+    "source": "panels/6_sphere_sms-two-42.png",
+    "sha256": "e1776bd928a0fa699604aa0a922ce79282c7a6c510e16aa30eb6f39d2c7f72c0",
+    "settings": {
+      "scene": "6_sphere_sms",
+      "variant": "two",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": false,
+        "cap": 4096,
+        "constraint": "angle_difference",
+        "half": false,
+        "mnee": false,
+        "pt": false,
+        "two": true
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "6_sphere_sms-unique-half-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Unique · half-vector",
+    "source": "panels/6_sphere_sms-unique-half-42.png",
+    "sha256": "7b013f2f64b09d6e03f7fc3c21b91dea856d493e9db13db43a98905615ee99c3",
+    "settings": {
+      "scene": "6_sphere_sms",
+      "variant": "unique-half",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": true,
+        "cap": 4096,
+        "constraint": "half_vector",
+        "half": true,
+        "mnee": false,
+        "pt": false,
+        "two": false
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "6_sphere_sms-unique-angle-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Unique · angle",
+    "source": "panels/6_sphere_sms-unique-angle-42.png",
+    "sha256": "2ccc8c46b8a25e15611bcc82ce27442139e0a5e035398009e4b59f1e2f420e15",
+    "settings": {
+      "scene": "6_sphere_sms",
+      "variant": "unique-angle",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": true,
+        "cap": 4096,
+        "constraint": "angle_difference",
+        "half": false,
+        "mnee": false,
+        "pt": false,
+        "two": false
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "6_sphere_sms-unique-two-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Unique · two stages",
+    "source": "panels/6_sphere_sms-unique-two-42.png",
+    "sha256": "a8335ece498f9a236caa1a67da8ce7faaf2001f4d01477583b4ef175c5e55d5b",
+    "settings": {
+      "scene": "6_sphere_sms",
+      "variant": "unique-two",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": true,
+        "cap": 4096,
+        "constraint": "angle_difference",
+        "half": false,
+        "mnee": false,
+        "pt": false,
+        "two": true
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  },
+  "6_sphere_pt-pt-42.png": {
+    "producer": "Rust · examples/sms_figures.rs",
+    "method": "Rust · Filtered PT",
+    "source": "panels/6_sphere_pt-pt-42.png",
+    "sha256": "76d9b75ff1fb864fa838c09bed21379daa6d89f81297f280bd9824785fa2785b",
+    "settings": {
+      "scene": "6_sphere_pt",
+      "variant": "pt",
+      "width": 192,
+      "height": 192,
+      "spp": 8,
+      "threads": 8,
+      "seed": 42,
+      "mode": {
+        "biased": false,
+        "cap": 4096,
+        "constraint": "filtered_pt",
+        "half": false,
+        "mnee": false,
+        "pt": true,
+        "two": false
+      }
+    },
+    "webp": [],
+    "bilateral_sigma_color": {}
+  }
+}

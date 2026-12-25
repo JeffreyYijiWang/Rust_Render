@@ -1,6 +1,196 @@
 # Rust Ray Tracer
 
-A CPU ray tracer based on [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html). It traces rays through a scene of spheres, simulates diffuse and mirror reflections, and writes an ASCII PPM image. Change the camera, materials, and geometry in JSON to render a new scene without editing Rust code.
+## Material lab
+
+![Studio material gallery at 512 samples per pixel](benchmarks/images/brdf/gallery-compute.png)
+
+The [studio gallery](scenes/brdf/material_gallery.json) shows automotive paint, velvet and glass across the top, brushed aluminum, ceramic and glossy plastic in the middle, and gold, copper and silver below. The renderer produced this image with wgpu on an RTX 4070 Laptop GPU.
+
+| Material | CPU | wgpu and Vulkan | Main controls |
+|---|---|---|---|
+| lambertian | Yes | Yes | albedo, texture |
+| phong, blinn_phong | Yes | Yes | normalized, shininess, kd, ks, ka |
+| pbr | Yes | Yes | base_color, metallic, roughness, distribution, fresnel, geometry |
+| disney | Yes | Yes | anisotropic, sheen, tint, clearcoat, local subsurface |
+| disney_bsdf | Yes | Yes | ior, specular_transmission, diffuse_transmission, thin |
+| Existing metal, dielectric, diffuse_light and constant_medium | Yes | Supported device subset | Original book parameters |
+| Advanced named parameter maps, HDR environment, BRDF debug views | Yes | CPU required | [Map and color conventions](docs/shading/introduction.md) |
+
+```powershell
+$env:CARGO_TARGET_DIR = "$PWD\target\engine"
+cargo run --release -- scenes/brdf/comparison.json --preview --output comparison.png
+cargo run --release -- scenes/brdf/studio_lighting.json --material pbr --roughness 0.35 --metallic 0.7 --output pbr.png
+cargo run --release -- scenes/brdf/studio_lighting.json --compare-materials --preview --output target/models
+cargo run --release --features preview -- scenes/brdf/material_gallery.json --interactive --watch --output gallery.png
+cargo run --release --features gpu -- scenes/brdf/roughness_grid.json --backend gpu --output grid.png
+cargo test --release --test brdf -- --nocapture
+cargo bench --bench brdf --bench material_sampling --bench microfacet
+```
+
+Material overrides affect every use of the named material. The default target is subject. Supply --material-target NAME to choose a different one. In the Pixels preview, Ctrl + left click picks a top-level object. Press C to duplicate its material, Y to move through properties, Page Up or Page Down to adjust, V for a preset and O to save a sibling .edited.json file. For dropdowns and color controls open [the companion HTML editor](tools/material-editor.html) locally in Edge or Chrome and use --watch.
+
+See [shading theory and implementation](docs/shading/introduction.md), [comparison scenes and controls](docs/shading/material-comparison.md) and [measured results](docs/shading/validation.md).
+
+## Offline and interactive rendering
+
+**The regular build stays offline.** Run `cargo build --release` and pass the scene and destination to the executable. `--preview` remains the fast offline preset. Only `--interactive` or its alias `--viewer` opens a window. If another render is active, set the separate target directory below and choose a new output filename.
+
+```powershell
+$env:CARGO_TARGET_DIR = "$PWD\target\engine"
+cargo run --release -- scenes/final.json offline.png
+cargo run --release --features gpu -- scenes/final.json --backend gpu --output compute-final.png
+cargo run --release --features preview -- scenes/transport.json --interactive --backend hybrid --output snapshot.png
+cargo run --release --features preview,gpu -- scenes/transport.json --interactive --backend gpu --continuous
+```
+
+Rust controls device selection, buffers and dispatch. The wgpu backend runs a WGSL compute invocation per pixel, organized into parallel workgroups. Vulkan uses hardware ray queries or an RT pipeline. CPU thread counts do not set GPU parallelism. Use `--workgroup-size 8x8` for compute and `--batch-size` to control samples per dispatch.
+
+Move with WASD and Q/E, right-drag to look around, press Space to pause, P to save, L to reload, Tab for statistics and Esc to exit. Use `--watch` for automatic reloads. Exposure, tone mapping and gamma operate on averaged linear radiance. Motion temporarily lowers resolution and depth. Rendering refines after 200 ms of inactivity by default.
+
+See [preview installation and JSON settings](docs/interactive-preview.md), [controls](docs/camera-controls.md), [checkpoint and resume commands](docs/progressive-rendering.md), [accumulation](docs/accumulation.md), [adaptive sampling](docs/adaptive-sampling.md), [scheduling](docs/render-scheduling.md) and [preview measurements](docs/preview-performance.md).
+
+## Rendering engine
+
+The command line accepts the original scene and destination pair. Run builds in a separate target directory when another render is active. Pick a different destination for every concurrent render.
+
+```powershell
+$env:CARGO_TARGET_DIR = "$PWD\target\engine"
+cargo build --release
+cargo test --all-targets
+cargo run --release -- scenes/transport.json --backend hybrid --threads 4 --tile-size 16 --acceleration sah --integrator mis --preview --progress --stats --output test.png
+cargo run --release -- scenes/transport.json reference.ppm --backend sequential --acceleration none --samples 4
+cargo run --release -- scenes/cornell_glass_preview.json --backend crossbeam --threads 4 --progressive --checkpoint --batch-size 4 --output room.png
+cargo run --release --features gpu,vulkan -- --gpu-info
+cargo run --release --features gpu,vulkan -- scenes/transport.json --backend gpu --gpu 0 --workgroup-size 8x8 --preview --output compute.png
+cargo run --release --features vulkan -- scenes/transport.json --backend vulkan-rt --rt-mode query --preview --output query.png
+cargo run --release --features vulkan -- scenes/transport.json --backend vulkan-rt --rt-mode pipeline --preview --output pipeline.png
+cargo run --release --features gpu,vulkan -- scenes/transport.json --width 96 --samples 4 --benchmark-all
+cargo run --release --features viewer -- scenes/transport.json --preview --backend hybrid --viewer --output saved.png
+```
+
+Linux builds use the same Cargo commands. Set `export CARGO_TARGET_DIR="$PWD/target/engine"` in Bash. Install Rust 1.88 or newer, a C linker and pkg-config. For Vulkan install a compatible driver, Vulkan loader and SDK including `glslc` on PATH. On Windows use the MSVC toolchain and LunarG Vulkan SDK. On Linux the optional viewer also requires working X11 or Wayland development libraries. The CPU build needs no graphics SDK.
+
+| Backend | Select with | Interface | Limits |
+|---|---|---|---|
+| Serial CPU | sequential | f64 reference | One worker |
+| Rayon | rayon | f64 work stealing | Default |
+| Crossbeam | crossbeam | Scoped CPU workers and bounded channels | Per-wave worker creation |
+| Hybrid | hybrid | Rayon compute and Crossbeam results | Coordinator drains completed tiles |
+| Compute | gpu | Optional gpu feature, WGSL, f32 | See [compute coverage](docs/gpu-compute.md) |
+| Vulkan | vulkan-rt | Optional vulkan feature, ash, f32 | [Query and pipeline limits](docs/vulkan-ray-tracing.md) |
+
+Use `--backend auto` for explicit capability-based selection. Use `--allow-fallback` to permit CPU recovery after an explicit device request. The CLI prints the reason for a fallback. Use `--help` for all options. See [architecture](docs/architecture.md), [JSON settings](docs/scene-format.md), [CPU scheduling](docs/cpu-parallelization.md), [transport](docs/sampling.md), [validation gallery](docs/rendering-gallery.md) and [performance](docs/performance.md).
+
+The book scenes follow [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html), [The Next Week](https://raytracing.github.io/books/RayTracingTheNextWeek.html) and [The Rest of Your Life](https://raytracing.github.io/books/RayTracingTheRestOfYourLife.html).
+
+## Benchmark CPU scaling
+
+Use a release build and close other CPU-intensive jobs. Start with a preview scene. A benchmark renders the complete scene once per worker count for warm-up and again for each measured round.
+
+```powershell
+cargo run --release -- --bench scenes/final_preview.json 1,2,4,6,8,12,14,16,20 3
+```
+
+The arguments after `--bench` are the scene, an optional comma-separated list of Rayon worker counts, an optional number of measured rounds (default 3) and an optional new output directory. The default location is a timestamped folder in `captures/`. The default worker counts include one and the available logical CPU count. A one-worker Rayon baseline is always included. To check out a different workload, run the same command with `scenes/cornell_glass_preview.json`.
+
+- Open `report.html` locally to compare speedup, median wall time, minimum and maximum time, efficiency and throughput. The chart needs no server.
+- Import `trials.csv` into a spreadsheet for individual measurements. Use `summary.csv` for one row per thread count.
+- Each timed trial renders to a reusable memory buffer, including PPM encoding. Startup, scene loading, BVH construction, thread pool creation, progress output, image verification and disk writes are excluded. All trials must match the warm-up reference byte for byte.
+- Primary sample throughput is width × height × samples per pixel divided by elapsed seconds. It excludes secondary rays from the count. Efficiency is speedup divided by worker count, expressed as a percentage. It does not measure CPU utilization.
+
+For comparisons across revisions, keep the scene file, power mode, thread list and hardware fixed. Repeat with more rounds if the timing ranges overlap. The scaling command measures parallel rows. Use --benchmark-all to compare tile schedulers. The operating system schedules the workers across cores. Use a sampling profiler to investigate the cause of a slowdown.
+
+### CPU profiling on Windows
+
+Build an optimized binary with debug information for symbol lookup. Keep the PDB beside the executable.
+
+```powershell
+cargo build --profile profiling
+.\target\profiling\Render.exe scenes/cornell_glass_preview.json target/profile.ppm
+```
+
+In Windows Performance Recorder, select CPU Usage, start recording just before running the executable and stop after it exits. In Windows Performance Analyzer, open the trace and select **Computation → CPU Usage (Sampled)**. Filter to `Render.exe`, load symbols and group by process, thread and stack. Check whether time is spent tracing intersections, sampling materials, encoding pixels or waiting between batches. For wait analysis use **CPU Usage (Precise)**. Keep profiling separate from the timing trials. See [Microsoft's WPR and WPA guide](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-xperf-wpa-wpr).
+
+## The Rest of Your Life
+
+Try the glass preview first. The full scene traces 360 million primary rays before counting bounces.
+
+```powershell
+cargo run --release -- scenes/cornell_glass_preview.json glass-preview.ppm
+cargo run --release -- scenes/cornell_glass_final.json glass-final.ppm
+```
+
+All files below live in `scenes/`. The preview is 320 x 320. The other scenes are 600 x 600 with a maximum depth of 50.
+
+| JSON file | Samples per pixel | What changes |
+| --- | ---: | --- |
+| `cornell_random.json` | 64 | Independent random pixel samples |
+| `cornell_stratified.json` | 64 | One jittered sample per cell in an 8 x 8 grid |
+| `cornell_uniform.json` | 1,000 | Uniform hemisphere directions with cosine weighting |
+| `cornell_cosine.json` | 1,000 | Cosine-weighted directions and downward emission |
+| `cornell_light_two_sided.json` | 10 | Direct sampling with a panel that also illuminates the ceiling |
+| `cornell_light_only.json` | 10 | Direct sampling with a downward-facing panel |
+| `cornell_mixture.json` | 10 | Equal probability of sampling the material or the light |
+| `cornell_aluminum.json` | 1,000 | A reflective tall block |
+| `cornell_glass_light.json` | 1,000 | Glass sphere, with the ceiling light as the sampling target |
+| `cornell_glass_sphere.json` | 1,000 | Glass sphere as the sampling target |
+| `cornell_glass_final.json` | 1,000 | Both the glass sphere and the light as targets |
+| `cornell_glass_preview.json` | 64 | Faster preview of the same final scene |
+
+### Choosing where to send rays
+
+These fields go inside `camera`.
+
+```json
+{
+  "stratified": true,
+  "sampling": "mixture",
+  "importance": ["light", "glass"]
+}
+```
+
+- `stratified` defaults to `false`. When enabled, equal-area cells cover each pixel, including for non-square sample counts.
+- `material` is the default sampling mode. Diffuse surfaces use a cosine-weighted hemisphere. Volumes use the full sphere. `uniform_hemisphere` changes the diffuse proposal to a uniform hemisphere.
+- `targets` sends diffuse and volume samples only toward selected objects. This demonstration misses paths such as indirect wall reflections. Use `mixture` to keep those paths.
+- `mixture` chooses the material distribution half the time. Otherwise it chooses uniformly among all matching quads and spheres. The estimator evaluates the full mixture density for either choice. Metal and glass keep their own reflection and refraction rules.
+- `importance` lists material names for `targets` and `mixture`. The loader uses the geometry from the scene, including nested instances and shutter motion. Give an object its own material name to select it individually.
+- Set `one_sided` to `true` on a `diffuse_light` material to emit only from the front. For quads the front points along `u × v`. The default is two-sided.
+
+Run `cargo run --release --example monte_carlo` to compare the book's numerical estimators. The three estimates for the sphere and hemisphere integrals should approach 4π/3, π/2 and π/2.
+
+## The Next Week
+
+From the folder containing `Cargo.toml`, start with the preview.
+
+```powershell
+cargo run --release -- scenes/final_scene_preview.json book-preview.ppm
+```
+
+| Scene in `scenes/` | What to look for |
+| --- | --- |
+| `bouncing_spheres.json` | Moving diffuse spheres and a checkerboard ground |
+| `checkered_spheres.json` | A 3D checker pattern on two curved surfaces |
+| `earth.json` | Spherical UV coordinates with the [book's Earth map](https://raytracing.github.io/images/earthmap.jpg) |
+| `perlin_spheres.json` | Marble veins from Perlin noise and turbulence |
+| `quads.json` | Five colored parallelograms |
+| `simple_light.json` | A glowing sphere and panel |
+| `cornell_box.json` | Two rotated blocks and indirect light |
+| `cornell_smoke.json` | Dark and light smoke in the same room |
+| `final_scene_preview.json` | 400 x 400 pixels, 250 samples per pixel, depth 4 |
+| `final_scene.json` | 800 x 800 pixels, 10,000 samples per pixel, depth 40 |
+
+The two final scenes share the same geometry. The full render traces 6.4 billion primary rays, 160 times the preview count, with a higher bounce limit. Use a separate output path for each run. To make a faster draft, lower `image_width` and `samples_per_pixel` in a copy of the JSON file. Keep `earthmap.jpg` beside scenes that reference it.
+
+### Editing the new scenes
+
+- Set `camera.background` to a linear RGB array for constant illumination. Omit it to use the sky gradient. Black backgrounds need a visible or indirect light source.
+- A sphere moves from `center` to optional `center2` over the shutter interval. Every bounce of a ray uses the same random shutter time.
+- A `quad` has a corner `q` and two edge vectors `u` and `v`. A `box` has opposite corners `min` and `max`. Give each primitive a named `material`.
+- Put objects into a `group` using its `objects` array. Wrap an `object` in an `instance` to apply `rotate_y` in degrees about the origin, then `translate` by a vector.
+- A `constant_medium` fills a closed convex `boundary` with positive `density` and an `albedo`. Add the boundary separately if its surface should also be visible.
+- Lambertian `albedo`, medium `albedo`, and diffuse light `emission` accept RGB arrays or textures. Use `{"type":"image","path":"earthmap.jpg"}`, `{"type":"noise","scale":4}`, or `{"type":"checker","scale":0.32,"even":[0.2,0.3,0.1],"odd":[0.9,0.9,0.9]}`. Image paths resolve relative to the JSON file.
+
+The default median BVH can be replaced with SAH or brute force. Each CPU sample has a deterministic stream based on seed, pixel and sample index.
 
 ## Render a scene
 
@@ -37,7 +227,7 @@ cargo run --release -- <scene.json> [output.ppm]
 ```
 
 - Cargo forwards everything after `--` to the renderer. The first argument is required.
-- The second argument defaults to `image.ppm`. The renderer creates or overwrites that file directly. Avoid shell redirection with `>`.
+- The second argument defaults to `image.ppm`. The renderer stages output beside the destination before replacing the file. Avoid shell redirection with `>`.
 - Paths are relative to your terminal's working directory. Quote paths containing spaces. Create the output directory before rendering.
 - The renderer reports elapsed render time. The timer starts after scene loading.
 
@@ -54,7 +244,7 @@ cargo build --release
 .\\target\\release\\Render.exe scenes/metal.json metal.ppm
 ```
 
-**Earlier versions.** If the program asks you to choose `normals`, `hemisphere`, or `lambertian`, it still uses the earlier mode selector. That version accepts `cargo run --release -- lambertian`. The JSON version requires a main function that calls `parser::load_scene` and passes the loaded world and output path to the camera.
+For the isolated build directory used above, replace target with target/engine in direct executable paths.
 
 ## Windows setup
 
@@ -65,22 +255,7 @@ cargo build --release
 
 ### Dependencies
 
-For an existing checkout, use its `Cargo.toml` and `Cargo.lock`. When building the JSON version from scratch, these commands add the crates used by the examples.
-
-```powershell
-cargo add glam@0.30 rand@0.10
-cargo add serde --features derive
-cargo add serde_json
-```
-
-| Crate | Purpose |
-| --- | --- |
-| `glam` | Double-precision vectors, dot products, normalization, reflection, and interpolation |
-| `rand` | Pixel jitter and random scattering directions |
-| `serde` | Derives `Deserialize` for scene configuration types |
-| `serde_json` | Parses the JSON scene into Rust values |
-
-The PPM writer uses `std::io::BufWriter`. It needs no image encoding crate.
+Use the checked-in Cargo.toml and Cargo.lock. The default build includes the CPU renderers. Optional features are gpu, vulkan and viewer.
 
 ## Example scene
 
@@ -118,9 +293,9 @@ Save the following as `scenes/metal.json`. For quick previews, reduce `samples_p
 | `camera.samples_per_pixel` | Positive integer number of primary rays per pixel. At 400 × 225 and 100 samples this is 9 million primary rays, plus any scattered rays. |
 | `camera.max_depth` | Recursion budget. Zero returns black immediately. |
 | `materials` | Dictionary keyed by user-defined names. Multiple objects may reference the same name. |
-| `type` in a material | `lambertian` for diffuse scattering or `metal` for perfect reflection. |
+| `type` in a material | `lambertian`, `metal` with optional `fuzz`, `dielectric` with `refractive_index`, or `diffuse_light` with `emission`. |
 | `albedo` | Three linear RGB attenuation values, typically between 0 and 1. |
-| `objects` | Array of spheres. Each needs a three-number `center`, positive finite `radius`, and exact material name. |
+| `objects` | Array of primitives, groups, instances and media. Spheres need a three-number `center`, positive finite `radius`, and exact material name. |
 
 The optional camera fields below control the view. Scenes that omit them use the original pinhole camera.
 
@@ -137,41 +312,7 @@ The optional camera fields below control the view. Scenes that omit them use the
 
 ## Source guide
 
-| File | Responsibility |
-| --- | --- |
-| `src/main.rs` | Declare modules, read arguments, load the scene, and time the render |
-| `src/parser.rs` | Deserialize scene settings, resolve material names, and build the camera and world |
-| `src/math.rs` | Define `Real = f64` and use `glam::DVec3` for `Vec3`, `Point3`, and `Color` |
-| `src/ray.rs` | Store origin and direction, evaluate `ray.at(t)` |
-| `src/camera.rs` | Compute the viewport, generate rays, evaluate radiance, and average samples |
-| `src/sampling.rs` | Generate offsets within a pixel and random unit vectors |
-| `src/hittable.rs` | Define `Hittable`, `HitRecord`, `Interval`, and the nearest-hit search in `World` |
-| `src/sphere.rs` | Solve the ray–sphere intersection and calculate the outward normal |
-| `src/materials.rs` | Define `Material`, `ScatterRecord`, `Lambertian`, and `Metal` |
-| `src/color.rs` | Apply gamma correction and write integer RGB values |
-
-### How one pixel is rendered
-
-1. **Initialize the camera.** Once per render, calculate the upper-left pixel center and the horizontal and vertical spacing between pixels.
-2. **Sample the pixel.** Each call to `get_ray()` adds a random offset in `[-0.5, 0.5)` on each axis. This samples different parts of the pixel and softens jagged edges.
-3. **Find the closest hit.** A ray evaluates to `origin + t * direction`. Each sphere checks the nearer quadratic root first, then the farther one. The world reduces the upper bound whenever it finds a closer hit. The lower bound of 0.001 helps avoid a scattered ray immediately hitting its starting surface.
-4. **Scatter or return the sky.** A miss returns the sky gradient. On a hit, the normal faces against the incoming ray. A Lambertian material adds a random unit vector to that normal and falls back to the normal if the sum is nearly zero. Metal reflects the incoming direction about the normal.
-5. **Accumulate radiance.** Multiply the recursively traced color by the material's attenuation. Stop at the depth limit or when the material absorbs the ray.
-6. **Encode the pixel.** Average samples in linear space first. Apply the gamma-2 approximation once per channel using `sqrt(max(value, 0))`, clamp to `[0, 0.999]`, multiply by 256, and truncate to an integer.
-
-If the camera still uses the original mode names, select the `Mode::Lambertian` branch that calls `hit.mat.scatter(...)`. This branch handles both diffuse and metal surfaces. If you renamed it to `Mode::PathTracing`, use that name consistently in the parser and camera.
-
-### Ownership and lifetimes
-
-The world owns geometry through `Vec<Box<dyn Hittable>>`. Each sphere stores an `Arc<dyn Material>`. The parser clones the shared pointer when it assigns a material to a sphere. Dropping the parser's temporary lookup table leaves those materials alive.
-
-A hit only needs temporary access to its material. The sphere passes `self.mat.as_ref()` into `HitRecord::new`, and `HitRecord<'a>` stores `mat: &'a dyn Material`. The returned borrow is tied to the intersected object through `&self`. No reference count changes are needed for individual hits.
-
-```rust
-fn hit(&self, ray: &Ray, range: Interval) -> Option<HitRecord<'_>>;
-```
-
-A miss returns `None`. A hit returns `Some(record)`. Similarly, `Material::scatter` returns `Option<ScatterRecord>` containing attenuation and a scattered ray. The trait uses `&mut StdRng` so it can be called through `dyn Material`.
+See the [architecture](docs/architecture.md), [acceleration](docs/acceleration.md), [memory management](docs/memory-management.md) and [performance findings](docs/performance-analysis.md).
 
 ## Build and troubleshoot
 
@@ -183,25 +324,9 @@ A miss returns `None`. A hit returns `Some(record)`. Similarly, `Material::scatt
 | `cargo clippy` | Check for common mistakes |
 | `cargo build --release` | Build the optimized executable |
 
-### Unresolved import (E0432)
+### Unresolved import
 
-For this single-binary layout, put these declarations once at the top of `src/main.rs`. A `mod` declaration loads a module. A `use` statement brings one of its names into scope.
-
-```rust
-mod camera;
-mod color;
-mod hittable;
-mod materials;
-mod math;
-mod parser;
-mod ray;
-mod sampling;
-mod sphere;
-
-use crate::parser::load_scene;
-```
-
-Match filenames exactly. For example, if the file is `parse.rs`, use `mod parse;` and `use crate::parse::load_scene;` together. Check that `load_scene` is public.
+Library modules are declared in src/lib.rs. The executable imports them through the render library. Check feature flags for device or viewer modules.
 
 ### Other common issues
 
@@ -224,3 +349,17 @@ Match filenames exactly. For example, if the file is `parse.rs`, use `mod parse;
 - [Rust modules and paths](https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html)
 - [Serde enum representations](https://serde.rs/enum-representations.html)
 - [glam double-precision vector operations](https://docs.rs/glam/latest/glam/f64/struct.DVec3.html)
+
+## CPU transport experiments
+
+![EXR studio with nonlocal scattering and thin-lens focus](benchmarks/transport/portrait.png)
+
+The default build still renders offline. The [lighting and optics guide](docs/lighting-sss-camera.md) covers EXR and HDR environments, nonlocal photon-beam diffusion, radial distortion and RGB thin-lens focus. The [specular manifold sampling guide](docs/sms.md) covers mirror and glass caustics, filtered reference rendering, initialization experiments and the independent procedural glint test.
+
+```powershell
+cargo run --release -- scenes/optics/studio.json --output studio.png
+cargo run --release -- scenes/sms/mirror.json --sms-mode combined --output mirror.png
+cargo run --release -- scenes/sms/slab.json --sms-mode sms_only --output slab.png
+```
+
+See [measurements, scope and regression checks](docs/transport-results.md) for tested combinations. These are CPU-only features. Use an explicit CPU backend for preview.

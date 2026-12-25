@@ -1,0 +1,17 @@
+{
+  "height": 960,
+  "light_paths": 0,
+  "mean": [
+    0.07201759306689574,
+    0.09399689431419452,
+    0.1337393786883533
+  ],
+  "samples": 40,
+  "scene": "shoes",
+  "seconds": 77.6668696,
+  "seed": 42,
+  "source": "target/study-assets/Glints/SMS/results/Figure_19_GlintsComparison/shoes_sms.xml",
+  "threads": 10,
+  "triangles": 53248,
+  "width": 960
+}

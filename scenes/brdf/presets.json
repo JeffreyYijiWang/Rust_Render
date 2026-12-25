@@ -1,0 +1,166 @@
+{
+  "matte-plastic": {
+    "type": "disney",
+    "base_color": [
+      0.3,
+      0.08,
+      0.02
+    ],
+    "roughness": 0.78,
+    "metallic": 0
+  },
+  "glossy-plastic": {
+    "type": "disney",
+    "base_color": [
+      0.16,
+      0.33,
+      0.5
+    ],
+    "roughness": 0.2,
+    "metallic": 0
+  },
+  "polished-gold": {
+    "type": "disney",
+    "base_color": [
+      1,
+      0.71,
+      0.29
+    ],
+    "roughness": 0.14,
+    "metallic": 1
+  },
+  "rough-gold": {
+    "type": "disney",
+    "base_color": [
+      1,
+      0.71,
+      0.29
+    ],
+    "roughness": 0.52,
+    "metallic": 1
+  },
+  "copper": {
+    "type": "disney",
+    "base_color": [
+      0.95,
+      0.64,
+      0.54
+    ],
+    "roughness": 0.23,
+    "metallic": 1
+  },
+  "silver": {
+    "type": "disney",
+    "base_color": [
+      0.97,
+      0.96,
+      0.91
+    ],
+    "roughness": 0.15,
+    "metallic": 1
+  },
+  "brushed-aluminum": {
+    "type": "disney",
+    "base_color": [
+      0.91,
+      0.92,
+      0.92
+    ],
+    "roughness": 0.36,
+    "metallic": 1,
+    "anisotropic": 0.85
+  },
+  "ceramic": {
+    "type": "disney",
+    "base_color": [
+      0.85,
+      0.8,
+      0.72
+    ],
+    "roughness": 0.21,
+    "metallic": 0,
+    "clearcoat": 0.5
+  },
+  "automotive-paint": {
+    "type": "disney",
+    "base_color": [
+      0.015,
+      0.08,
+      0.54
+    ],
+    "roughness": 0.26,
+    "metallic": 0.22,
+    "clearcoat": 1,
+    "clearcoat_gloss": 0.9
+  },
+  "velvet": {
+    "type": "disney",
+    "base_color": [
+      0.35,
+      0.012,
+      0.045
+    ],
+    "roughness": 0.83,
+    "metallic": 0,
+    "sheen": 1,
+    "sheen_tint": 0.65
+  },
+  "rubber": {
+    "type": "disney",
+    "base_color": [
+      0.025,
+      0.026,
+      0.03
+    ],
+    "roughness": 0.82,
+    "metallic": 0
+  },
+  "glass": {
+    "type": "disney_bsdf",
+    "base_color": [
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.025,
+    "metallic": 0,
+    "ior": 1.5,
+    "specular_transmission": 1
+  },
+  "rough-glass": {
+    "type": "disney_bsdf",
+    "base_color": [
+      0.95,
+      1,
+      0.99
+    ],
+    "roughness": 0.28,
+    "metallic": 0,
+    "ior": 1.5,
+    "specular_transmission": 1
+  },
+  "water": {
+    "type": "disney_bsdf",
+    "base_color": [
+      0.86,
+      0.98,
+      1
+    ],
+    "roughness": 0.06,
+    "metallic": 0,
+    "ior": 1.333,
+    "specular_transmission": 1
+  },
+  "diamond": {
+    "type": "disney_bsdf",
+    "base_color": [
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.035,
+    "metallic": 0,
+    "ior": 2.417,
+    "specular_transmission": 1
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "8_sphere": {
+    "source": "target/sms-kit/SMS/results/Figure_8_Constraints/sphere.xml",
+    "sha256": "bf558696a0be729be505ac28fa2cc72d709534642a994be8930bf86bb611a87b",
+    "objects": 3,
+    "lights": 1,
+    "integrator": "path_sms_ss",
+    "features": [
+      "dielectric",
+      "diffuse",
+      "rectangle",
+      "sphere"
+    ],
+    "overrides": "Explicit CLI preset, angle_difference except half-vector controls. CLI overrides film width, samples and trials."
+  },
+  "9_plane": {
+    "source": "target/sms-kit/SMS/results/Figure_9_Twostage/plane.xml",
+    "sha256": "9d4084d52c673969a8f6e69846a5ac2c7b5a1724a85f7be70093105f27d06f57",
+    "objects": 3,
+    "lights": 1,
+    "integrator": "path_sms_ss",
+    "features": [
+      "conductor",
+      "diffuse",
+      "normalmap",
+      "rectangle"
+    ],
+    "overrides": "Explicit CLI preset, angle_difference except half-vector controls. CLI overrides film width, samples and trials."
+  },
+  "9_sphere": {
+    "source": "target/sms-kit/SMS/results/Figure_9_Twostage/sphere.xml",
+    "sha256": "7132c09d8348928c3344a7eef41874aa4eb972b3c96548e8583c9bcf2f25e9a5",
+    "objects": 3,
+    "lights": 1,
+    "integrator": "path_sms_ss",
+    "features": [
+      "dielectric",
+      "diffuse",
+      "normalmap",
+      "rectangle",
+      "sphere"
+    ],
+    "overrides": "Explicit CLI preset, angle_difference except half-vector controls. CLI overrides film width, samples and trials."
+  },
+  "6_sphere_pt": {
+    "source": "target/sms-kit/SMS/results/Figure_6_Sequence/sphere_pt.xml",
+    "sha256": "793674f25d9aaabdd1f625e678a929f9ac37fdc869457c38af74a692995f3f81",
+    "objects": 3,
+    "lights": 1,
+    "integrator": "path_filtered_ss",
+    "features": [
+      "dielectric",
+      "diffuse",
+      "normalmap",
+      "rectangle",
+      "sphere"
+    ],
+    "overrides": "Explicit CLI preset, angle_difference except half-vector controls. CLI overrides film width, samples and trials."
+  },
+  "6_sphere_sms": {
+    "source": "target/sms-kit/SMS/results/Figure_6_Sequence/sphere_sms.xml",
+    "sha256": "9f0eac81c15274ea51cfa6b246d1dbee43c41f03ef6b191330bee6d6605ac9fb",
+    "objects": 3,
+    "lights": 1,
+    "integrator": "path_sms_ss",
+    "features": [
+      "dielectric",
+      "diffuse",
+      "normalmap",
+      "rectangle",
+      "sphere"
+    ],
+    "overrides": "Explicit CLI preset, angle_difference except half-vector controls. CLI overrides film width, samples and trials."
+  },
+  "10_plane_notebook": {
+    "source": "target/sms-kit/SMS/results/Figure_10_TwostageSolutions/plane_notebook.xml",
+    "sha256": "f4a11569176a7cdf01c5a310327f1c182982556b8acd783fa19311846912877b",
+    "objects": 3,
+    "lights": 1,
+    "integrator": "path",
+    "features": [
+      "conductor",
+      "diffuse",
+      "normalmap",
+      "rectangle"
+    ],
+    "overrides": "Explicit CLI preset, angle_difference except half-vector controls. CLI overrides film width, samples and trials."
+  },
+  "10_plane_notebook_smoothed": {
+    "source": "target/sms-kit/SMS/results/Figure_10_TwostageSolutions/plane_notebook_smoothed.xml",
+    "sha256": "1dab4224d7db2512df472b6843f1968568b5c05b45ade59fef1893a32d05f347",
+    "objects": 3,
+    "lights": 1,
+    "integrator": "path",
+    "features": [
+      "conductor",
+      "diffuse",
+      "rectangle"
+    ],
+    "overrides": "Explicit CLI preset, angle_difference except half-vector controls. CLI overrides film width, samples and trials."
+  },
+  "13_scene": {
+    "source": "target/sms-kit/SMS/results/Figure_1_13_Teaser/scene.xml",
+    "sha256": "7e0430268a104ed6b49556c4cfd6da7362c3062b7f7f90d39d8d927b22da81d3",
+    "objects": 50,
+    "lights": 7,
+    "integrator": "path_sms_teaser",
+    "features": [
+      "blendbsdf",
+      "conductor",
+      "dielectric",
+      "diffuse",
+      "envmap",
+      "mask",
+      "normalmap",
+      "obj",
+      "point",
+      "roughplastic",
+      "spot"
+    ],
+    "overrides": "Partial forward-lighting approximation, no teaser SMS/PT"
+  },
+  "13_scene_comparison_pt": {
+    "source": "target/sms-kit/SMS/results/Figure_1_13_Teaser/scene_comparison_pt.xml",
+    "sha256": "c1dc727e5759d8b39fe9c855426412c4af7f64e3872e770078dd644e3c366c96",
+    "objects": 38,
+    "lights": 7,
+    "integrator": "path_filtered_teaser",
+    "features": [
+      "dielectric",
+      "diffuse",
+      "envmap",
+      "mask",
+      "normalmap",
+      "obj",
+      "point",
+      "roughconductor",
+      "roughdielectric",
+      "roughplastic",
+      "spot"
+    ],
+    "overrides": "Partial forward-lighting approximation, no teaser SMS/PT"
+  },
+  "13_scene_comparison_sms": {
+    "source": "target/sms-kit/SMS/results/Figure_1_13_Teaser/scene_comparison_sms.xml",
+    "sha256": "a1dc7598328fc2813f979a0e416d5b0a85d9ace0285a77c0434a430bc7e1d250",
+    "objects": 38,
+    "lights": 7,
+    "integrator": "path_sms_teaser",
+    "features": [
+      "conductor",
+      "dielectric",
+      "diffuse",
+      "envmap",
+      "mask",
+      "normalmap",
+      "obj",
+      "point",
+      "roughplastic",
+      "spot"
+    ],
+    "overrides": "Partial forward-lighting approximation, no teaser SMS/PT"
+  }
+}

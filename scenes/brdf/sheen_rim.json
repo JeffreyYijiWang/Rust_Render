@@ -1,0 +1,74 @@
+{
+  "camera": {
+    "image_width": 196,
+    "image_height": 196,
+    "aspect_ratio": 1,
+    "samples_per_pixel": 512,
+    "max_depth": 2,
+    "lookfrom": [
+      0,
+      0,
+      40
+    ],
+    "lookat": [
+      0,
+      0,
+      0
+    ],
+    "vfov": 3.0359657782397877,
+    "focus_dist": 40
+  },
+  "renderer": {
+    "integrator": "mis",
+    "acceleration": "sah",
+    "seed": 42
+  },
+  "environment": {
+    "type": "latlong",
+    "path": "../optics/maps/disney_studio.exr",
+    "camera_visible": false,
+    "sampling": "importance",
+    "intensity": 1
+  },
+  "materials": {
+    "subject": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 1.0
+    }
+  },
+  "objects": [
+    {
+      "type": "sphere",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 1,
+      "material": "subject"
+    }
+  ],
+  "lights": [
+    {
+      "type": "directional",
+      "direction": [
+        0,
+        -0.54,
+        0.84
+      ],
+      "radiance": [
+        2.3,
+        2.3,
+        2.3
+      ]
+    }
+  ]
+}

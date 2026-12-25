@@ -1,0 +1,36 @@
+{
+  "height": 900,
+  "pairs": 12,
+  "samples_per_pair": 16,
+  "seconds": 173.838958,
+  "seed": 42,
+  "stats": {
+    "evaluations": 35553631,
+    "histogram": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_repeats": 0,
+    "repeats": 0,
+    "roots": 35553630,
+    "success": 35553630,
+    "trials": 35553631,
+    "visible": 8136809
+  },
+  "width": 1440
+}

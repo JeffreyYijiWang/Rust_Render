@@ -1,0 +1,12 @@
+   Compiling Render v0.1.0 (C:\Users\Jeffr\OneDrive\Documents\PROJECTS\Rust_Render\Render)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.21s
+     Running unittests examples\brdf_audit.rs (target\engine\debug\examples\brdf_audit-73ea1dad9018ddac.exe)
+
+running 4 tests
+test slices::tests::geometry ... ok
+test merl::merl_nodes_and_interpolation ... ok
+test unique_grid ... ok
+test slices::tests::hdr ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+

@@ -1,0 +1,29 @@
+{
+  "camera": {
+    "aspect_ratio": 1,
+    "image_width": 400,
+    "samples_per_pixel": 100,
+    "max_depth": 50,
+    "background": [0.7, 0.8, 1],
+    "vfov": 80,
+    "lookfrom": [0, 0, 9],
+    "lookat": [0, 0, 0],
+    "vup": [0, 1, 0],
+    "defocus_angle": 0,
+    "focus_dist": 10
+  },
+  "materials": {
+    "red": {"type": "lambertian", "albedo": [1, 0.2, 0.2]},
+    "green": {"type": "lambertian", "albedo": [0.2, 1, 0.2]},
+    "blue": {"type": "lambertian", "albedo": [0.2, 0.2, 1]},
+    "orange": {"type": "lambertian", "albedo": [1, 0.5, 0]},
+    "teal": {"type": "lambertian", "albedo": [0.2, 0.8, 0.8]}
+  },
+  "objects": [
+    {"type": "quad", "q": [-3, -2, 5], "u": [0, 0, -4], "v": [0, 4, 0], "material": "red"},
+    {"type": "quad", "q": [-2, -2, 0], "u": [4, 0, 0], "v": [0, 4, 0], "material": "green"},
+    {"type": "quad", "q": [3, -2, 1], "u": [0, 0, 4], "v": [0, 4, 0], "material": "blue"},
+    {"type": "quad", "q": [-2, 3, 1], "u": [4, 0, 0], "v": [0, 0, 4], "material": "orange"},
+    {"type": "quad", "q": [-2, -3, 5], "u": [4, 0, 0], "v": [0, 0, -4], "material": "teal"}
+  ]
+}

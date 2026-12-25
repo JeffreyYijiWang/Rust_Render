@@ -1,0 +1,142 @@
+{
+  "teapot": {
+    "height": 648,
+    "light_paths": 0,
+    "mean": [
+      0.3368564848867778,
+      0.3288749738738098,
+      0.34377313817438254
+    ],
+    "samples": 20,
+    "scene": "teapot",
+    "seconds": 126.1505778,
+    "seed": 42,
+    "source": "target/study-assets/teapot-full/scene_v0.6.xml",
+    "threads": 10,
+    "triangles": 126744,
+    "width": 1152,
+    "display_scale": 1.0,
+    "denoised": true,
+    "renderer": "Rust sms_figures beauty"
+  },
+  "water": {
+    "height": 576,
+    "light_paths": 0,
+    "mean": [
+      0.17930716992817994,
+      0.2778804657315442,
+      0.34251646133868485
+    ],
+    "samples": 16,
+    "scene": "water",
+    "seconds": 61.3181912,
+    "seed": 42,
+    "source": "target/study-assets/Glints/glass-of-water/scene_v0.6.xml",
+    "threads": 10,
+    "triangles": 406387,
+    "width": 1024,
+    "display_scale": 0.72,
+    "denoised": true,
+    "renderer": "Rust sms_figures beauty"
+  },
+  "testball": {
+    "height": 720,
+    "light_paths": 0,
+    "mean": [
+      0.2821586652867581,
+      0.2456042127329892,
+      0.2471060380965923
+    ],
+    "samples": 32,
+    "scene": "testball",
+    "seconds": 37.7480422,
+    "seed": 42,
+    "source": "target/study-assets/material-testball/scene_v0.6.xml",
+    "threads": 10,
+    "triangles": 80770,
+    "width": 1280,
+    "display_scale": 1.05,
+    "denoised": true,
+    "renderer": "Rust sms_figures beauty"
+  },
+  "slab": {
+    "height": 720,
+    "light_paths": 9437184,
+    "mean": [
+      0.33377024744599776,
+      0.0833498893642924,
+      0.005058955238429347
+    ],
+    "samples": 12,
+    "scene": "slab",
+    "seconds": 14.1617266,
+    "seed": 42,
+    "source": "target/study-assets/Glints/SMS/results/Figure_18_DoubleRefraction/slab_sms.xml",
+    "threads": 10,
+    "triangles": 135172,
+    "width": 1280,
+    "display_scale": 1.15,
+    "denoised": false,
+    "renderer": "Rust sms_figures beauty"
+  },
+  "curved": {
+    "height": 960,
+    "light_paths": 0,
+    "mean": [
+      0.3031869181791616,
+      0.26293252270690587,
+      0.24223620616904093
+    ],
+    "samples": 48,
+    "scene": "curved",
+    "seconds": 15.0371228,
+    "seed": 42,
+    "source": "target/study-assets/Glints/SMS/results/Figure_12_GlintsMIS/curved.xml",
+    "threads": 10,
+    "triangles": 2050,
+    "width": 960,
+    "display_scale": 1.05,
+    "denoised": true,
+    "renderer": "Rust sms_figures beauty"
+  },
+  "kettle": {
+    "height": 960,
+    "light_paths": 0,
+    "mean": [
+      0.058339730277814,
+      0.037200673115809386,
+      0.0638112025666751
+    ],
+    "samples": 40,
+    "scene": "kettle",
+    "seconds": 42.1823689,
+    "seed": 42,
+    "source": "target/study-assets/Glints/SMS/results/Figure_19_GlintsComparison/kettle_sms.xml",
+    "threads": 10,
+    "triangles": 65810,
+    "width": 960,
+    "display_scale": 2.2,
+    "denoised": true,
+    "renderer": "Rust sms_figures beauty"
+  },
+  "shoes": {
+    "height": 960,
+    "light_paths": 0,
+    "mean": [
+      0.07201759306689574,
+      0.09399689431419452,
+      0.1337393786883533
+    ],
+    "samples": 40,
+    "scene": "shoes",
+    "seconds": 77.6668696,
+    "seed": 42,
+    "source": "target/study-assets/Glints/SMS/results/Figure_19_GlintsComparison/shoes_sms.xml",
+    "threads": 10,
+    "triangles": 53248,
+    "width": 960,
+    "display_scale": 1.4,
+    "denoised": true,
+    "renderer": "Rust sms_figures beauty"
+  }
+}

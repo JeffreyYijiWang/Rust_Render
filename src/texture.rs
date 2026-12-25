@@ -70,14 +70,17 @@ impl TextureConfig {
 
 impl Texture {
     pub fn value(&self, hit: &HitRecord) -> Color {
+        self.value_linear(hit, false)
+    }
+    pub fn value_linear(&self, hit: &HitRecord, srgb: bool) -> Color {
         match self {
             Self::Solid(c) => *c,
             Self::Checker(scale, even, odd) => {
                 let cell = (hit.p / *scale).floor();
                 if cell.element_sum().rem_euclid(2.) == 0. {
-                    even.value(hit)
+                    even.value_linear(hit, srgb)
                 } else {
-                    odd.value(hit)
+                    odd.value_linear(hit, srgb)
                 }
             }
             Self::Image(img, wrap, bilinear) => {
@@ -93,7 +96,16 @@ impl Texture {
                     Color::from_array(
                         img.get_pixel(index(x, img.width()), index(y, img.height()))
                             .0
-                            .map(|c| c as f64 / 255.),
+                            .map(|c| {
+                                let x = c as f64 / 255.;
+                                if !srgb {
+                                    x
+                                } else if x <= 0.04045 {
+                                    x / 12.92
+                                } else {
+                                    ((x + 0.055) / 1.055).powf(2.4)
+                                }
+                            }),
                     )
                 };
                 let x = u * img.width() as f64;

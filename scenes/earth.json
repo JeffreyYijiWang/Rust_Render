@@ -1,0 +1,21 @@
+{
+  "camera": {
+    "aspect_ratio": 1.7777777777777777,
+    "image_width": 400,
+    "samples_per_pixel": 100,
+    "max_depth": 50,
+    "background": [0.7, 0.8, 1],
+    "vfov": 20,
+    "lookfrom": [0, 0, 12],
+    "lookat": [0, 0, 0],
+    "vup": [0, 1, 0],
+    "defocus_angle": 0,
+    "focus_dist": 10
+  },
+  "materials": {
+    "earth": {"type": "lambertian", "albedo": {"type": "image", "path": "earthmap.jpg"}}
+  },
+  "objects": [
+    {"type": "sphere", "center": [0, 0, 0], "radius": 2, "material": "earth"}
+  ]
+}

@@ -1,0 +1,52 @@
+ M .gitignore
+ M Cargo.lock
+ M Cargo.toml
+ M README.md
+ M build.rs
+ M final_scene_preview.ppm
+ M src/camera.rs
+ M src/hittable.rs
+ M src/integrator.rs
+ M src/lib.rs
+ M src/main.rs
+ M src/materials.rs
+ M src/parser.rs
+ M src/pdf.rs
+ M src/progressive.rs
+ M src/renderer.rs
+ M src/texture.rs
+ M src/trace.wgsl
+?? FINAL.ppm
+?? benches/
+?? benchmarks/
+?? captures/cornell_glass_final.png
+?? captures/final-preview-7-rounds/report.html
+?? captures/final-preview-7-rounds/summary.csv
+?? captures/final-preview-scaling/
+?? captures/rest-scenes.png
+?? docs/
+?? examples/
+?? final_preview.ppm
+?? glass.ppm
+?? image.ppm
+?? scenes/
+?? shaders/
+?? src/benchmark.html
+?? src/benchmark.rs
+?? src/brdf/
+?? src/compare.rs
+?? src/controller.rs
+?? src/diffusion.rs
+?? src/dispatch.rs
+?? src/environment.rs
+?? src/gpu.rs
+?? src/optics.rs
+?? src/output.rs
+?? src/packed.rs
+?? src/settings.rs
+?? src/sms/
+?? src/viewer.rs
+?? src/viewer/
+?? src/vulkan.rs
+?? tests/
+?? tools/

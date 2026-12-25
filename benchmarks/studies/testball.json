@@ -1,0 +1,17 @@
+{
+  "height": 720,
+  "light_paths": 0,
+  "mean": [
+    0.2821586652867581,
+    0.2456042127329892,
+    0.2471060380965923
+  ],
+  "samples": 32,
+  "scene": "testball",
+  "seconds": 37.7480422,
+  "seed": 42,
+  "source": "target/study-assets/material-testball/scene_v0.6.xml",
+  "threads": 10,
+  "triangles": 80770,
+  "width": 1280
+}

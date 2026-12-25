@@ -1,0 +1,11 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "height": 900,
+  "max_depth": 24,
+  "samples": 512,
+  "scene": "glasslab",
+  "seconds": 300.2255122,
+  "seed": 42,
+  "triangles": 57280,
+  "width": 1440
+}

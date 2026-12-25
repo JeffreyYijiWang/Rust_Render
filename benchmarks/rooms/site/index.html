@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portraits and interiors · Rust renderer</title>
+<style>
+body{background:#151719;color:#f3eee6;font:16px/1.5 system-ui;margin:auto;max-width:1250px;padding:4vw}
+header,footer{border-top:1px solid #555;padding:22px 0}
+h1,h2{font:normal clamp(36px,6vw,76px)/1.12 Georgia,serif;margin:12px 0}
+h2{font-size:32px}small,a{color:#e5bb89}p,footer{color:#cbcaca}p{max-width:65ch;margin:8px 0}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:42px 3vw;margin:14px 0 50px}
+a{text-underline-offset:4px}
+.compare{--split:50%;position:relative;overflow:hidden;margin-bottom:12px;background:#292929}
+.compare img{width:100%;height:auto;display:block}
+.compare .original{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid #e5bb89;outline-offset:4px}
+.divide{position:absolute;top:0;bottom:0;left:var(--split);transform:translateX(-50%);width:2px;background:white;box-shadow:0 0 5px #0009;pointer-events:none}
+.divide:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#151719de;border:2px solid white;border-radius:50%;width:38px;text-align:center;font:24px/38px system-ui}
+.labels{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;color:#efe1cc}
+.labels span:last-child{text-align:right}
+</style>
+<header><small>RUST RENDERER &nbsp; / &nbsp; LIGHTING STUDIES</small><h1>Portraits and interiors</h1>
+<p>Drag across each image to reveal the reference on the left or the final Rust render on the right. Use the arrow keys for fine adjustments.</p></header><main><article>
+<div class="labels"><span>Original · ambient occlusion</span><span>Rust · final</span></div>
+<div class="compare">
+<img src="ajax.png" alt="Ajax — Rust final" width="768" height="768">
+<img class="original" src="ajax-reference.png" alt="Ajax — Original · ambient occlusion" width="768" height="768">
+<span class="divide"></span>
+<input type="range" min="0" max="100" value="50" aria-label="Ajax — percentage of Original · ambient occlusion visible">
+</div>
+<small>01 &nbsp; / &nbsp; 768 × 768 · 32 spp</small><h2>Ajax</h2><p>A warm key shapes the face, with cool fill under the helmet and a rim along the shoulder.</p>
+<a href="ajax-reference.png">Left PNG</a> &nbsp; · &nbsp; <a href="ajax.png">Final PNG</a></article><article>
+<div class="labels"><span>Rust · before denoising</span><span>Rust · final</span></div>
+<div class="compare">
+<img src="dragon.png" alt="Dragon — Rust final" width="768" height="768">
+<img class="original" src="dragon-reference.png" alt="Dragon — Rust · before denoising" width="768" height="768">
+<span class="divide"></span>
+<input type="range" min="0" max="100" value="50" aria-label="Dragon — percentage of Rust · before denoising visible">
+</div>
+<small>02 &nbsp; / &nbsp; 768 × 768 · 32 spp</small><h2>Dragon</h2><p>The same three lights trace the horns and scales above a matte floor.</p>
+<a href="dragon-reference.png">Left PNG</a> &nbsp; · &nbsp; <a href="dragon.png">Final PNG</a></article><article>
+<div class="labels"><span>Original · Tungsten</span><span>Rust · final</span></div>
+<div class="compare">
+<img src="water-caustic.png" alt="Water caustic — Rust final" width="1024" height="1024">
+<img class="original" src="water-caustic-reference.png" alt="Water caustic — Original · Tungsten" width="1024" height="1024">
+<span class="divide"></span>
+<input type="range" min="0" max="100" value="50" aria-label="Water caustic — percentage of Original · Tungsten visible">
+</div>
+<small>03 &nbsp; / &nbsp; 1024 × 1024 · 50 spp · 16,777,216 light paths</small><h2>Water caustic</h2><p>Light refracts through the waves and gathers into bright bands on the walls and floor.</p>
+<a href="water-caustic-reference.png">Left PNG</a> &nbsp; · &nbsp; <a href="water-caustic.png">Final PNG</a></article><article>
+<div class="labels"><span>Original · Tungsten</span><span>Rust · final</span></div>
+<div class="compare">
+<img src="veach-bidir.png" alt="Veach’s room — Rust final" width="1024" height="1024">
+<img class="original" src="veach-bidir-reference.png" alt="Veach’s room — Original · Tungsten" width="1024" height="1024">
+<span class="divide"></span>
+<input type="range" min="0" max="100" value="50" aria-label="Veach’s room — percentage of Original · Tungsten visible">
+</div>
+<small>04 &nbsp; / &nbsp; 1024 × 1024 · 50 spp · 16,777,216 light paths</small><h2>Veach’s room</h2><p>An upward lamp lights the ceiling while a narrow beam passes through glass onto the table.</p>
+<a href="veach-bidir-reference.png">Left PNG</a> &nbsp; · &nbsp; <a href="veach-bidir.png">Final PNG</a></article></main>
+<script>
+for (const slider of document.querySelectorAll('.compare input')) {
+  const update = () => slider.parentElement.style.setProperty('--split', slider.value + '%');
+  slider.addEventListener('input', update);
+  update();
+}
+</script>
+<footer>Final images rendered in Rust with CPU parallelism, Open Image Denoise and highlight compression.
+Ajax uses the DIRT ambient occlusion reference. The dragon shows the same Rust exposure before and after denoising.
+<p>Room scenes by Benedikt Bitterli, CC0 · <a href="water-caustic.txt">Water</a> · <a href="veach-bidir.txt">Veach</a></p></footer></html>

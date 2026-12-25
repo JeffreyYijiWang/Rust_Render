@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "source": "target/sms-kit/SMS/results/Figure_8_Constraints/sphere.xml",
+  "defaults": {
+    "spp": "32",
+    "samples_per_pass": "4294967295",
+    "timeout": "-1.0",
+    "caustics_biased": "false",
+    "caustics_twostage": "false",
+    "caustics_halfvector_constraints": "false",
+    "caustics_mnee_init": "false",
+    "caustics_max_iterations": "20",
+    "caustics_solver_threshold": "0.0001",
+    "caustics_uniqueness_threshold": "0.0001",
+    "caustics_max_trials": "10000000"
+  },
+  "integrator": "path_sms_ss",
+  "options": {
+    "max_depth": "6",
+    "samples_per_pass": "4294967295",
+    "timeout": "-1.0",
+    "biased": "false",
+    "twostage": "false",
+    "halfvector_constraints": "false",
+    "mnee_init": "false",
+    "max_iterations": "20",
+    "solver_threshold": "0.0001",
+    "uniqueness_threshold": "0.0001",
+    "max_trials": "10000000"
+  },
+  "camera": {
+    "eye": [
+      10.0,
+      11.0,
+      10.0
+    ],
+    "forward": [
+      -0.5677329558036596,
+      -0.5961196035938425,
+      -0.5677329558036596
+    ],
+    "right": [
+      0.7071067811865476,
+      -0.0,
+      -0.7071067811865476
+    ],
+    "up": [
+      -0.4215202140994427,
+      0.8028956459037003,
+      -0.4215202140994427
+    ],
+    "vfov": 48.00000000000001,
+    "width": 800,
+    "height": 800,
+    "clip": [
+      0.0001,
+      1000000.0
+    ],
+    "sampler": "independent",
+    "spp": 32
+  },
+  "ior": 1.5041833412144834,
+  "objects": [
+    {
+      "kind": "rectangle",
+      "p": [
+        43.30127018922193,
+        25.000000000000007,
+        4.80740671595891e-15
+      ],
+      "u": [
+        2.2204460492503132e-17,
+        0.0,
+        -0.2
+      ],
+      "v": [
+        0.10000000000000013,
+        -0.17320508075688767,
+        1.110223024625158e-17
+      ],
+      "flags": [
+        "caustic_emitter_single"
+      ],
+      "le": [
+        30000.0,
+        30000.0,
+        30000.0
+      ],
+      "layers": [
+        "diffuse"
+      ],
+      "bsdf": "<bsdf type=\"diffuse\" id=\"light\">\n            <spectrum name=\"reflectance\" value=\"0.0\" />\n        </bsdf>",
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "rectangle",
+      "p": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "u": [
+        400.0,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        4.440892098500626e-14,
+        -400.0
+      ],
+      "flags": [
+        "caustic_receiver"
+      ],
+      "layers": [
+        "diffuse"
+      ],
+      "bsdf": "<bsdf type=\"diffuse\">\n            <spectrum name=\"reflectance\" type=\"bitmap\">\n                <string name=\"filename\" value=\"textures/[2K]Tiles71/Tiles71_col.jpg\" />\n                <transform name=\"to_uv\">\n                    <scale x=\"40\" y=\"40\" />\n                </transform>\n            </spectrum>\n        </bsdf>",
+      "texture": "textures/[2K]Tiles71/Tiles71_col.jpg",
+      "repeat": 40.0
+    },
+    {
+      "kind": "sphere",
+      "p": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "u": [
+        6.5,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        6.5,
+        0.0
+      ],
+      "flags": [
+        "caustic_caster_single"
+      ],
+      "radius": 6.5,
+      "layers": [
+        "dielectric"
+      ],
+      "bsdf": "<bsdf type=\"dielectric\" />"
+    }
+  ],
+  "lights": [],
+  "name": "8_sphere"
+}

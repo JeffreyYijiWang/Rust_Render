@@ -1,0 +1,297 @@
+{
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "camera": {
+    "aspect_ratio": 1.3333333333333333,
+    "clip": [
+      0.01,
+      100.0
+    ],
+    "image_height": 375,
+    "image_width": 500,
+    "lookat": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lookfrom": [
+      0.0,
+      40.0,
+      40.0
+    ],
+    "max_depth": 12,
+    "samples_per_pixel": 5000,
+    "vfov": 21.18351301481158,
+    "vup": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "materials": {
+    "shape_0": {
+      "emission": [
+        70000.0,
+        70000.0,
+        70000.0
+      ],
+      "one_sided": true,
+      "type": "diffuse_light"
+    },
+    "shape_1": {
+      "emission": [
+        1.78823529,
+        0.20392157,
+        0.21960784
+      ],
+      "one_sided": true,
+      "type": "diffuse_light"
+    },
+    "shape_2": {
+      "emission": [
+        1.78823529,
+        0.20392157,
+        0.21960784
+      ],
+      "one_sided": true,
+      "type": "diffuse_light"
+    },
+    "shape_3": {
+      "emission": [
+        0.43137255,
+        0.98823529,
+        1.44313725
+      ],
+      "one_sided": true,
+      "type": "diffuse_light"
+    },
+    "shape_4": {
+      "emission": [
+        0.43137255,
+        0.98823529,
+        1.44313725
+      ],
+      "one_sided": true,
+      "type": "diffuse_light"
+    },
+    "shape_5": {
+      "emission": [
+        0.60392157,
+        1.37254902,
+        0.58039216
+      ],
+      "one_sided": true,
+      "type": "diffuse_light"
+    },
+    "shape_6": {
+      "emission": [
+        0.60392157,
+        1.37254902,
+        0.58039216
+      ],
+      "one_sided": true,
+      "type": "diffuse_light"
+    },
+    "shape_7": {
+      "albedo": [
+        0.1,
+        0.1,
+        0.14
+      ],
+      "type": "lambertian"
+    },
+    "shape_8": {
+      "albedo": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "type": "lambertian"
+    }
+  },
+  "mitsuba": {
+    "defaults": {
+      "c1": "1.78823529 0.20392157 0.21960784",
+      "c2": "0.43137255 0.98823529 1.44313725",
+      "c3": "0.60392157 1.37254902 0.58039216",
+      "p1": "9.476, 2.711, 3.194",
+      "p2": "0.731, 2.595, -9.973",
+      "p3": "7.808, 1.641, -6.248",
+      "r": "0.05",
+      "spp": "5000",
+      "x": "4.218, 0.000, -3.074",
+      "y": "-11.982, 10.000, 8.050"
+    },
+    "far": 100.0,
+    "filter": "gaussian",
+    "integrator": "direct",
+    "near": 0.01,
+    "roles": {},
+    "sampler": "independent"
+  },
+  "objects": [
+    {
+      "material": "shape_0",
+      "q": [
+        -12.1,
+        10.0,
+        7.9
+      ],
+      "type": "quad",
+      "u": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        1.2246467991473533e-17,
+        0.2
+      ]
+    },
+    {
+      "material": "shape_1",
+      "p0": [
+        4.218,
+        0.0,
+        -3.074
+      ],
+      "p1": [
+        9.476,
+        2.711,
+        3.194
+      ],
+      "radius": 0.05,
+      "seam": null,
+      "type": "cylinder"
+    },
+    {
+      "material": "shape_2",
+      "p0": [
+        9.476,
+        2.711,
+        3.194
+      ],
+      "p1": [
+        -11.982,
+        10.0,
+        8.05
+      ],
+      "radius": 0.05,
+      "seam": null,
+      "type": "cylinder"
+    },
+    {
+      "material": "shape_3",
+      "p0": [
+        4.218,
+        0.0,
+        -3.074
+      ],
+      "p1": [
+        0.731,
+        2.595,
+        -9.973
+      ],
+      "radius": 0.05,
+      "seam": null,
+      "type": "cylinder"
+    },
+    {
+      "material": "shape_4",
+      "p0": [
+        0.731,
+        2.595,
+        -9.973
+      ],
+      "p1": [
+        -11.982,
+        10.0,
+        8.05
+      ],
+      "radius": 0.05,
+      "seam": null,
+      "type": "cylinder"
+    },
+    {
+      "material": "shape_5",
+      "p0": [
+        4.218,
+        0.0,
+        -3.074
+      ],
+      "p1": [
+        7.808,
+        1.641,
+        -6.248
+      ],
+      "radius": 0.05,
+      "seam": null,
+      "type": "cylinder"
+    },
+    {
+      "material": "shape_6",
+      "p0": [
+        7.808,
+        1.641,
+        -6.248
+      ],
+      "p1": [
+        -11.982,
+        10.0,
+        8.05
+      ],
+      "radius": 0.05,
+      "seam": null,
+      "type": "cylinder"
+    },
+    {
+      "material": "shape_7",
+      "q": [
+        -1000.0,
+        -6.123233995736766e-14,
+        1000.0
+      ],
+      "type": "quad",
+      "u": [
+        2000.0,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        1.2246467991473532e-13,
+        -2000.0
+      ]
+    },
+    {
+      "material": "shape_8",
+      "p0": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "p1": [
+        1.5743755774683975e-16,
+        4.0,
+        -1.876267750540546e-16
+      ],
+      "radius": 10.0,
+      "seam": [
+        -0.7660444431189779,
+        0.0,
+        -0.6427876096865396
+      ],
+      "type": "cylinder"
+    }
+  ],
+  "renderer": {
+    "acceleration": "sah",
+    "integrator": "direct",
+    "roulette": 5,
+    "seed": 42
+  }
+}

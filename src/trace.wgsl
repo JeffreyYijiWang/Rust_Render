@@ -140,6 +140,59 @@ fn path(origin:vec3f,dir:vec3f)->vec3f{
  if mode==2u{return color;}
  if mode==3u{return vec3f(1./(1.+h.t));}
  if mat.color.w==3.{if front||mat.odd.w==0.{result+=ew*beta*color;}break;}
+
+ if mat.color.w>=5.{
+ let j=shapes[h.id].tags.y;
+ let b=mats[j+1u];
+ let lum=mats[j+2u];
+ let basisBR=axes(n,b.dims.w);
+ let v=transpose(basisBR)*(-d);
+ let eta=select(1./b.props.y,b.props.y,front||b.dims.z>0.);
+ let classic=mat.dims.w==0.;
+ result+=beta*ew*lum.color.xyz;
+ if classic{result+=beta*color*lum.props.xyz;}
+ ew=1.;
+ for(var k=0u;k<cam.extra.w;k++){
+ let pt=mats[cam.extra.x+k];
+ let delta=pt.color.xyz-o*pt.color.w;
+ let wi=normalize(delta);
+ if trace(o,wi).t>=select(FAR,length(delta),pt.color.w>0.){result+=beta*evalBR(mat,b,v,transpose(basisBR)*wi,eta).xyz*pt.props.xyz/select(1.,dot(delta,delta),pt.color.w>0.);}
+ }
+ let direct=cam.options.z>0u&&((mode>=4u&&mode<=7u)||classic);
+ if direct{
+ let wi=choose(o);
+ let prob=pdf(o,wi);
+ let f=evalBR(mat,b,v,transpose(basisBR)*wi,eta);
+ if prob>0.&&biggest(f.xyz)>0.{
+ let s=trace(o,wi);
+ if s.t<FAR{
+ let m=mats[shapes[s.id].tags.y];
+ if m.color.w==3.&&(m.odd.w==0.||dot(wi,s.n)<0.){
+ result+=beta*tex(m,o+wi*s.t,s.uv)*f.xyz*select(weight(prob,f.w),1.,classic)/prob;
+ }
+ }
+ }
+ }
+ if classic||mode==4u||i+1u==cam.dims.z{break;}
+ let l=proposeBR(mat,b,v,eta);
+ if l.z==0.{break;}
+ d=normalize(basisBR*l);
+ if mirrorBR(mat){beta*=mix(color,vec3f(1.),fifth(v.z));}
+ else{
+ let f=evalBR(mat,b,v,l,eta);
+ if f.w<=0.{break;}
+ beta*=f.xyz/f.w;
+ if direct{let q=pdf(o,d);if q>0.{ew=select(weight(f.w,q),0.,mode==5u);}}
+ }
+ }else{
+ if mat.color.w==0.{
+ for(var k=0u;k<cam.extra.w;k++){
+ let pt=mats[cam.extra.x+k];
+ let delta=pt.color.xyz-o*pt.color.w;
+ let wi=normalize(delta);
+ if trace(o,wi).t>=select(FAR,length(delta),pt.color.w>0.){result+=beta*color*max(dot(wi,n),0.)/PI*pt.props.xyz/select(1.,dot(delta,delta),pt.color.w>0.);}
+ }
+ }
  if i+1u==cam.dims.z{break;}
  ew=1.;beta*=color;
  if mat.color.w==2.{
@@ -169,6 +222,7 @@ fn path(origin:vec3f,dir:vec3f)->vec3f{
  if direct{let p=pdf(o,d);if p>0.{ew=select(weight(select(max(dot(n,d),0.)/PI,0.25/PI,volume),p),0.,mode==5u);}}
  }
  d=normalize(d);
+ }
  if i+1u>=cam.options.y{let chance=clamp(max(beta.x,max(beta.y,beta.z)),0.05,0.95);if rand()>=chance{break;}beta/=chance;}
  }
  return result;

@@ -1,0 +1,6 @@
+Lambertian mass 1.00000 observed 1.00000 energy 0.60000 sampled 0.60000
+Phong mass 1.00000 observed 1.00000 energy 0.72800 sampled 0.72729
+BlinnPhong mass 0.99381 observed 0.99383 energy 0.55534 sampled 0.55630
+Pbr mass 0.97688 observed 0.97700 energy 0.56100 sampled 0.56003
+Disney mass 0.96982 observed 0.97229 energy 0.64386 sampled 0.64320
+DisneyBsdf mass 0.97688 observed 0.97629 energy 0.44311 sampled 0.44237

@@ -1,0 +1,11 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "height": 900,
+  "max_depth": 15,
+  "samples": 256,
+  "scene": "bicycle",
+  "seconds": 476.0755651,
+  "seed": 42,
+  "triangles": 1135195,
+  "width": 1600
+}

@@ -1,0 +1,28 @@
+{
+  "exposure": 1.0,
+  "height": 1024,
+  "light_paths": 16777216,
+  "lights": 2,
+  "max_depth": 7,
+  "mean": [
+    0.3925261256876577,
+    0.3593400224065107,
+    0.33599443127495204
+  ],
+  "method": "photon",
+  "samples": 50,
+  "scene": "veach-bidir",
+  "seconds": 96.3212759,
+  "seed": 42,
+  "source": "target/study-assets/veach-bidir/scene_v0.6.xml",
+  "texels_per_unit": [
+    27.13387074248719,
+    6.7834676856217975
+  ],
+  "threads": 10,
+  "triangles": 11544,
+  "width": 1024,
+  "photon_map": {
+    "photons_per_texel": 64
+  }
+}

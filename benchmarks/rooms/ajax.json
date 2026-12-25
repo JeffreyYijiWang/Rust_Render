@@ -1,0 +1,20 @@
+{
+  "exposure": 0.235,
+  "height": 768,
+  "light_paths": 0,
+  "lights": 3,
+  "mean": [
+    1.4509538511879496,
+    1.4802720940868468,
+    1.563937550737135
+  ],
+  "method": "portrait",
+  "samples": 32,
+  "scene": "ajax",
+  "seconds": 21.9707151,
+  "seed": 42,
+  "source": "target/study-assets/portraits/ajax.obj",
+  "threads": 10,
+  "triangles": 544568,
+  "width": 768
+}

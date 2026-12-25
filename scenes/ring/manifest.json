@@ -1,0 +1,169 @@
+[
+  {
+    "roles": {
+      "caustic_caster_single": 1,
+      "caustic_emitter_single": 0,
+      "caustic_receiver": 2
+    },
+    "scene": "scenes/ring\\ring.json",
+    "shapes": [
+      {
+        "id": 0,
+        "layers": [],
+        "material": "shape_0",
+        "source_line": 30
+      },
+      {
+        "id": 1,
+        "layers": [
+          "twosided",
+          "conductor"
+        ],
+        "material": "shape_1",
+        "source_line": 44
+      },
+      {
+        "id": 2,
+        "layers": [
+          "diffuse"
+        ],
+        "material": "shape_2",
+        "source_line": 62
+      }
+    ],
+    "source": "scenes/ring\\input/ring.xml"
+  },
+  {
+    "roles": {
+      "caustic_caster_single": 1,
+      "caustic_emitter_single": 0
+    },
+    "scene": "scenes/ring\\ring_notebook_simple.json",
+    "shapes": [
+      {
+        "id": 0,
+        "layers": [],
+        "material": "shape_0",
+        "source_line": 26
+      },
+      {
+        "id": 1,
+        "layers": [
+          "twosided",
+          "conductor"
+        ],
+        "material": "shape_1",
+        "source_line": 40
+      },
+      {
+        "id": 2,
+        "layers": [
+          "diffuse"
+        ],
+        "material": "shape_2",
+        "source_line": 55
+      }
+    ],
+    "source": "scenes/ring\\input/ring_notebook_simple.xml"
+  },
+  {
+    "roles": {
+      "caustic_caster_single": 1,
+      "caustic_emitter_single": 0
+    },
+    "scene": "scenes/ring\\ring_notebook_normalmapped.json",
+    "shapes": [
+      {
+        "id": 0,
+        "layers": [],
+        "material": "shape_0",
+        "source_line": 26
+      },
+      {
+        "id": 1,
+        "layers": [
+          "normalmap",
+          "twosided",
+          "conductor"
+        ],
+        "material": "shape_1",
+        "source_line": 40
+      },
+      {
+        "id": 2,
+        "layers": [
+          "diffuse"
+        ],
+        "material": "shape_2",
+        "source_line": 58
+      }
+    ],
+    "source": "scenes/ring\\input/ring_notebook_normalmapped.xml"
+  },
+  {
+    "roles": {},
+    "scene": "scenes/ring\\ring_paths.json",
+    "shapes": [
+      {
+        "id": 0,
+        "layers": [],
+        "material": "shape_0",
+        "source_line": 41
+      },
+      {
+        "id": 1,
+        "layers": [],
+        "material": "shape_1",
+        "source_line": 54
+      },
+      {
+        "id": 2,
+        "layers": [],
+        "material": "shape_2",
+        "source_line": 63
+      },
+      {
+        "id": 3,
+        "layers": [],
+        "material": "shape_3",
+        "source_line": 74
+      },
+      {
+        "id": 4,
+        "layers": [],
+        "material": "shape_4",
+        "source_line": 83
+      },
+      {
+        "id": 5,
+        "layers": [],
+        "material": "shape_5",
+        "source_line": 94
+      },
+      {
+        "id": 6,
+        "layers": [],
+        "material": "shape_6",
+        "source_line": 103
+      },
+      {
+        "id": 7,
+        "layers": [
+          "diffuse"
+        ],
+        "material": "shape_7",
+        "source_line": 115
+      },
+      {
+        "id": 8,
+        "layers": [
+          "twosided",
+          "diffuse"
+        ],
+        "material": "shape_8",
+        "source_line": 126
+      }
+    ],
+    "source": "scenes/ring\\input/ring_paths.xml"
+  }
+]

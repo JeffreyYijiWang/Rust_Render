@@ -1,0 +1,2369 @@
+{
+  "camera": {
+    "image_width": 800,
+    "image_height": 800,
+    "aspect_ratio": 1,
+    "samples_per_pixel": 64,
+    "max_depth": 2,
+    "lookfrom": [
+      0,
+      0,
+      400
+    ],
+    "lookat": [
+      0,
+      0,
+      0
+    ],
+    "vfov": 3.59,
+    "focus_dist": 400
+  },
+  "renderer": {
+    "integrator": "mis",
+    "acceleration": "sah",
+    "seed": 42
+  },
+  "environment": {
+    "type": "latlong",
+    "path": "../optics/maps/disney_studio.exr",
+    "camera_visible": false,
+    "sampling": "importance",
+    "intensity": 1
+  },
+  "materials": {
+    "subsurface_00": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.0
+    },
+    "subsurface_01": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.1
+    },
+    "subsurface_02": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.2
+    },
+    "subsurface_03": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.3
+    },
+    "subsurface_04": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.4
+    },
+    "subsurface_05": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.5
+    },
+    "subsurface_06": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.6
+    },
+    "subsurface_07": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.7
+    },
+    "subsurface_08": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.8
+    },
+    "subsurface_09": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 0.9
+    },
+    "subsurface_10": {
+      "type": "disney",
+      "base_color": [
+        0.89,
+        0.95,
+        0.98
+      ],
+      "specular": 0.05,
+      "roughness": 0.58,
+      "subsurface": 1.0
+    },
+    "metallic_00": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.0
+    },
+    "metallic_01": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.1
+    },
+    "metallic_02": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.2
+    },
+    "metallic_03": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.3
+    },
+    "metallic_04": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.4
+    },
+    "metallic_05": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.5
+    },
+    "metallic_06": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.6
+    },
+    "metallic_07": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.7
+    },
+    "metallic_08": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.8
+    },
+    "metallic_09": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 0.9
+    },
+    "metallic_10": {
+      "type": "disney",
+      "base_color": [
+        1,
+        0.56,
+        0.04
+      ],
+      "roughness": 0.14,
+      "metallic": 1.0
+    },
+    "specular_00": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.0
+    },
+    "specular_01": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.1
+    },
+    "specular_02": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.2
+    },
+    "specular_03": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.3
+    },
+    "specular_04": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.4
+    },
+    "specular_05": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.5
+    },
+    "specular_06": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.6
+    },
+    "specular_07": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.7
+    },
+    "specular_08": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.8
+    },
+    "specular_09": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 0.9
+    },
+    "specular_10": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1.0
+    },
+    "specular_tint_00": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.0
+    },
+    "specular_tint_01": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.1
+    },
+    "specular_tint_02": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.2
+    },
+    "specular_tint_03": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.3
+    },
+    "specular_tint_04": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.4
+    },
+    "specular_tint_05": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.5
+    },
+    "specular_tint_06": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.6
+    },
+    "specular_tint_07": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.7
+    },
+    "specular_tint_08": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.8
+    },
+    "specular_tint_09": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 0.9
+    },
+    "specular_tint_10": {
+      "type": "disney",
+      "base_color": [
+        0.85,
+        0.006,
+        0.01
+      ],
+      "roughness": 0.18,
+      "specular": 1,
+      "specular_tint": 1.0
+    },
+    "roughness_00": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.0
+    },
+    "roughness_01": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.1
+    },
+    "roughness_02": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.2
+    },
+    "roughness_03": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.3
+    },
+    "roughness_04": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.4
+    },
+    "roughness_05": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.5
+    },
+    "roughness_06": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.6
+    },
+    "roughness_07": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.7
+    },
+    "roughness_08": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.8
+    },
+    "roughness_09": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 0.9
+    },
+    "roughness_10": {
+      "type": "disney",
+      "base_color": [
+        0.068,
+        0.065,
+        0.31
+      ],
+      "specular": 0.85,
+      "roughness": 1.0
+    },
+    "anisotropic_00": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.0
+    },
+    "anisotropic_01": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.1
+    },
+    "anisotropic_02": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.2
+    },
+    "anisotropic_03": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.3
+    },
+    "anisotropic_04": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.4
+    },
+    "anisotropic_05": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.5
+    },
+    "anisotropic_06": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.6
+    },
+    "anisotropic_07": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.7
+    },
+    "anisotropic_08": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.8
+    },
+    "anisotropic_09": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 0.9
+    },
+    "anisotropic_10": {
+      "type": "disney",
+      "base_color": [
+        0.66,
+        0.01,
+        0.22
+      ],
+      "metallic": 1,
+      "roughness": 0.31,
+      "tangent_rotation": 36,
+      "anisotropic": 1.0
+    },
+    "sheen_00": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.0
+    },
+    "sheen_01": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.1
+    },
+    "sheen_02": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.2
+    },
+    "sheen_03": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.3
+    },
+    "sheen_04": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.4
+    },
+    "sheen_05": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.5
+    },
+    "sheen_06": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.6
+    },
+    "sheen_07": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.7
+    },
+    "sheen_08": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.8
+    },
+    "sheen_09": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 0.9
+    },
+    "sheen_10": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen_tint": 0,
+      "sheen": 1.0
+    },
+    "sheen_tint_00": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.0
+    },
+    "sheen_tint_01": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.1
+    },
+    "sheen_tint_02": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.2
+    },
+    "sheen_tint_03": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.3
+    },
+    "sheen_tint_04": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.4
+    },
+    "sheen_tint_05": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.5
+    },
+    "sheen_tint_06": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.6
+    },
+    "sheen_tint_07": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.7
+    },
+    "sheen_tint_08": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.8
+    },
+    "sheen_tint_09": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 0.9
+    },
+    "sheen_tint_10": {
+      "type": "disney",
+      "base_color": [
+        0.225,
+        0.027,
+        0.006
+      ],
+      "specular": 0,
+      "roughness": 0.82,
+      "sheen": 1,
+      "sheen_tint": 1.0
+    },
+    "clearcoat_00": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.0
+    },
+    "clearcoat_01": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.1
+    },
+    "clearcoat_02": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.2
+    },
+    "clearcoat_03": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.3
+    },
+    "clearcoat_04": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.4
+    },
+    "clearcoat_05": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.5
+    },
+    "clearcoat_06": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.6
+    },
+    "clearcoat_07": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.7
+    },
+    "clearcoat_08": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.8
+    },
+    "clearcoat_09": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 0.9
+    },
+    "clearcoat_10": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat_gloss": 0.88,
+      "clearcoat": 1.0
+    },
+    "clearcoat_gloss_00": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.0
+    },
+    "clearcoat_gloss_01": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.1
+    },
+    "clearcoat_gloss_02": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.2
+    },
+    "clearcoat_gloss_03": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.3
+    },
+    "clearcoat_gloss_04": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.4
+    },
+    "clearcoat_gloss_05": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.5
+    },
+    "clearcoat_gloss_06": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.6
+    },
+    "clearcoat_gloss_07": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.7
+    },
+    "clearcoat_gloss_08": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.8
+    },
+    "clearcoat_gloss_09": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 0.9
+    },
+    "clearcoat_gloss_10": {
+      "type": "disney",
+      "base_color": [
+        0.008,
+        0.083,
+        0.115
+      ],
+      "specular": 0,
+      "roughness": 0.62,
+      "clearcoat": 1,
+      "clearcoat_gloss": 1.0
+    }
+  },
+  "objects": [
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "subsurface_10"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "metallic_10"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_10"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "specular_tint_10"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "roughness_10"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        -1.125,
+        0
+      ],
+      "radius": 1,
+      "material": "anisotropic_10"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        -3.375,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_10"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        -5.625,
+        0
+      ],
+      "radius": 1,
+      "material": "sheen_tint_10"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        -7.875,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_10"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -11.25,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_00"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -9.0,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_01"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -6.75,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_02"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -4.5,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_03"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -2.25,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_04"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_05"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.25,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_06"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        4.5,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_07"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        6.75,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_08"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        9.0,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_09"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        11.25,
+        -10.125,
+        0
+      ],
+      "radius": 1,
+      "material": "clearcoat_gloss_10"
+    }
+  ]
+}

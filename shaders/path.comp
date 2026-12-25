@@ -1,0 +1,19 @@
+#version 460
+#extension GL_EXT_ray_query : require
+#include "common.glsl"
+layout(local_size_x=8,local_size_y=8)in;
+int closest(vec3 o,vec3 d,float time,out float t){
+ rayQueryEXT q;
+ rayQueryInitializeEXT(q,world,gl_RayFlagsNoOpaqueEXT,255,o,.001,d,1e29);
+ while(rayQueryProceedEXT(q)){
+ if(rayQueryGetIntersectionTypeEXT(q,false)==gl_RayQueryCandidateIntersectionTriangleEXT)rayQueryConfirmIntersectionEXT(q);
+ else{
+ float k=intersectShape(rayQueryGetIntersectionPrimitiveIndexEXT(q,false),o,d,time);
+ if(k>.001&&(rayQueryGetIntersectionTypeEXT(q,true)==gl_RayQueryCommittedIntersectionNoneEXT||k<rayQueryGetIntersectionTEXT(q,true)))rayQueryGenerateIntersectionEXT(q,k);
+ }}
+ if(rayQueryGetIntersectionTypeEXT(q,true)==gl_RayQueryCommittedIntersectionNoneEXT)return -1;
+ t=rayQueryGetIntersectionTEXT(q,true);
+ return int(rayQueryGetIntersectionPrimitiveIndexEXT(q,true))+(rayQueryGetIntersectionTypeEXT(q,true)==gl_RayQueryCommittedIntersectionTriangleEXT?int(cam.extra.x):0);
+}
+#define PIXEL gl_GlobalInvocationID.xy
+#include "integrate.glsl"

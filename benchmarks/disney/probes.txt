@@ -1,0 +1,4 @@
+   Compiling Render v0.1.0 (C:\Users\Jeffr\OneDrive\Documents\PROJECTS\Rust_Render\Render)
+    Finished `release` profile [optimized] target(s) in 3m 34s
+     Running `target\engine\release\examples\disney_lights.exe`
+yaw max 0.0000000000000021868857395626282

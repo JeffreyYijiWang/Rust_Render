@@ -1,0 +1,165 @@
+{
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "camera": {
+    "aspect_ratio": 1.3333333333333333,
+    "clip": [
+      0.0001,
+      1000000.0
+    ],
+    "image_height": 540,
+    "image_width": 720,
+    "lookat": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lookfrom": [
+      0.0,
+      40.0,
+      40.0
+    ],
+    "max_depth": 12,
+    "samples_per_pixel": 200,
+    "vfov": 21.18351301481158,
+    "vup": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "materials": {
+    "shape_0": {
+      "emission": [
+        70000.0,
+        70000.0,
+        70000.0
+      ],
+      "one_sided": true,
+      "type": "diffuse_light"
+    },
+    "shape_1": {
+      "albedo": [
+        1.0,
+        0.766,
+        0.336
+      ],
+      "fuzz": 0.0,
+      "type": "metal"
+    },
+    "shape_2": {
+      "albedo": [
+        0.1,
+        0.1,
+        0.14
+      ],
+      "type": "lambertian"
+    }
+  },
+  "mitsuba": {
+    "defaults": {
+      "samples_per_pass": "4294967295",
+      "spp": "200",
+      "timeout": "-1.0"
+    },
+    "far": 1000000.0,
+    "filter": "gaussian",
+    "integrator": "path_sms_ss",
+    "near": 0.0001,
+    "roles": {
+      "caustic_caster_single": 1,
+      "caustic_emitter_single": 0,
+      "caustic_receiver": 2
+    },
+    "sampler": "independent"
+  },
+  "objects": [
+    {
+      "caustic_emitter_single": true,
+      "material": "shape_0",
+      "q": [
+        -12.1,
+        10.0,
+        7.9
+      ],
+      "type": "quad",
+      "u": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        1.2246467991473533e-17,
+        0.2
+      ]
+    },
+    {
+      "caustic_caster_single": true,
+      "material": "shape_1",
+      "p0": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "p1": [
+        1.5743755774683975e-16,
+        4.0,
+        -1.876267750540546e-16
+      ],
+      "radius": 10.0,
+      "seam": [
+        -0.7660444431189779,
+        0.0,
+        -0.6427876096865396
+      ],
+      "type": "cylinder"
+    },
+    {
+      "caustic_receiver": true,
+      "material": "shape_2",
+      "q": [
+        -100.0,
+        -6.123233995736766e-15,
+        100.0
+      ],
+      "type": "quad",
+      "u": [
+        200.0,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        1.2246467991473532e-14,
+        -200.0
+      ]
+    }
+  ],
+  "renderer": {
+    "acceleration": "sah",
+    "integrator": "mis",
+    "roulette": 5,
+    "seed": 42
+  },
+  "sms": {
+    "casters": [
+      1
+    ],
+    "constraint": "angle_difference",
+    "emitter": 0,
+    "estimator": "bernoulli",
+    "events": [
+      "reflect"
+    ],
+    "match_tolerance": 0.0001,
+    "max_newton_iterations": 20,
+    "mode": "combined",
+    "receiver": 2,
+    "residual_tolerance": 0.00001,
+    "seed_strategy": "uniform"
+  }
+}

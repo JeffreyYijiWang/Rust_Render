@@ -1,0 +1,22 @@
+{
+  "exposure": 1.0,
+  "height": 1024,
+  "light_paths": 16777216,
+  "lights": 1,
+  "mean": [
+    0.5443590604690443,
+    0.3649455078731602,
+    0.11113845726034172
+  ],
+  "method": "photon",
+  "samples": 50,
+  "scene": "water-caustic",
+  "seconds": 77.335437,
+  "seed": 42,
+  "source": "target/study-assets/water-caustic/scene_v0.6.xml",
+  "threads": 10,
+  "triangles": 103487,
+  "width": 1024,
+  "max_depth": 9,
+  "photon_map": {}
+}

@@ -1,0 +1,42 @@
+   Compiling Render v0.1.0 (C:\Users\Jeffr\OneDrive\Documents\PROJECTS\Rust_Render\Render)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.36s
+     Running tests\disney.rs (target\engine\debug\deps\disney-3c38568accef8f84.exe)
+
+running 4 tests
+
+thread 'gtr1_limit' panicked at tests\disney.rs:36:62:
+assertion failed: (n.d(V::Z) - 1. / std::f64::consts::PI).abs() < 1e-14
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'frozen' panicked at tests\disney.rs:28:2:
+["smith", "mixed", "rotated", "sheen"]
+
+normal [0.2419155134996809, 0.1464225476445437, 0.08276057040778559] err=0.0000000000000037192471324942744
+thread 'aliases' panicked at tests\disney.rs:38:162:
+called `Result::unwrap()` on an `Err` value: Error("unknown field `baseColor`, expected one of `albedo`, `base_color`, `diffuse`, `emission`, `emission_strength`, `metallic`, `roughness`, `shininess`, `specular`, `specular_tint`, `anisotropic`, `sheen`, `sheen_tint`, `clearcoat`, `clearcoat_gloss`, `subsurface`, `ior`, `specular_transmission`, `diffuse_transmission`, `thin`, `normalized`, `ka`, `kd`, `ks`, `ambient`, `distribution`, `sampling`, `geometry`, `fresnel`, `tangent_rotation`, `uv_scale`, `uv_offset`", line: 0, column: 0)
+legacy ["smith", "mixed", "rotated", "sheen"]
+coat [0.01710722810422795, 0.01710722810422795, 0.01710722810422795] err=0.0000000000000000485722573273506
+ss [0.1193662073189215, 0.05968310365946075, 0.019894367886486918] err=0.0000000000000014988010832439613
+smith [19.289018955277434, 11.829415400985527, 6.85634636479092] err=13.518881643049568
+nl ["mixed", "rotated", "retro"]
+mixed [0.18258543435930996, 0.09284547971403181, 0.03301884328384637] err=0.0003932302374000385
+rotated [0.23852292082733417, 0.12533378937852582, 0.0498743684126536] err=0.03739467138984581
+swap ["mixed", "rotated"]
+sheen [0.828724147138688, 0.4866546781803074, 0.258608365541387] err=0.02627730332178302
+retro [0.4317648871818346, 0.2158824435909173, 0.07196081453030577] err=0.0000000000000046074255521944
+coat ["coat", "mixed", "rotated"]
+test mutations ... ok
+test gtr1_limit ... FAILED
+test aliases ... FAILED
+test frozen ... FAILED
+
+failures:
+
+failures:
+    aliases
+    frozen
+    gtr1_limit
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test disney`

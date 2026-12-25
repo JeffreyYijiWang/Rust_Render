@@ -1,0 +1,44 @@
+   Compiling Render v0.1.0 (C:\Users\Jeffr\OneDrive\Documents\PROJECTS\Rust_Render\Render)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.54s
+     Running unittests src\lib.rs (target\engine\debug\deps\render-d134d0fc55269b30.exe)
+
+running 19 tests
+test benchmark::tests::baseline_and_medians ... ok
+test pdf::tests::quad_change_of_variables_and_misses ... ok
+test camera::tests::legacy_scene_defaults_to_pinhole ... ok
+test pdf::tests::sphere_samples_stay_in_cone_at_shutter_time ... ok
+test scene_tests::medium_samples_inside_boundary_from_inside_camera ... ok
+test scene_tests::moving_sphere_remains_in_bvh_and_scatter_keeps_time ... ok
+test scene_tests::importance_names_and_directional_emission ... ok
+test scene_tests::rotated_quad_reports_world_hit_and_local_uv ... ok
+test scene_tests::stratification_covers_exact_sample_count ... ok
+test scene_tests::unknown_target_returns_clear_error ... ok
+test sms::solver::checks::pivoting ... ok
+test sms::ring::tests::scene_controls ... ok
+test diffusion::tests::profile_mass ... ok
+test camera::tests::final_scene_uses_json_view_and_lens ... ok
+test sms::solver::checks::analytic_vs_numeric ... ok
+test pdf::tests::mixture_preserves_constant_radiance ... ok
+test scene_tests::book_scenes_load ... ok
+test sms::ring::tests::flat_and_mapped_jacobians ... ok
+test sms::tests::synthetic ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+
+     Running tests\partition.rs (target\engine\debug\deps\partition-ca2eef8282370083.exe)
+
+running 2 tests
+test other_camera_paths ... ok
+test virtual_emitter ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
+
+     Running tests\ring.rs (target\engine\debug\deps\ring-1e0b090b666222eb.exe)
+
+running 3 tests
+test independent_oracle ... ok
+test cylinder_and_response ... ok
+test three_mirrors ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+

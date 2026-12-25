@@ -1,0 +1,4596 @@
+{
+  "transport": "optical_gpu",
+  "camera": {
+    "eye": [
+      5.978367,
+      0.817505,
+      1.805977
+    ],
+    "right": [
+      0.5875439061912853,
+      8.871666162041876e-08,
+      -0.8091922875914465
+    ],
+    "up": [
+      -0.3292500188668473,
+      0.9134784176197481,
+      -0.2390640199174719
+    ],
+    "forward": [
+      -0.7391796692101769,
+      -0.4068871840484937,
+      -0.5367087069197036
+    ],
+    "width": 1600,
+    "height": 900,
+    "vfov": 54.53644224813771
+  },
+  "objects": [
+    {
+      "name": "meshes/bike_derailleur_metal_front.ply",
+      "triangles": 918,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_cables_back.ply",
+      "triangles": 2192,
+      "type": "diffuse",
+      "rgb": [
+        0.0118,
+        0.0118,
+        0.0118
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_chain.ply",
+      "triangles": 51920,
+      "type": "conductor",
+      "rgb": [
+        0.6825,
+        0.6900000000000001,
+        0.6992
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.375,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_chain_gears.ply",
+      "triangles": 28966,
+      "type": "conductor",
+      "rgb": [
+        0.8644999999999999,
+        0.92,
+        0.92
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_metal_bits.ply",
+      "triangles": 15806,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_derailleur_front.ply",
+      "triangles": 3214,
+      "type": "conductor",
+      "rgb": [
+        0.0364,
+        0.0368,
+        0.0368
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_derailleur_back_arm.ply",
+      "triangles": 2356,
+      "type": "conductor",
+      "rgb": [
+        0.0364,
+        0.0368,
+        0.0368
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_metal_bits_dark.ply",
+      "triangles": 936,
+      "type": "conductor",
+      "rgb": [
+        0.455,
+        0.46,
+        0.46
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_metal_bits_dark_front.ply",
+      "triangles": 936,
+      "type": "conductor",
+      "rgb": [
+        0.455,
+        0.46,
+        0.46
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_frameR.ply",
+      "triangles": 5008,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": "target/optical/tex0.png",
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5,
+      "coated": true
+    },
+    {
+      "name": "meshes/bike_steer_metal.ply",
+      "triangles": 4360,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": "target/optical/tex1.png",
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_steer_plastic.ply",
+      "triangles": 432,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex1.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_handle_winding.ply",
+      "triangles": 2852,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex1.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex2.png"
+    },
+    {
+      "name": "meshes/bike_dark_metal_bits.ply",
+      "triangles": 32160,
+      "type": "conductor",
+      "rgb": [
+        0.455,
+        0.46,
+        0.46
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_wheel_back.ply",
+      "triangles": 6320,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex3.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_wheel_back_dark_metal.ply",
+      "triangles": 1680,
+      "type": "conductor",
+      "rgb": [
+        0.0364,
+        0.0368,
+        0.0368
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_wheel_metal_rim_front.ply",
+      "triangles": 30720,
+      "type": "grating",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_tire_front.ply",
+      "triangles": 960,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex4.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex5.png"
+    },
+    {
+      "name": "meshes/bike_seat_metal.ply",
+      "triangles": 3028,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": "target/optical/tex6.png",
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_seat_leather.ply",
+      "triangles": 1092,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex6.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_gear_main.ply",
+      "triangles": 6804,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": "target/optical/tex7.png",
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_derailleur_metal_rear.ply",
+      "triangles": 1560,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": "target/optical/tex8.png",
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_plastics_front.ply",
+      "triangles": 3740,
+      "type": "diffuse",
+      "rgb": [
+        0.0012,
+        0.0012,
+        0.0012
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_cables_front.ply",
+      "triangles": 4572,
+      "type": "diffuse",
+      "rgb": [
+        0.0118,
+        0.0118,
+        0.0118
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_plastics.ply",
+      "triangles": 16300,
+      "type": "diffuse",
+      "rgb": [
+        0.0012,
+        0.0012,
+        0.0012
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_plastics_seat.ply",
+      "triangles": 854,
+      "type": "diffuse",
+      "rgb": [
+        0.0012,
+        0.0012,
+        0.0012
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_metal_bits_front.ply",
+      "triangles": 3354,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_wheel_front.ply",
+      "triangles": 1680,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex3.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_wheel_front_dark_metal.ply",
+      "triangles": 6320,
+      "type": "conductor",
+      "rgb": [
+        0.0364,
+        0.0368,
+        0.0368
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_wheel_metal_rim_back.ply",
+      "triangles": 30720,
+      "type": "grating",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bike_tire_back.ply",
+      "triangles": 960,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex4.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex5.png"
+    },
+    {
+      "name": "meshes/bike_spoke_guard.ply",
+      "triangles": 824,
+      "type": "thindielectric",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.25
+    },
+    {
+      "name": "meshes/bike_spoke_guard_bump.ply",
+      "triangles": 768,
+      "type": "dielectric",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.25
+    },
+    {
+      "name": "meshes/window1.ply",
+      "triangles": 2,
+      "type": "thindielectric",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.3
+    },
+    {
+      "name": "meshes/window2.ply",
+      "triangles": 2,
+      "type": "thindielectric",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.3
+    },
+    {
+      "name": "meshes/Cylinder001.ply",
+      "triangles": 92,
+      "type": "diffuse",
+      "rgb": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cylinder002.ply",
+      "triangles": 92,
+      "type": "diffuse",
+      "rgb": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Object001.ply",
+      "triangles": 340,
+      "type": "diffuse",
+      "rgb": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Painting001.ply",
+      "triangles": 172,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex9.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cylinder001.001.ply",
+      "triangles": 92,
+      "type": "diffuse",
+      "rgb": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cylinder002.001.ply",
+      "triangles": 92,
+      "type": "diffuse",
+      "rgb": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Object001.001.ply",
+      "triangles": 340,
+      "type": "diffuse",
+      "rgb": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Painting002.ply",
+      "triangles": 172,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex10.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/TV.buttons.ply",
+      "triangles": 1968,
+      "type": "diffuse",
+      "rgb": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/TV.metal.ply",
+      "triangles": 12504,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/TV.plastics.ply",
+      "triangles": 54,
+      "type": "diffuse",
+      "rgb": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/TV.screen.ply",
+      "triangles": 2,
+      "type": "dielectric",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.8
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).ply",
+      "triangles": 49896,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex11.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex12.png"
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).001.ply",
+      "triangles": 21054,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex13.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex14.png"
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).002.ply",
+      "triangles": 4160,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex13.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).003.ply",
+      "triangles": 21886,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex13.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).004.ply",
+      "triangles": 4208,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex15.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).005.ply",
+      "triangles": 3072,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex16.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).006.ply",
+      "triangles": 1104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex17.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).007.ply",
+      "triangles": 2892,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex18.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).008.ply",
+      "triangles": 41776,
+      "type": "conductor",
+      "rgb": [
+        0.95,
+        0.64,
+        0.54
+      ],
+      "texture": "target/optical/tex19.png",
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).009.ply",
+      "triangles": 62448,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex20.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex21.png"
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).010.ply",
+      "triangles": 15104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex22.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex23.png"
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).011.ply",
+      "triangles": 94344,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex24.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).012.ply",
+      "triangles": 3584,
+      "type": "dielectric",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).013.ply",
+      "triangles": 5712,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex25.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).014.ply",
+      "triangles": 5148,
+      "type": "diffuse",
+      "rgb": [
+        0.694837,
+        0.69309,
+        0.688392
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).015.ply",
+      "triangles": 266,
+      "type": "diffuse",
+      "rgb": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).017.ply",
+      "triangles": 284,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex26.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).018.ply",
+      "triangles": 284,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex27.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).019.ply",
+      "triangles": 284,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex28.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).020.ply",
+      "triangles": 1104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex29.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).021.ply",
+      "triangles": 1282,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex30.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).022.ply",
+      "triangles": 284,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex31.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).023.ply",
+      "triangles": 284,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex32.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).024.ply",
+      "triangles": 11548,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex33.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).025.ply",
+      "triangles": 11548,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex34.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).026.ply",
+      "triangles": 11548,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex35.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).027.ply",
+      "triangles": 46364,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex36.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).028.ply",
+      "triangles": 41568,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex36.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex37.png"
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).029.ply",
+      "triangles": 6592,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex38.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).030.ply",
+      "triangles": 83200,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex39.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex40.png"
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).031.ply",
+      "triangles": 41600,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex41.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex40.png"
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).032.ply",
+      "triangles": 41600,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex42.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex40.png"
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).033.ply",
+      "triangles": 83200,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex43.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex40.png"
+    },
+    {
+      "name": "meshes/Pohjanmaan_Aria_sofas_2013_V-Ray 3.50.04 (GGX).034.ply",
+      "triangles": 43596,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex11.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex12.png"
+    },
+    {
+      "name": "meshes/Books_LOD0.ply",
+      "triangles": 972,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex44.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5,
+      "normal": "target/optical/tex45.png"
+    },
+    {
+      "name": "meshes/Cylinder.002.ply",
+      "triangles": 76,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.057.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.056.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Plane_346.ply",
+      "triangles": 306,
+      "type": "diffuse",
+      "rgb": [
+        0.9837,
+        0.9309,
+        0.8392
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/306.ply",
+      "triangles": 2,
+      "type": "dielectric",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.35
+    },
+    {
+      "name": "meshes/348.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.9837,
+        0.9309,
+        0.8392
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/305.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.45,
+        0.47
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/307.ply",
+      "triangles": 98,
+      "type": "diffuse",
+      "rgb": [
+        0.62063,
+        0.62063,
+        0.66737
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Plane.005.ply",
+      "triangles": 84,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Plane.004.ply",
+      "triangles": 240,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Fenetre_2_222.001.ply",
+      "triangles": 49,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.013.ply",
+      "triangles": 10,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.011.ply",
+      "triangles": 10,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.010.ply",
+      "triangles": 20,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.009.ply",
+      "triangles": 20,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/wall lamp back.001.ply",
+      "triangles": 84,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/wall lamp glass.001.ply",
+      "triangles": 423,
+      "type": "dielectric",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.1
+    },
+    {
+      "name": "meshes/wall lamp base.001.ply",
+      "triangles": 74,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.008.ply",
+      "triangles": 2,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.007.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Plane.003.ply",
+      "triangles": 20,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.006.ply",
+      "triangles": 124,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.002.ply",
+      "triangles": 28,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.001.ply",
+      "triangles": 200,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.ply",
+      "triangles": 28,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Bord_2_254.003.ply",
+      "triangles": 60,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Bord_2_254.000.ply",
+      "triangles": 60,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Rail_haut_258.001.ply",
+      "triangles": 86,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Bord_2_254.001.ply",
+      "triangles": 60,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Bord_2_254.002.ply",
+      "triangles": 60,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Rail_bas_257.001.ply",
+      "triangles": 60,
+      "type": "conductor",
+      "rgb": [
+        0.91,
+        0.92,
+        0.92
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/152.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/167.ply",
+      "triangles": 1258,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/141.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_7_34.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/monitorLCD9_189.ply",
+      "triangles": 224,
+      "type": "diffuse",
+      "rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/134.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/45.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/27.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/123.ply",
+      "triangles": 960,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/119.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/220.ply",
+      "triangles": 52,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cable_183.ply",
+      "triangles": 156,
+      "type": "diffuse",
+      "rgb": [
+        0.049,
+        0.049,
+        0.049
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Montant_225.ply",
+      "triangles": 56,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/132.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_10_40.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_3_26.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_11_43.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/173.ply",
+      "triangles": 1244,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Rampe_13_61.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/20.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/148.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/35.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/135.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/wall lamp base.ply",
+      "triangles": 74,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/156.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/129.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/32.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/31.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/113.ply",
+      "triangles": 256,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/136.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/39.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Lampe_184.ply",
+      "triangles": 732,
+      "type": "conductor",
+      "rgb": [
+        0.8190000000000001,
+        0.8280000000000001,
+        0.8280000000000001
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/122.ply",
+      "triangles": 960,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/177.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/41.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/139.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/174.ply",
+      "triangles": 1248,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/160.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/176.ply",
+      "triangles": 1258,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/159.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Poignee_219.ply",
+      "triangles": 180,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/117.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/wall_1_2.ply",
+      "triangles": 10,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/127.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/131.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_2_25.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Fenetre_2_222.ply",
+      "triangles": 49,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/179.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/175.ply",
+      "triangles": 1254,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/180.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_4_29.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/36.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/wall_2_4.ply",
+      "triangles": 40,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/145.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/121.ply",
+      "triangles": 960,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_8_37.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_12_44.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/124.ply",
+      "triangles": 960,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/166.ply",
+      "triangles": 1258,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/140.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Bord_46.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/172.ply",
+      "triangles": 1248,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/151.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Base_182.ply",
+      "triangles": 256,
+      "type": "conductor",
+      "rgb": [
+        0.8190000000000001,
+        0.8280000000000001,
+        0.8280000000000001
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/165.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_21.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/wall_1_3.ply",
+      "triangles": 10,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/wall lamp glass.ply",
+      "triangles": 423,
+      "type": "dielectric",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.1
+    },
+    {
+      "name": "meshes/137.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/115.ply",
+      "triangles": 226,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/150.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/112.ply",
+      "triangles": 2160,
+      "type": "diffuse",
+      "rgb": [
+        0.09,
+        0.29,
+        0.48
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/monitorLCD_188.ply",
+      "triangles": 18,
+      "type": "diffuse",
+      "rgb": [
+        0.426306,
+        0.405309,
+        0.405309
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/155.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/164.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/170.ply",
+      "triangles": 1252,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/28.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/158.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/169.ply",
+      "triangles": 1268,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/120.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_6_33.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/154.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/142.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_5_30.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/178.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/130.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/143.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/181.ply",
+      "triangles": 1268,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/118.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/138.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Bord_1_47.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/144.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/128.ply",
+      "triangles": 552,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/168.ply",
+      "triangles": 1252,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/125.ply",
+      "triangles": 960,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/153.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/133.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/23.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/wall lamp back.ply",
+      "triangles": 84,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_1_22.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/146.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/157.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/116.ply",
+      "triangles": 214,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/24.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/163.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/114.ply",
+      "triangles": 235,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/42.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Marche_9_38.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.5714,
+        0.3283,
+        0.0443
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/161.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/171.ply",
+      "triangles": 1264,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/149.ply",
+      "triangles": 104,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/wall_2_5.ply",
+      "triangles": 40,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/162.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/147.ply",
+      "triangles": 360,
+      "type": "diffuse",
+      "rgb": [
+        0.033849,
+        0.012167,
+        0.007307
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/126.ply",
+      "triangles": 2176,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_2_330.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.048,
+        0.08,
+        0.216
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_1_336.ply",
+      "triangles": 34,
+      "type": "diffuse",
+      "rgb": [
+        0.768,
+        0.728,
+        0.632
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bas_tranche_1_318.ply",
+      "triangles": 8,
+      "type": "diffuse",
+      "rgb": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bas_tranche_2_321.ply",
+      "triangles": 8,
+      "type": "diffuse",
+      "rgb": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_5_340.ply",
+      "triangles": 34,
+      "type": "diffuse",
+      "rgb": [
+        0.768,
+        0.728,
+        0.632
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bas_tranche_312.ply",
+      "triangles": 8,
+      "type": "diffuse",
+      "rgb": [
+        0.55,
+        0.132,
+        0.2574
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_311.ply",
+      "triangles": 34,
+      "type": "diffuse",
+      "rgb": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_4_332.ply",
+      "triangles": 46,
+      "type": "diffuse",
+      "rgb": [
+        0.768,
+        0.728,
+        0.632
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_2_335.ply",
+      "triangles": 34,
+      "type": "diffuse",
+      "rgb": [
+        0.768,
+        0.728,
+        0.632
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_3_327.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.352,
+        0.504,
+        0.112
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_1_324.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.0,
+        0.256,
+        0.464
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_319.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.422175,
+        0.081523,
+        0.12999
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_1_337.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.0,
+        0.256,
+        0.464
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bas_tranche_5_328.ply",
+      "triangles": 8,
+      "type": "diffuse",
+      "rgb": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/PolyMesh_2_1_1_345.ply",
+      "triangles": 12,
+      "type": "conductor",
+      "rgb": [
+        0.7371000000000001,
+        0.7360000000000001,
+        0.7360000000000001
+      ],
+      "texture": null,
+      "metallic": 1,
+      "roughness": 0.2,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_4_314.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/313.ply",
+      "triangles": 48,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/zshelf.ply",
+      "triangles": 52,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_5_326.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.422175,
+        0.081523,
+        0.12999
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_4_325.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_5_317.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.422175,
+        0.081523,
+        0.12999
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bas_tranche_341.ply",
+      "triangles": 8,
+      "type": "diffuse",
+      "rgb": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_2_322.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.048,
+        0.08,
+        0.216
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/PolyMesh_1_2_2_344.ply",
+      "triangles": 100,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bas_tranche_3_320.ply",
+      "triangles": 8,
+      "type": "diffuse",
+      "rgb": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_339.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.422175,
+        0.081523,
+        0.12999
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_3_316.ply",
+      "triangles": 34,
+      "type": "diffuse",
+      "rgb": [
+        0.768,
+        0.728,
+        0.632
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_1_329.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.0,
+        0.256,
+        0.464
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_3_331.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.352,
+        0.504,
+        0.112
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_4_338.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_315.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.422175,
+        0.081523,
+        0.12999
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_310.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.55,
+        0.132,
+        0.2574
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_309.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.55,
+        0.132,
+        0.2574
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_333.ply",
+      "triangles": 34,
+      "type": "diffuse",
+      "rgb": [
+        0.768,
+        0.728,
+        0.632
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_5_343.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.422175,
+        0.081523,
+        0.12999
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_308.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.55,
+        0.132,
+        0.2574
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_3_342.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.352,
+        0.504,
+        0.112
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_2_334.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.048,
+        0.08,
+        0.216
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/bas_tranche_4_323.ply",
+      "triangles": 8,
+      "type": "diffuse",
+      "rgb": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.054.ply",
+      "triangles": 112,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Plane.007.ply",
+      "triangles": 84,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.053.ply",
+      "triangles": 168,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.052.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.051.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.050.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.049.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.048.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.047.ply",
+      "triangles": 36,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.046.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.045.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.044.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.043.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.042.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.041.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.040.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.039.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.038.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.037.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.036.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.035.ply",
+      "triangles": 20,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.034.ply",
+      "triangles": 20,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.033.ply",
+      "triangles": 28,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.032.ply",
+      "triangles": 20,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.031.ply",
+      "triangles": 20,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.003.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.030.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.029.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.028.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.027.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.026.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.025.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.024.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.023.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.022.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.021.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.020.ply",
+      "triangles": 36,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.016.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.019.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.018.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.017.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Cube.015.ply",
+      "triangles": 12,
+      "type": "diffuse",
+      "rgb": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_310.001.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.55,
+        0.132,
+        0.2574
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_308.001.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.55,
+        0.132,
+        0.2574
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_311.001.ply",
+      "triangles": 34,
+      "type": "diffuse",
+      "rgb": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_309.001.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.55,
+        0.132,
+        0.2574
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_310.002.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.15,
+        0.132,
+        0.74
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_308.002.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.15,
+        0.132,
+        0.74
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_311.002.ply",
+      "triangles": 34,
+      "type": "diffuse",
+      "rgb": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_309.002.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.15,
+        0.132,
+        0.74
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_arriere_310.003.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.15,
+        0.132,
+        0.74
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/face_avant_308.003.ply",
+      "triangles": 44,
+      "type": "diffuse",
+      "rgb": [
+        0.15,
+        0.132,
+        0.74
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/pages_311.003.ply",
+      "triangles": 34,
+      "type": "diffuse",
+      "rgb": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/tranche_309.003.ply",
+      "triangles": 24,
+      "type": "diffuse",
+      "rgb": [
+        0.15,
+        0.132,
+        0.74
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Leon Wooden Sideboard_H98x240-Doors.ply",
+      "triangles": 7200,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex46.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Leon Wooden Sideboard_H98x240-Base.ply",
+      "triangles": 1520,
+      "type": "diffuse",
+      "rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "target/optical/tex47.png",
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    },
+    {
+      "name": "meshes/Leon Wooden Sideboard_H98x240-Stoppers.ply",
+      "triangles": 2912,
+      "type": "diffuse",
+      "rgb": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "texture": null,
+      "metallic": 0,
+      "roughness": 1.0,
+      "ior": 1.5
+    }
+  ],
+  "geometry": "target/optical/bicycle.bin",
+  "max_depth": 15,
+  "display_exposure": 0.7,
+  "sun": {
+    "direction": [
+      -0.754,
+      -0.591,
+      -0.287
+    ],
+    "scale": 9.0
+  },
+  "sky": {
+    "file": "scenes/brdf/kloppenheim_06_4k.hdr",
+    "scale": 0.25
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render benchmark • scenes/final_preview.json</title>
+<style>
+body{font:16px/1.55 system-ui;color:#192e3d;background:#f1f5f8;margin:5vw auto;padding:0 20px;max-width:1080px}
+section{background:white;padding:24px;border-radius:16px;overflow:auto;border:1px solid #dae3ea}
+h1,h2,p{margin:0 0 12px}h2{font-size:19px}p,footer{color:#43586b}small{font-weight:bold;letter-spacing:.1em;color:#16635d}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap}
+th,td{padding:12px 8px;text-align:right;border-bottom:1px solid #e3eaf0}
+th{font-size:14px}.plot{width:36%;min-width:170px;text-align:left}
+.plot div{height:19px;background:#4377ae;border-radius:0 4px 4px 0}
+.best{color:#06615a;font-weight:bold}.best div{background:#078477}
+footer{font-size:14px;margin-top:20px}a{color:#135793}
+</style>
+<small>RUST RENDERER &nbsp; / &nbsp; CPU BENCHMARK</small>
+<h1>scenes/final_preview.json</h1>
+<p>400 × 225 pixels · 10 samples per pixel · depth 50 · windows x86_64 · optimized · 20 available logical CPUs</p>
+<section>
+<h2>Fastest median at 12 threads</h2>
+<p>0.4087 s per frame, a 7.88× speedup over one worker (3.2210 s).</p>
+<table><thead><tr><th>Threads</th><th class="plot">Speedup vs. one worker</th><th>Speedup</th><th>Median (s)</th><th>Min – max (s)</th><th>Efficiency</th><th>M samples/s</th></tr></thead>
+<tbody><tr class=""><th>1</th><td class="plot"><div style="width:12.689%"></div></td><td>1.00×</td><td>3.2210</td><td>1.7973 – 3.7915</td><td>100.0%</td><td>0.279</td></tr><tr class=""><th>2</th><td class="plot"><div style="width:27.170%"></div></td><td>2.14×</td><td>1.5043</td><td>0.9905 – 1.6464</td><td>107.1%</td><td>0.598</td></tr><tr class=""><th>4</th><td class="plot"><div style="width:53.901%"></div></td><td>4.25×</td><td>0.7583</td><td>0.6026 – 1.1799</td><td>106.2%</td><td>1.187</td></tr><tr class=""><th>6</th><td class="plot"><div style="width:63.462%"></div></td><td>5.00×</td><td>0.6440</td><td>0.5253 – 0.9264</td><td>83.4%</td><td>1.397</td></tr><tr class=""><th>8</th><td class="plot"><div style="width:75.776%"></div></td><td>5.97×</td><td>0.5394</td><td>0.5007 – 0.7818</td><td>74.6%</td><td>1.669</td></tr><tr class="best"><th>12</th><td class="plot"><div style="width:100.000%"></div></td><td>7.88×</td><td>0.4087</td><td>0.3917 – 0.6693</td><td>65.7%</td><td>2.202</td></tr><tr class=""><th>14</th><td class="plot"><div style="width:49.927%"></div></td><td>3.93×</td><td>0.8187</td><td>0.3618 – 0.8737</td><td>28.1%</td><td>1.099</td></tr><tr class=""><th>16</th><td class="plot"><div style="width:61.688%"></div></td><td>4.86×</td><td>0.6626</td><td>0.3707 – 0.7054</td><td>30.4%</td><td>1.358</td></tr><tr class=""><th>20</th><td class="plot"><div style="width:76.192%"></div></td><td>6.00×</td><td>0.5364</td><td>0.3430 – 0.6434</td><td>30.0%</td><td>1.678</td></tr></tbody></table>
+<footer>One warm-up and 3 measured renders per pool. All PPM bytes matched. Efficiency is speedup divided by thread count. Throughput counts primary samples only.</footer>
+</section>
+<footer>Timing includes tracing, shading and PPM encoding in memory. Scene loading (4.48 ms), pool creation, file writes and verification are excluded. <a href="trials.csv">Raw trials</a> · <a href="summary.csv">Summary</a></footer>
+</html>

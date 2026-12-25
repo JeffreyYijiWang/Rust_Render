@@ -1,0 +1,130 @@
+   Compiling Render v0.1.0 (C:\Users\Jeffr\OneDrive\Documents\PROJECTS\Rust_Render\Render)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 51s
+     Running unittests src\lib.rs (target\engine\debug\deps\render-d134d0fc55269b30.exe)
+
+running 19 tests
+test benchmark::tests::baseline_and_medians ... ok
+test scene_tests::rotated_quad_reports_world_hit_and_local_uv ... ok
+test pdf::tests::quad_change_of_variables_and_misses ... ok
+test scene_tests::moving_sphere_remains_in_bvh_and_scatter_keeps_time ... ok
+test scene_tests::medium_samples_inside_boundary_from_inside_camera ... ok
+test camera::tests::legacy_scene_defaults_to_pinhole ... ok
+test scene_tests::stratification_covers_exact_sample_count ... ok
+test scene_tests::unknown_target_returns_clear_error ... ok
+test sms::solver::checks::pivoting ... ok
+test pdf::tests::sphere_samples_stay_in_cone_at_shutter_time ... ok
+test scene_tests::importance_names_and_directional_emission ... ok
+test sms::ring::tests::scene_controls ... ok
+test diffusion::tests::profile_mass ... ok
+test camera::tests::final_scene_uses_json_view_and_lens ... ok
+test sms::solver::checks::analytic_vs_numeric ... ok
+test pdf::tests::mixture_preserves_constant_radiance ... ok
+test sms::ring::tests::flat_and_mapped_jacobians ... ok
+test scene_tests::book_scenes_load ... ok
+test sms::tests::synthetic ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+
+     Running unittests src\main.rs (target\engine\debug\deps\Render-8055c56a34e6e026.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\brdf.rs (target\engine\debug\deps\brdf-4fb296e9259c22cb.exe)
+
+running 9 tests
+test disney_sheen_depends_on_light_angle_and_tint ... ok
+test transmission_jacobian_and_reciprocity ... ok
+test cosine_cancels_and_limits ... ok
+test disney_grid_sweeps_one_parameter_per_row ... ok
+test ndf_and_visible_normal_mass ... ok
+test reciprocal_reflection_and_stable_grazing ... ok
+test interactive_material_edit_reuses_geometry ... ok
+test scenes_load ... ok
+test hemispherical_energy_and_sampling_histograms ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.30s
+
+     Running tests\cli.rs (target\engine\debug\deps\cli-da81dc2bec24170c.exe)
+
+running 1 test
+test encodings_and_batches_match_and_invalid_input_preserves_output ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.47s
+
+     Running tests\disney.rs (target\engine\debug\deps\disney-3c38568accef8f84.exe)
+
+running 9 tests
+test furnace ... ignored, release quadrature and Monte Carlo
+test gtr1_limit ... ok
+test frozen ... ok
+test mutations ... ok
+test aliases ... ok
+test parameters_and_masks ... ok
+test pdf_and_jacobian ... ok
+test projected ... ok
+test random_pairs ... ok
+
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests\engine.rs (target\engine\debug\deps\engine-bde7d6215afc1f97.exe)
+
+running 5 tests
+test intersections ... ok
+test output_bounds ... ok
+test cosine_integral ... ok
+test slabs_and_random_bvh ... ok
+test odd_tiles_are_reproducible_and_cancellable ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running tests\partition.rs (target\engine\debug\deps\partition-ca2eef8282370083.exe)
+
+running 2 tests
+test other_camera_paths ... ok
+test virtual_emitter ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests\progressive.rs (target\engine\debug\deps\progressive-c6e5707465e67b1c.exe)
+
+running 5 tests
+test camera_and_isolation ... ok
+test variance_and_display ... ok
+test checkpoint_continuation ... ok
+test validated_reload_preserves_geometry ... ok
+test schedules_and_weighted_passes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+
+     Running tests\ring.rs (target\engine\debug\deps\ring-1e0b090b666222eb.exe)
+
+running 3 tests
+test independent_oracle ... ok
+test cylinder_and_response ... ok
+test three_mirrors ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests\transport.rs (target\engine\debug\deps\transport-f98202d24e39c59d.exe)
+
+running 9 tests
+test analytic_mirror ... ok
+test region ... ok
+test clipped_mirror_and_second_blocker ... ok
+test invalid_and_equal_optics ... ok
+test scaled_regions_and_zero_extinction ... ok
+test optics ... ok
+test maps ... ok
+test scheduling_and_visibility ... ok
+test white_mis ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.33s
+
+   Doc-tests render
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

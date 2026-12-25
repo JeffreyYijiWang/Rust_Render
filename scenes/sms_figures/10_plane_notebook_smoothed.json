@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "source": "target/sms-kit/SMS/results/Figure_10_TwostageSolutions/plane_notebook_smoothed.xml",
+  "defaults": {
+    "spp": "32"
+  },
+  "integrator": "path",
+  "options": {},
+  "camera": {
+    "eye": [
+      -3.0,
+      40.0,
+      40.0
+    ],
+    "forward": [
+      0.0,
+      -0.7071067811865475,
+      -0.7071067811865475
+    ],
+    "right": [
+      1.0,
+      -0.0,
+      0.0
+    ],
+    "up": [
+      0.0,
+      0.7071067811865475,
+      -0.7071067811865475
+    ],
+    "vfov": 25.0,
+    "width": 800,
+    "height": 800,
+    "clip": [
+      0.0001,
+      1000000.0
+    ],
+    "sampler": "independent",
+    "spp": 32
+  },
+  "ior": 1.5041833412144834,
+  "objects": [
+    {
+      "kind": "rectangle",
+      "p": [
+        -27.833519961320963,
+        25.000000000000007,
+        33.17069740844692
+      ],
+      "u": [
+        0.0766044443118978,
+        0.0,
+        0.06427876096865393
+      ],
+      "v": [
+        -0.032139380484326976,
+        -0.08660254037844387,
+        0.03830222215594892
+      ],
+      "flags": [
+        "caustic_emitter_single"
+      ],
+      "le": [
+        80000.0,
+        80000.0,
+        80000.0
+      ],
+      "layers": [
+        "diffuse"
+      ]
+    },
+    {
+      "kind": "rectangle",
+      "p": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "u": [
+        6.92820323027551,
+        0.0,
+        3.9999999999999996
+      ],
+      "v": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "flags": [
+        "caustic_caster_single"
+      ],
+      "layers": [
+        "conductor"
+      ],
+      "bsdf": "<bsdf type=\"conductor\">\n        </bsdf>"
+    },
+    {
+      "kind": "rectangle",
+      "p": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "u": [
+        400.0,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        4.440892098500626e-14,
+        -400.0
+      ],
+      "flags": [
+        "caustic_receiver"
+      ],
+      "layers": [
+        "diffuse"
+      ],
+      "bsdf": "<bsdf type=\"diffuse\">\n        </bsdf>"
+    }
+  ],
+  "lights": [],
+  "name": "10_plane_notebook_smoothed"
+}

@@ -4,6 +4,7 @@ use crate::ray::Ray;
 
 #[derive(Debug, Clone)]
 pub struct HitRecord<'a> {
+    pub object: Option<usize>,
     pub uv: (Real, Real),
     pub p: Point3,
     pub normal: Vec3,
@@ -16,6 +17,7 @@ impl<'a> HitRecord<'a> {
     pub fn new(ray: &Ray, t: Real, outward: Vec3, mat: &'a dyn Material) -> Self {
         let front_face = ray.direction.dot(outward) < 0.0;
         Self {
+            object: None,
             uv: (0.0, 0.0),
             p: ray.at(t),
             normal: if front_face { outward } else { -outward },

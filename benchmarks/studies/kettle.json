@@ -1,0 +1,17 @@
+{
+  "height": 960,
+  "light_paths": 0,
+  "mean": [
+    0.058339730277814,
+    0.037200673115809386,
+    0.0638112025666751
+  ],
+  "samples": 40,
+  "scene": "kettle",
+  "seconds": 42.1823689,
+  "seed": 42,
+  "source": "target/study-assets/Glints/SMS/results/Figure_19_GlintsComparison/kettle_sms.xml",
+  "threads": 10,
+  "triangles": 65810,
+  "width": 960
+}

@@ -1,0 +1,45 @@
+{
+  "camera": {
+    "image_width": 495,
+    "aspect_ratio": 1.0312499999999998,
+    "samples_per_pixel": 64,
+    "max_depth": 12,
+    "lookfrom": [
+      0,
+      2.2800000000000002,
+      6.6
+    ],
+    "lookat": [
+      0,
+      1.4000000000000001,
+      0
+    ],
+    "focus_dist": 6.6,
+    "vfov": 27.253989719783082
+  },
+  "background": [
+    0.095,
+    0.115,
+    0.16
+  ],
+  "renderer": {
+    "integrator": "mis",
+    "seed": 42,
+    "acceleration": "sah",
+    "roulette": 5
+  },
+  "materials": {
+    "floor": {"type":"lambertian","albedo":[0.16,0.18,0.21]},
+    "wall": {"type":"lambertian","albedo":[0.07,0.092,0.125]},
+    "softbox": {"type":"diffuse_light","emission":[13,12,10.5]},
+    "rim": {"type":"diffuse_light","emission":[5.8,7,10.2]},
+    "subject": {"type":"disney_bsdf","base_color":[0.78,0.96,1],"roughness":0.22,"specular_transmission":1}
+  },
+  "objects": [
+    {"type":"sphere","center":[0,1,0],"radius":0.98,"material":"subject"},
+    {"type":"quad","q":[-32,0,-12],"u":[0,0,48],"v":[64,0,0],"material":"floor"},
+    {"type":"quad","q":[-32,0,-3.8],"u":[64,0,0],"v":[0,48,0],"material":"wall"},
+    {"type":"quad","q":[-2.3099999999999996,4.2,2],"u":[2.8379999999999996,0,0],"v":[0,0,2.4],"material":"softbox"},
+    {"type":"quad","q":[1.848,0.1,-1],"u":[0,3.4000000000000004,0],"v":[0,0,1.75],"material":"rim"}
+  ]
+}

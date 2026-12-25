@@ -1,0 +1,17 @@
+{
+  "height": 576,
+  "light_paths": 0,
+  "mean": [
+    0.17930716992817994,
+    0.2778804657315442,
+    0.34251646133868485
+  ],
+  "samples": 16,
+  "scene": "water",
+  "seconds": 61.3181912,
+  "seed": 42,
+  "source": "target/study-assets/Glints/glass-of-water/scene_v0.6.xml",
+  "threads": 10,
+  "triangles": 406387,
+  "width": 1024
+}

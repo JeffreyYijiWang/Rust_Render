@@ -1,0 +1,79 @@
+{
+  "camera": {
+    "image_width": 960,
+    "aspect_ratio": 4.254509018036073,
+    "samples_per_pixel": 64,
+    "max_depth": 12,
+    "lookfrom": [
+      0,
+      3.175,
+      42.46
+    ],
+    "lookat": [
+      0,
+      2.2949999999999995,
+      0
+    ],
+    "focus_dist": 42.46,
+    "vfov": 6.725802020826256
+  },
+  "background": [
+    0.095,
+    0.115,
+    0.16
+  ],
+  "renderer": {
+    "integrator": "mis",
+    "seed": 42,
+    "acceleration": "sah",
+    "roulette": 5
+  },
+  "materials": {
+    "floor": {"type":"lambertian","albedo":[0.16,0.18,0.21]},
+    "wall": {"type":"lambertian","albedo":[0.07,0.092,0.125]},
+    "softbox": {"type":"diffuse_light","emission":[13,12,10.5]},
+    "rim": {"type":"diffuse_light","emission":[5.8,7,10.2]},
+    "m0": {"type":"phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":1},
+    "m1": {"type":"phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":4},
+    "m2": {"type":"phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":8},
+    "m3": {"type":"phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":16},
+    "m4": {"type":"phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":32},
+    "m5": {"type":"phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":64},
+    "m6": {"type":"phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":128},
+    "m7": {"type":"phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":256},
+    "m8": {"type":"phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":512},
+    "m9": {"type":"blinn_phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":1},
+    "m10": {"type":"blinn_phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":4},
+    "m11": {"type":"blinn_phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":8},
+    "m12": {"type":"blinn_phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":16},
+    "m13": {"type":"blinn_phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":32},
+    "m14": {"type":"blinn_phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":64},
+    "m15": {"type":"blinn_phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":128},
+    "m16": {"type":"blinn_phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":256},
+    "m17": {"type":"blinn_phong","base_color":[0.64,0.084,0.041],"specular":[0.18,0.18,0.18],"shininess":512}
+  },
+  "objects": [
+    {"type":"sphere","center":[-9.28,1,0],"radius":0.98,"material":"m0"},
+    {"type":"sphere","center":[-6.96,1,0],"radius":0.98,"material":"m1"},
+    {"type":"sphere","center":[-4.64,1,0],"radius":0.98,"material":"m2"},
+    {"type":"sphere","center":[-2.32,1,0],"radius":0.98,"material":"m3"},
+    {"type":"sphere","center":[0,1,0],"radius":0.98,"material":"m4"},
+    {"type":"sphere","center":[2.32,1,0],"radius":0.98,"material":"m5"},
+    {"type":"sphere","center":[4.64,1,0],"radius":0.98,"material":"m6"},
+    {"type":"sphere","center":[6.96,1,0],"radius":0.98,"material":"m7"},
+    {"type":"sphere","center":[9.28,1,0],"radius":0.98,"material":"m8"},
+    {"type":"sphere","center":[-9.28,3.32,0],"radius":0.98,"material":"m9"},
+    {"type":"sphere","center":[-6.96,3.32,0],"radius":0.98,"material":"m10"},
+    {"type":"sphere","center":[-4.64,3.32,0],"radius":0.98,"material":"m11"},
+    {"type":"sphere","center":[-2.32,3.32,0],"radius":0.98,"material":"m12"},
+    {"type":"sphere","center":[0,3.32,0],"radius":0.98,"material":"m13"},
+    {"type":"sphere","center":[2.32,3.32,0],"radius":0.98,"material":"m14"},
+    {"type":"sphere","center":[4.64,3.32,0],"radius":0.98,"material":"m15"},
+    {"type":"sphere","center":[6.96,3.32,0],"radius":0.98,"material":"m16"},
+    {"type":"sphere","center":[9.28,3.32,0],"radius":0.98,"material":"m17"},
+    {"type":"quad","q":[-32,0,-12],"u":[0,0,48],"v":[64,0,0],"material":"floor"},
+    {"type":"quad","q":[-32,0,-3.8],"u":[64,0,0],"v":[0,48,0],"material":"wall"},
+    {"type":"quad","q":[-14.860999999999999,5.989999999999999,2],"u":[18.2578,0,0],"v":[0,0,2.4],"material":"softbox"},
+    {"type":"quad","q":[11.888800000000002,0.1,-1],"u":[0,5.1899999999999995,0],"v":[0,0,1.75],"material":"rim"}
+  ]
+}

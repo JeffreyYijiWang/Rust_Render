@@ -1,0 +1,17 @@
+{
+  "height": 960,
+  "light_paths": 0,
+  "mean": [
+    0.3031869181791616,
+    0.26293252270690587,
+    0.24223620616904093
+  ],
+  "samples": 48,
+  "scene": "curved",
+  "seconds": 15.0371228,
+  "seed": 42,
+  "source": "target/study-assets/Glints/SMS/results/Figure_12_GlintsMIS/curved.xml",
+  "threads": 10,
+  "triangles": 2050,
+  "width": 960
+}

@@ -11,6 +11,8 @@ use crate::sampling::sample_square;
 
 #[derive(Clone)]
 pub struct Camera {
+    pub clip: Option<[f64; 2]>,
+    pub optics: crate::optics::Optics,
     pub shutter: [f64; 2],
     pub height: Option<usize>,
     pub sampler: crate::pdf::Sampler,
@@ -33,6 +35,10 @@ pub struct Camera {
 // ============================================================
 
 pub struct CameraFrame {
+    distortion: Option<crate::optics::Distortion>,
+    film: Vec3,
+    half_height: f64,
+    params: (f64, Vec3, bool),
     shutter: [f64; 2],
     strata: usize,
     pub image_height: usize,
@@ -50,6 +56,34 @@ pub struct CameraFrame {
 // ============================================================
 
 impl CameraFrame {
+    pub fn expose(
+        &self,
+        ray: Ray,
+        rng: &mut rand::rngs::StdRng,
+        mut trace: impl FnMut(Ray, &mut rand::rngs::StdRng) -> Color,
+    ) -> Color {
+        let (_, ratios, stochastic) = self.params;
+        if ratios == Vec3::ONE || self.lens.is_none() {
+            return trace(ray, rng);
+        }
+        let channel = |k: usize| {
+            Ray::new(
+                ray.origin,
+                (ray.origin - self.center + ray.direction) * ratios[k] + (self.center - ray.origin),
+                ray.time,
+            )
+        };
+        let mut out = Color::ZERO;
+        if stochastic {
+            let k = rng.random_range(0..3);
+            out[k] = 3. * trace(channel(k), rng)[k]
+        } else {
+            for k in 0..3 {
+                out[k] = trace(channel(k), rng)[k]
+            }
+        }
+        out
+    }
     pub fn get_ray(&self, i: usize, j: usize, sample: usize, rng: &mut impl Rng) -> Ray {
         let mut offset = sample_square(rng);
         if self.strata > 0 {
@@ -57,10 +91,17 @@ impl CameraFrame {
             offset = center + size * offset;
         }
 
-        let pixel_sample = self.pixel00_loc
+        let mut pixel_sample = self.pixel00_loc
             + (i as Real + offset.x) * self.pixel_delta_u
             + (j as Real + offset.y) * self.pixel_delta_v;
 
+        if let Some(d) = &self.distortion {
+            let delta = pixel_sample - self.film;
+            let r = delta.length() / self.half_height;
+            if r > 0. {
+                pixel_sample += delta * (d.inverse(r, self.params.0) / r - 1.)
+            }
+        }
         let ray_origin = if let Some((u, v)) = self.lens {
             // Sample the lens uniformly by area.
             let radius = rng.random::<Real>().sqrt();
@@ -100,6 +141,14 @@ impl Camera {
         if self.vup.cross(w).try_normalize().is_none() {
             return Err("Camera vup must be nonzero and nonparallel to the view direction");
         }
+        let h = self
+            .height
+            .unwrap_or(((self.image_width as f64 / self.aspect_ratio) as usize).max(1));
+        self.optics.parameters(
+            self.focus_dist,
+            self.defocus_angle,
+            self.image_width as f64 / h as f64,
+        )?;
         Ok(())
     }
 
@@ -124,10 +173,11 @@ impl Camera {
 
         let viewport_u = viewport_width * u;
         let viewport_v = -viewport_height * v;
-        let lens = (self.defocus_angle > 0.0).then(|| {
-            let radius = self.focus_dist * (self.defocus_angle.to_radians() / 2.0).tan();
-            (radius * u, radius * v)
-        });
+        let radius = self
+            .optics
+            .lens_radius
+            .unwrap_or_else(|| self.focus_dist * (self.defocus_angle.to_radians() / 2.).tan());
+        let lens = (radius > 0.0).then(|| (radius * u, radius * v));
 
         let pixel_delta_u = viewport_u / self.image_width as Real;
 
@@ -139,6 +189,17 @@ impl Camera {
         let pixel00_loc = viewport_upper_left + 0.5 * (pixel_delta_u + pixel_delta_v);
 
         CameraFrame {
+            params: self
+                .optics
+                .parameters(
+                    self.focus_dist,
+                    self.defocus_angle,
+                    self.image_width as f64 / image_height as f64,
+                )
+                .expect("validated camera"),
+            distortion: self.optics.distortion.clone(),
+            film: center - self.focus_dist * w,
+            half_height: viewport_height * 0.5,
             strata: if self.stratified {
                 self.samples_per_pixel
             } else {

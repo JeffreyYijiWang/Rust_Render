@@ -1,0 +1,19 @@
+Mis white 0.600396154217904
+Nee white 0.6019315328855277
+Bsdf white 0.6000000000000153
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+sms_only 0.04542839862151637, virtual 0.045437310342979445
+filtered_pt 0.0496179000000002, virtual 0.045437310342979445
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+M=0 statistic=0 mean=5.013499999999999 se=0.02673229394296362
+M=0 statistic=1 mean=1.993414007215252 se=0.007135873872394877
+M=0 statistic=2 mean=3.9897161738368214 se=0.028308773230449155
+M=1 statistic=0 mean=1.7512083333333333 se=0.003970645737971861
+M=4 statistic=0 mean=3.9314305555555555 se=0.0051526801167885395
+M=16 statistic=0 mean=4.969513888888888 se=0.0011424292506194526
+M=64 statistic=0 mean=5 se=0
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+Mis white 0.600396154217904
+Nee white 0.6019315328855277
+Bsdf white 0.6000000000000153
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s

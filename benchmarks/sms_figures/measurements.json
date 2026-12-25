@@ -1,0 +1,512 @@
+[
+  {
+    "protocol": "fixed",
+    "scene": "8_sphere",
+    "mode": "half",
+    "spp": 2,
+    "seconds": 0.0012109,
+    "seconds_all": [
+      0.0012533,
+      0.0011562,
+      0.0012232
+    ],
+    "mean": 0.19706917913653715,
+    "image_mean_se": 0.006517179204010522,
+    "pixel_variance": 0.41999393895114695,
+    "cut": 0
+  },
+  {
+    "protocol": "fixed",
+    "scene": "8_sphere",
+    "mode": "angle",
+    "spp": 2,
+    "seconds": 0.0021248,
+    "seconds_all": [
+      0.0021899,
+      0.0022549,
+      0.0019296
+    ],
+    "mean": 0.2030067302179616,
+    "image_mean_se": 0.0014903369227598409,
+    "pixel_variance": 0.021097357671307233,
+    "cut": 0
+  },
+  {
+    "protocol": "fixed",
+    "scene": "9_plane",
+    "mode": "angle",
+    "spp": 2,
+    "seconds": 0.0895335,
+    "seconds_all": [
+      0.0834229,
+      0.0904701,
+      0.0947075
+    ],
+    "mean": 0.26416882972176636,
+    "image_mean_se": 0.006701140854988039,
+    "pixel_variance": 0.09028041952328236,
+    "cut": 28
+  },
+  {
+    "protocol": "fixed",
+    "scene": "9_plane",
+    "mode": "two",
+    "spp": 2,
+    "seconds": 0.09995413333333333,
+    "seconds_all": [
+      0.0915406,
+      0.1071034,
+      0.1012184
+    ],
+    "mean": 0.2703976800964289,
+    "image_mean_se": 0.0015012518257302271,
+    "pixel_variance": 0.0457358872036368,
+    "cut": 13
+  },
+  {
+    "protocol": "fixed",
+    "scene": "9_sphere",
+    "mode": "angle",
+    "spp": 2,
+    "seconds": 0.10263513333333334,
+    "seconds_all": [
+      0.099849,
+      0.0895814,
+      0.118475
+    ],
+    "mean": 0.1883090652774041,
+    "image_mean_se": 0.0020123925062491186,
+    "pixel_variance": 0.08396245099360465,
+    "cut": 149
+  },
+  {
+    "protocol": "fixed",
+    "scene": "9_sphere",
+    "mode": "two",
+    "spp": 2,
+    "seconds": 0.12848566666666666,
+    "seconds_all": [
+      0.1345347,
+      0.1289824,
+      0.1219399
+    ],
+    "mean": 0.21524798065898454,
+    "image_mean_se": 0.0020361155394474084,
+    "pixel_variance": 0.11572943857847727,
+    "cut": 90
+  },
+  {
+    "protocol": "fixed",
+    "scene": "6_sphere_sms",
+    "mode": "mnee",
+    "spp": 2,
+    "seconds": 0.0038303,
+    "seconds_all": [
+      0.0037403,
+      0.0038652,
+      0.0038854
+    ],
+    "mean": 0.23637430579560853,
+    "image_mean_se": 0.05154387795425033,
+    "pixel_variance": 19.327390398584974,
+    "cut": 0
+  },
+  {
+    "protocol": "fixed",
+    "scene": "6_sphere_sms",
+    "mode": "mnee-biased",
+    "spp": 2,
+    "seconds": 0.003429666666666667,
+    "seconds_all": [
+      0.0033722,
+      0.0034299,
+      0.0034869
+    ],
+    "mean": 0.18350559517176143,
+    "image_mean_se": 0.0014127296650886614,
+    "pixel_variance": 0.009397184166993408,
+    "cut": 0
+  },
+  {
+    "protocol": "fixed",
+    "scene": "6_sphere_sms",
+    "mode": "half",
+    "spp": 2,
+    "seconds": 0.018412666666666667,
+    "seconds_all": [
+      0.0220699,
+      0.0185534,
+      0.0146147
+    ],
+    "mean": 0.2269657221995077,
+    "image_mean_se": 0.006355829436100172,
+    "pixel_variance": 0.37705704451848326,
+    "cut": 4
+  },
+  {
+    "protocol": "fixed",
+    "scene": "6_sphere_sms",
+    "mode": "angle",
+    "spp": 2,
+    "seconds": 0.022245566666666668,
+    "seconds_all": [
+      0.0275003,
+      0.0190461,
+      0.0201903
+    ],
+    "mean": 0.24992746449889297,
+    "image_mean_se": 0.006494890206525948,
+    "pixel_variance": 0.20087662627805256,
+    "cut": 1
+  },
+  {
+    "protocol": "fixed",
+    "scene": "6_sphere_sms",
+    "mode": "two",
+    "spp": 2,
+    "seconds": 0.018975533333333332,
+    "seconds_all": [
+      0.020026,
+      0.0156436,
+      0.021257
+    ],
+    "mean": 0.24076152139457163,
+    "image_mean_se": 0.0035667075538317705,
+    "pixel_variance": 0.10546311730903389,
+    "cut": 2
+  },
+  {
+    "protocol": "fixed",
+    "scene": "6_sphere_sms",
+    "mode": "unique-half",
+    "spp": 2,
+    "seconds": 0.0538939,
+    "seconds_all": [
+      0.0530996,
+      0.0556995,
+      0.0528826
+    ],
+    "mean": 0.19382093991581323,
+    "image_mean_se": 0.0004540987700864151,
+    "pixel_variance": 0.00837736456115816,
+    "cut": 0
+  },
+  {
+    "protocol": "fixed",
+    "scene": "6_sphere_sms",
+    "mode": "unique-angle",
+    "spp": 2,
+    "seconds": 0.07358216666666667,
+    "seconds_all": [
+      0.0727383,
+      0.0745337,
+      0.0734745
+    ],
+    "mean": 0.22828995150852166,
+    "image_mean_se": 0.0004437570761692343,
+    "pixel_variance": 0.015405937967129845,
+    "cut": 0
+  },
+  {
+    "protocol": "fixed",
+    "scene": "6_sphere_sms",
+    "mode": "unique-two",
+    "spp": 2,
+    "seconds": 0.06968153333333332,
+    "seconds_all": [
+      0.0710199,
+      0.0699754,
+      0.0680493
+    ],
+    "mean": 0.23270110094246604,
+    "image_mean_se": 0.0002558318388733667,
+    "pixel_variance": 0.01514106085976238,
+    "cut": 0
+  },
+  {
+    "protocol": "fixed",
+    "scene": "6_sphere_pt",
+    "mode": "pt",
+    "spp": 2,
+    "seconds": 0.0008947666666666666,
+    "seconds_all": [
+      0.0008734,
+      0.0009756,
+      0.0008353
+    ],
+    "mean": 0.2636190639027779,
+    "image_mean_se": 0.1241883458650696,
+    "pixel_variance": 54.42448569247605,
+    "cut": 0
+  },
+  {
+    "protocol": "timed",
+    "scene": "8_sphere",
+    "mode": "half",
+    "spp": 1074,
+    "seconds": 0.6507721,
+    "seconds_all": [
+      0.6472795,
+      0.6495871,
+      0.6554497
+    ],
+    "mean": 0.19953766728488742,
+    "image_mean_se": 0.0008174004632870692,
+    "pixel_variance": 0.0012556635559561695,
+    "cut": 140,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "8_sphere",
+    "mode": "angle",
+    "spp": 612,
+    "seconds": 0.7326252666666666,
+    "seconds_all": [
+      0.756806,
+      0.7336385,
+      0.7074313
+    ],
+    "mean": 0.20224366260982227,
+    "image_mean_se": 0.0004648477582716915,
+    "pixel_variance": 0.0012253542744046263,
+    "cut": 2,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "9_plane",
+    "mode": "angle",
+    "spp": 12,
+    "seconds": 0.6738449333333333,
+    "seconds_all": [
+      0.7461802,
+      0.615241,
+      0.6601136
+    ],
+    "mean": 0.26860004201387644,
+    "image_mean_se": 0.003528016254051817,
+    "pixel_variance": 0.12097772030146725,
+    "cut": 186,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "9_plane",
+    "mode": "two",
+    "spp": 13,
+    "seconds": 0.7261881666666666,
+    "seconds_all": [
+      0.7159757,
+      0.7467853,
+      0.7158035
+    ],
+    "mean": 0.2697520692854327,
+    "image_mean_se": 0.001029822103914371,
+    "pixel_variance": 0.008485006164799523,
+    "cut": 90,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "9_sphere",
+    "mode": "angle",
+    "spp": 13,
+    "seconds": 0.7126038,
+    "seconds_all": [
+      0.6948228,
+      0.6943848,
+      0.7486038
+    ],
+    "mean": 0.19128574920384242,
+    "image_mean_se": 0.003567485517631377,
+    "pixel_variance": 0.1058911943294395,
+    "cut": 816,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "9_sphere",
+    "mode": "two",
+    "spp": 10,
+    "seconds": 0.7653509666666667,
+    "seconds_all": [
+      0.8200816,
+      0.7842038,
+      0.6917675
+    ],
+    "mean": 0.21949982120726752,
+    "image_mean_se": 0.0009657938948229529,
+    "pixel_variance": 0.04841885582925709,
+    "cut": 481,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "6_sphere_sms",
+    "mode": "mnee",
+    "spp": 339,
+    "seconds": 0.6322349666666667,
+    "seconds_all": [
+      0.6219284,
+      0.6630167,
+      0.6117598
+    ],
+    "mean": 0.2429650304508048,
+    "image_mean_se": 0.0017565541637976458,
+    "pixel_variance": 0.14486295653062864,
+    "cut": 0,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "6_sphere_sms",
+    "mode": "mnee-biased",
+    "spp": 379,
+    "seconds": 0.6843535,
+    "seconds_all": [
+      0.6611271,
+      0.6929986,
+      0.6989348
+    ],
+    "mean": 0.18311223199305748,
+    "image_mean_se": 9.57959686000677e-05,
+    "pixel_variance": 3.5639887281881874e-05,
+    "cut": 0,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "6_sphere_sms",
+    "mode": "half",
+    "spp": 71,
+    "seconds": 0.6319099666666667,
+    "seconds_all": [
+      0.6534062,
+      0.6266679,
+      0.6156558
+    ],
+    "mean": 0.24068301717882443,
+    "image_mean_se": 0.0017390476559709348,
+    "pixel_variance": 0.039090652292433734,
+    "cut": 161,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "6_sphere_sms",
+    "mode": "angle",
+    "spp": 58,
+    "seconds": 0.7086886666666666,
+    "seconds_all": [
+      0.715684,
+      0.7010413,
+      0.7093407
+    ],
+    "mean": 0.2510930362801124,
+    "image_mean_se": 0.0016412574542599638,
+    "pixel_variance": 0.016076011061737824,
+    "cut": 37,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "6_sphere_sms",
+    "mode": "two",
+    "spp": 57,
+    "seconds": 0.6478157333333333,
+    "seconds_all": [
+      0.6304485,
+      0.6500794,
+      0.6629193
+    ],
+    "mean": 0.24886264938223676,
+    "image_mean_se": 0.0017274882926401264,
+    "pixel_variance": 0.009238023760632062,
+    "cut": 66,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "6_sphere_sms",
+    "mode": "unique-half",
+    "spp": 19,
+    "seconds": 0.6535813666666667,
+    "seconds_all": [
+      0.6500026,
+      0.6621967,
+      0.6485448
+    ],
+    "mean": 0.19393367337324427,
+    "image_mean_se": 0.0003927899508072553,
+    "pixel_variance": 0.0012072571324034695,
+    "cut": 0,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "6_sphere_sms",
+    "mode": "unique-angle",
+    "spp": 14,
+    "seconds": 0.6916106333333333,
+    "seconds_all": [
+      0.7086298,
+      0.7120148,
+      0.6541873
+    ],
+    "mean": 0.23074729106684785,
+    "image_mean_se": 0.0010296805324932574,
+    "pixel_variance": 0.01628811751602821,
+    "cut": 0,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "6_sphere_sms",
+    "mode": "unique-two",
+    "spp": 15,
+    "seconds": 0.7102126666666667,
+    "seconds_all": [
+      0.7118212,
+      0.6976159,
+      0.7212009
+    ],
+    "mean": 0.2339191944503032,
+    "image_mean_se": 0.00047954150104621677,
+    "pixel_variance": 0.0030936455152024505,
+    "cut": 0,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  },
+  {
+    "protocol": "timed",
+    "scene": "6_sphere_pt",
+    "mode": "pt",
+    "spp": 1453,
+    "seconds": 0.5214799333333333,
+    "seconds_all": [
+      0.5242557,
+      0.4992569,
+      0.5409272
+    ],
+    "mean": 0.2443487521846381,
+    "image_mean_se": 0.0015203327678420912,
+    "pixel_variance": 0.061354406701260106,
+    "cut": 0,
+    "target_seconds": 0.65,
+    "within_20_percent": true
+  }
+]

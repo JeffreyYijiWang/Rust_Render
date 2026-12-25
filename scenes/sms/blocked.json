@@ -1,0 +1,153 @@
+{
+  "camera": {
+    "image_width": 144,
+    "aspect_ratio": 1.5,
+    "samples_per_pixel": 32,
+    "max_depth": 8,
+    "lookfrom": [
+      0,
+      0,
+      3
+    ],
+    "lookat": [
+      0,
+      0,
+      0
+    ],
+    "vfov": 48,
+    "focus_dist": 7
+  },
+  "renderer": {
+    "integrator": "mis",
+    "seed": 42
+  },
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "objects": [
+    {
+      "type": "quad",
+      "q": [
+        -3,
+        -2,
+        0
+      ],
+      "u": [
+        6,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        4,
+        0
+      ],
+      "material": "gray"
+    },
+    {
+      "type": "quad",
+      "q": [
+        -1,
+        -1.6,
+        4
+      ],
+      "u": [
+        0,
+        3.2,
+        0
+      ],
+      "v": [
+        3.5,
+        0,
+        0
+      ],
+      "material": "chrome"
+    },
+    {
+      "type": "quad",
+      "q": [
+        1.6,
+        -0.65,
+        1
+      ],
+      "u": [
+        1.3,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1.3,
+        0
+      ],
+      "material": "lamp"
+    },
+    {
+      "type": "quad",
+      "q": [
+        -5,
+        -4,
+        3.5
+      ],
+      "u": [
+        10,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        8,
+        0
+      ],
+      "material": "gray"
+    }
+  ],
+  "materials": {
+    "gray": {
+      "type": "lambertian",
+      "albedo": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "chrome": {
+      "type": "metal",
+      "albedo": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "fuzz": 0
+    },
+    "lamp": {
+      "type": "diffuse_light",
+      "emission": [
+        9,
+        8,
+        7
+      ],
+      "one_sided": true
+    },
+    "glass": {
+      "type": "dielectric",
+      "refractive_index": 1.5
+    }
+  },
+  "sms": {
+    "receiver": 0,
+    "casters": [
+      1
+    ],
+    "events": [
+      "reflect"
+    ],
+    "emitter": 2,
+    "mode": "sms_only",
+    "estimator": "bernoulli",
+    "seed_strategy": "guided_mixture",
+    "uniform_fraction": 0.25
+  }
+}

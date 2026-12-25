@@ -1,0 +1,17 @@
+{
+  "height": 648,
+  "light_paths": 0,
+  "mean": [
+    0.3368564848867778,
+    0.3288749738738098,
+    0.34377313817438254
+  ],
+  "samples": 20,
+  "scene": "teapot",
+  "seconds": 126.1505778,
+  "seed": 42,
+  "source": "target/study-assets/teapot-full/scene_v0.6.xml",
+  "threads": 10,
+  "triangles": 126744,
+  "width": 1152
+}

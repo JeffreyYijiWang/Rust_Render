@@ -1,0 +1,115 @@
+{
+  "camera": {
+    "aspect_ratio": 1.7777777777777777,
+    "image_width": 400,
+    "samples_per_pixel": 100,
+    "max_depth": 50,
+    "vfov": 90,
+    "lookfrom": [
+      -2,
+      2,
+      1
+    ],
+    "lookat": [
+      0,
+      0,
+      -1
+    ],
+    "vup": [
+      0,
+      1,
+      0
+    ],
+    "defocus_angle": 0,
+    "focus_dist": 3.4641016151377544
+  },
+  "materials": {
+    "ground": {
+      "type": "lambertian",
+      "albedo": [
+        0.8,
+        0.8,
+        0.0
+      ]
+    },
+    "blue": {
+      "type": "lambertian",
+      "albedo": [
+        0.1,
+        0.2,
+        0.5
+      ]
+    },
+    "gold": {
+      "type": "metal",
+      "albedo": [
+        0.8,
+        0.6,
+        0.2
+      ],
+      "fuzz": 1
+    },
+    "left": {
+      "type": "dielectric",
+      "refractive_index": 1.5,
+      "model": "schlick"
+    },
+    "air": {
+      "type": "dielectric",
+      "refractive_index": 0.6666666666666666,
+      "model": "schlick"
+    }
+  },
+  "objects": [
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        -100.5,
+        -1.0
+      ],
+      "radius": 100.0,
+      "material": "ground"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        0.0,
+        -1.2
+      ],
+      "radius": 0.5,
+      "material": "blue"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -1.0,
+        0.0,
+        -1.0
+      ],
+      "radius": 0.5,
+      "material": "left"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        1.0,
+        0.0,
+        -1.0
+      ],
+      "radius": 0.5,
+      "material": "gold"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -1,
+        0,
+        -1
+      ],
+      "radius": 0.4,
+      "material": "air"
+    }
+  ]
+}

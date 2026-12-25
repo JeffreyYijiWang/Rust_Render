@@ -19,6 +19,28 @@ fn main() -> Result<()> {
         .as_ref()
         .ok_or("Supply a scene JSON file. See --help")?;
     let start = Instant::now();
+    if args.shading.compare_materials {
+        let mut trial = args.clone();
+        trial.shading.compare_materials = false;
+        let dir = args
+            .output
+            .as_deref()
+            .unwrap_or(std::path::Path::new("benchmarks/images/materials"));
+        std::fs::create_dir_all(dir)?;
+        for name in [
+            "lambertian",
+            "phong",
+            "blinn_phong",
+            "pbr",
+            "disney",
+            "disney_bsdf",
+        ] {
+            trial.shading.material = Some(name.to_string());
+            let mut scene = parser::load_with(path, Some(&trial))?;
+            dispatch::run(&mut scene, &dir.join(format!("{name}.png")))?;
+        }
+        return Ok(());
+    }
     let mut scene = parser::load_with(path, Some(&args))?;
     println!(
         "Loaded {} in {:.4} s",
@@ -28,13 +50,20 @@ fn main() -> Result<()> {
     if args.benchmark || args.benchmark_all {
         return compare::run(&mut scene, args.benchmark_all);
     }
-    let dest = args.output.clone().or(args.destination.clone()).unwrap_or_else(|| {
-        if args.viewer || args.interactive || scene.settings.format == Some(render::settings::Format::Png) {
-            PathBuf::from("image.png")
-        } else {
-            PathBuf::from("image.ppm")
-        }
-    });
+    let dest = args
+        .output
+        .clone()
+        .or(args.destination.clone())
+        .unwrap_or_else(|| {
+            if args.viewer
+                || args.interactive
+                || scene.settings.format == Some(render::settings::Format::Png)
+            {
+                PathBuf::from("image.png")
+            } else {
+                PathBuf::from("image.ppm")
+            }
+        });
     if args.viewer || args.interactive {
         #[cfg(feature = "viewer")]
         return render::viewer::run(scene, dest, args);

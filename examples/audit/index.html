@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Disney · Reflectance audit</title>
+<style>body{margin:4vw auto;width:92vw;background:#11171e;color:#e5ebf1;font:16px system-ui}h1{font-weight:500}small,output{color:#9ed9ce}select{margin:.4em;padding:.6em;background:#232e3c;color:white;border:1px solid #415064;border-radius:6px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}canvas,img{display:block;width:100%;background:#03070e;aspect-ratio:1;margin:12px 0}pre{font:14px monospace;white-space:pre-wrap}output{display:block;padding:14px 0;font:15px monospace}label{display:inline-block}</style>
+<small>RENDER / MATERIAL LAB</small><h1>Reflectance audit</h1>
+<label>Material<select id="material"></select></label><label>Azimuth<select id="angle"></select></label><label>Lobe<select id="lobe"></select></label><label>Comparison<select id="mode"><option>Oracle</option><option>Absolute error</option></select></label>
+<main><div><span id="lighting">Directional light</span><img id="ball" alt="Sphere unavailable"></div><div>Production<canvas id="first"></canvas></div><div><span id="label"></span><canvas id="second"></canvas></div></main>
+<output id="readout">Point at a slice to inspect linear RGB</output><small>θh increases rightward · θd increases upward · raw sr⁻¹ for BRDF lobes · black outside hemisphere</small><details><summary>Parameters and provenance</summary><pre id="detail"></pre></details>
+<dialog id="offline" style="background:#203744;color:white;border:none;padding:25px"><p>Choose the export folder containing manifest.json to read the linear slices locally.</p><input id="files" type="file" webkitdirectory multiple></dialog>
+<script type=module>
+const $=id=>document.getElementById(id);
+let get=async name=>(await fetch(name)).arrayBuffer();
+if(location.protocol==='file:'){
+ $('offline').showModal();
+ const files=await new Promise(resolve=>$('files').onchange=()=>resolve([...$('files').files]));
+ const local=new Map(files.map(f=>[f.webkitRelativePath.split('/').slice(1).join('/'),f]));
+ if(!local.has('manifest.json')){alert('Select the folder containing manifest.json and reload.');throw Error('Wrong folder')}
+ get=name=>local.get(name).arrayBuffer();
+ $('offline').close()
+}
+const m=JSON.parse(new TextDecoder().decode(await get('manifest.json'))),n=m.size;
+let current=0;
+function options(el,list){el.replaceChildren(...list.map(([k,v])=>new Option(v,k)))}
+options($('material'),m.cases.map((c,i)=>[i,c.id]));
+options($('lobe'),m.lobes.map(s=>[s,s]));
+function angles(){
+ const c=m.cases[$('material').value], col=c.id.split('/').pop();
+ const list=m.cases.flatMap((e,i)=>e===c||((c.id.startsWith('fig16/anisotropic/')||c.id.startsWith('anisotropy/'))&&(e.id.startsWith('fig16/anisotropic/')||e.id.startsWith('anisotropy/'))&&e.id.endsWith('/'+col))||(c.id.startsWith('fig04/')&&c.id.split('/')[1]===e.id.split('/')[1])?[[i,'φh '+e.phi_h+'° / φd '+e.phi_d+'°']]:[]);
+ options($('angle'),list);$('angle').value=$('material').value;show()
+}
+async function show(){
+ const token=++current,c=m.cases[$('angle').value],key=c.model==='measured'?'total':$('lobe').value,diff=$('mode').selectedIndex;
+ $('detail').textContent=JSON.stringify(c,null,2);$('ball').hidden=c.model==='measured'&&!c.lighting;$('lighting').textContent=c.lighting?'HDR environment':'Directional light';if(!$('ball').hidden)$('ball').src=c.folder+'/sphere.png';
+ $('label').textContent=c.reference?(diff?'Absolute error':'Independent oracle'):'No oracle available';
+ const load=async prefix=>{let b=await get(c.folder+'/'+prefix+key+'.pfm');return new Float32Array(b.slice(-n*n*12))};
+ let a=await load(''),b=c.reference?await load('oracle-'):null;if(token!==current)return;
+ const idx=(x,y)=>3*((n-1-y)*n+x),rgb=v=>Math.round(255*(v<0.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-0.055));
+ for(let [id,ref] of [['first',false],['second',true]]){
+ let el=$(id);el.width=el.height=n;let ctx=el.getContext('2d'),im=ctx.createImageData(n,n);
+ for(let j=0;j<n*n;j++){let k=idx(j%n,Math.floor(j/n));for(let ch=0;ch<3;ch++,k++)im.data[4*j+ch]=rgb(!ref?a[k]:!b?0:diff?Math.abs(a[k]-b[k]):b[k]);im.data[4*j+3]=255}ctx.putImageData(im,0,0);
+ el.onmousemove=e=>{let x=Math.floor(e.offsetX*n/el.clientWidth),y=Math.floor(e.offsetY*n/el.clientHeight),k=idx(x,y),h=90*(x+.5)/n,d=90*(1-(y+.5)/n),rad=Math.PI/180;
+ const valid=Math.cos(rad*h)*Math.cos(rad*d)>Math.abs(Math.sin(rad*h)*Math.sin(rad*d)*Math.cos(c.phi_d*rad));
+ let fmt=z=>Array.from(z.slice(k,k+3)).map(t=>t.toPrecision(6)).join('  ');
+ $('readout').textContent='θh '+h.toFixed(2)+'°   θd '+d.toFixed(2)+'°   '+(valid?'RGB '+fmt(a)+(b?'    Oracle '+fmt(b):''):'Outside hemisphere')}
+ }
+}
+$('material').onchange=angles;for(let key of ['angle','lobe','mode'])$(key).onchange=show;angles()
+</script>

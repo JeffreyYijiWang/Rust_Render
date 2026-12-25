@@ -47,7 +47,9 @@ impl Density {
     }
 }
 
+#[derive(Clone)]
 pub enum Target {
+    Cylinder(crate::sms::ring::Cylinder),
     Quad { q: Vec3, u: Vec3, v: Vec3 },
     Sphere { start: Vec3, end: Vec3, radius: f64 },
 }
@@ -61,6 +63,14 @@ fn cone_width(radius: f64, d2: f64) -> f64 {
 impl Target {
     fn generate(&self, p: Vec3, time: f64, rng: &mut StdRng) -> Vec3 {
         match *self {
+            Self::Cylinder(c) => {
+                c.frame(
+                    glam::DVec2::new(rng.random(), rng.random()),
+                    None,
+                    glam::DVec2::ZERO,
+                )
+                .p - p
+            }
             Self::Quad { q, u, v } => q + u * rng.random::<f64>() + v * rng.random::<f64>() - p,
             Self::Sphere { start, end, radius } => {
                 let axis = start.lerp(end, time) - p;
@@ -75,6 +85,28 @@ impl Target {
     }
     fn value(&self, p: Vec3, time: f64, d: Vec3) -> f64 {
         match *self {
+            Self::Cylinder(c) => {
+                let ray = crate::ray::Ray::new(p, d, time);
+                let mut min = 1e-8;
+                let mut pdf = 0.;
+                for _ in 0..2 {
+                    let Some(t) = c.intersect(
+                        &ray,
+                        crate::hittable::Interval {
+                            min,
+                            max: f64::INFINITY,
+                        },
+                    ) else {
+                        break;
+                    };
+                    let cos = c.radial(ray.at(t) - c.o).normalize().dot(d).abs();
+                    if cos > 0. {
+                        pdf += t * t / (cos * c.area())
+                    }
+                    min = t.next_up();
+                }
+                pdf
+            }
             Self::Sphere { start, end, radius } => {
                 let axis = start.lerp(end, time) - p;
                 let d2 = axis.length_squared();
@@ -111,7 +143,7 @@ impl Target {
     }
 }
 
-#[derive(Default,Clone)]
+#[derive(Default, Clone)]
 pub struct Sampler {
     pub mode: Sampling,
     pub targets: Vec<Target>,

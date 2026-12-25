@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "source": "target/sms-kit/SMS/results/Figure_6_Sequence/sphere_pt.xml",
+  "defaults": {
+    "spp": "32",
+    "samples_per_pass": "4294967295",
+    "timeout": "-1.0"
+  },
+  "integrator": "path_filtered_ss",
+  "options": {
+    "max_depth": "6",
+    "samples_per_pass": "4294967295",
+    "timeout": "-1.0",
+    "disable_reflected_emitters": "false"
+  },
+  "camera": {
+    "eye": [
+      10.0,
+      12.0,
+      10.0
+    ],
+    "forward": [
+      -0.539163866017192,
+      -0.6469966392206304,
+      -0.539163866017192
+    ],
+    "right": [
+      0.7071067811865475,
+      -0.0,
+      -0.7071067811865475
+    ],
+    "up": [
+      -0.45749571099781394,
+      0.7624928516630232,
+      -0.45749571099781394
+    ],
+    "vfov": 48.00000000000001,
+    "width": 1080,
+    "height": 1080,
+    "clip": [
+      0.0001,
+      1000000.0
+    ],
+    "sampler": "independent",
+    "spp": 32
+  },
+  "ior": 1.5041833412144834,
+  "objects": [
+    {
+      "kind": "rectangle",
+      "p": [
+        15.32088886237956,
+        12.855752193730787,
+        1.7009603572736909e-15
+      ],
+      "u": [
+        4.4408920985006264e-17,
+        0.0,
+        -0.4
+      ],
+      "v": [
+        0.25711504387461587,
+        -0.30641777724759117,
+        2.8545504168710586e-17
+      ],
+      "flags": [
+        "caustic_emitter_single"
+      ],
+      "le": [
+        1200.0,
+        1200.0,
+        1200.0
+      ],
+      "layers": [
+        "diffuse"
+      ],
+      "bsdf": "<bsdf type=\"diffuse\" id=\"light\">\n            <spectrum name=\"reflectance\" value=\"0.0\" />\n        </bsdf>",
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "rectangle",
+      "p": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "u": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        1.1102230246251565e-14,
+        -100.0
+      ],
+      "flags": [
+        "caustic_receiver"
+      ],
+      "layers": [
+        "diffuse"
+      ],
+      "bsdf": "<bsdf type=\"diffuse\">\n            <spectrum name=\"reflectance\" type=\"bitmap\">\n                <string name=\"filename\" value=\"textures/[2K]Tiles71/Tiles71_col.jpg\" />\n                <transform name=\"to_uv\">\n                    <scale x=\"10\" y=\"10\" />\n                </transform>\n            </spectrum>\n        </bsdf>",
+      "texture": "textures/[2K]Tiles71/Tiles71_col.jpg",
+      "repeat": 10.0
+    },
+    {
+      "kind": "sphere",
+      "p": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "u": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "flags": [
+        "caustic_caster_single"
+      ],
+      "radius": 6.5,
+      "layers": [
+        "normalmap",
+        "dielectric"
+      ],
+      "bsdf": "<bsdf type=\"normalmap\">\n            <bsdf type=\"dielectric\" />\n            <string name=\"filename\" value=\"textures/normalmap_gaussian.exr\" />\n        </bsdf>",
+      "normal": "textures/normalmap_gaussian.exr",
+      "tiles": 1.0
+    }
+  ],
+  "lights": [],
+  "name": "6_sphere_pt"
+}

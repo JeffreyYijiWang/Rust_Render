@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render benchmark • {scene_name}</title>
+<style>
+body{{font:16px/1.55 system-ui;color:#192e3d;background:#f1f5f8;margin:5vw auto;padding:0 20px;max-width:1080px}}
+section{{background:white;padding:24px;border-radius:16px;overflow:auto;border:1px solid #dae3ea}}
+h1,h2,p{{margin:0 0 12px}}h2{{font-size:19px}}p,footer{{color:#43586b}}small{{font-weight:bold;letter-spacing:.1em;color:#16635d}}
+table{{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap}}
+th,td{{padding:12px 8px;text-align:right;border-bottom:1px solid #e3eaf0}}
+th{{font-size:14px}}.plot{{width:36%;min-width:170px;text-align:left}}
+.plot div{{height:19px;background:#4377ae;border-radius:0 4px 4px 0}}
+.best{{color:#06615a;font-weight:bold}}.best div{{background:#078477}}
+footer{{font-size:14px;margin-top:20px}}a{{color:#135793}}
+</style>
+<small>RUST RENDERER &nbsp; / &nbsp; CPU BENCHMARK</small>
+<h1>{scene_name}</h1>
+<p>{width} × {height} pixels · {spp} samples per pixel · depth {depth} · {os} {arch} · {profile} · {available} available logical CPUs</p>
+<section>
+<h2>Fastest median at {best_n} threads</h2>
+<p>{fastest:.4} s per frame, a {gain:.2}× speedup over one worker ({baseline:.4} s).</p>
+<table><thead><tr><th>Threads</th><th class="plot">Speedup vs. one worker</th><th>Speedup</th><th>Median (s)</th><th>Min – max (s)</th><th>Efficiency</th><th>M samples/s</th></tr></thead>
+<tbody>{rows}</tbody></table>
+<footer>One warm-up and {repeats} measured renders per pool. All PPM bytes matched. Efficiency is speedup divided by thread count. Throughput counts primary samples only.</footer>
+</section>
+<footer>Timing includes tracing, shading and PPM encoding in memory. Scene loading ({load_ms:.2} ms), pool creation, file writes and verification are excluded. <a href="trials.csv">Raw trials</a> · <a href="summary.csv">Summary</a></footer>
+</html>

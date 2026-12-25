@@ -1,0 +1,127 @@
+{
+  "camera": {
+    "image_width": 144,
+    "aspect_ratio": 1.5,
+    "samples_per_pixel": 32,
+    "max_depth": 8,
+    "lookfrom": [
+      0,
+      0,
+      3
+    ],
+    "lookat": [
+      0,
+      0,
+      0
+    ],
+    "vfov": 48,
+    "focus_dist": 7
+  },
+  "renderer": {
+    "integrator": "mis",
+    "seed": 42
+  },
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "objects": [
+    {
+      "type": "quad",
+      "q": [
+        -3,
+        -2,
+        0
+      ],
+      "u": [
+        6,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        4,
+        0
+      ],
+      "material": "gray"
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0,
+        0,
+        5
+      ],
+      "radius": 1.35,
+      "material": "glass"
+    },
+    {
+      "type": "quad",
+      "q": [
+        -0.6,
+        -0.6,
+        8
+      ],
+      "u": [
+        0,
+        1.2,
+        0
+      ],
+      "v": [
+        1.2,
+        0,
+        0
+      ],
+      "material": "lamp"
+    }
+  ],
+  "materials": {
+    "gray": {
+      "type": "lambertian",
+      "albedo": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "chrome": {
+      "type": "metal",
+      "albedo": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "fuzz": 0
+    },
+    "lamp": {
+      "type": "diffuse_light",
+      "emission": [
+        9,
+        8,
+        7
+      ],
+      "one_sided": true
+    },
+    "glass": {
+      "type": "dielectric",
+      "refractive_index": 1.5
+    }
+  },
+  "sms": {
+    "receiver": 0,
+    "casters": [
+      1,
+      1
+    ],
+    "events": [
+      "enter",
+      "exit"
+    ],
+    "emitter": 2,
+    "mode": "sms_only",
+    "estimator": "bernoulli",
+    "seed_strategy": "guided_mixture",
+    "uniform_fraction": 0.25
+  }
+}

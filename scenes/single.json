@@ -1,0 +1,5 @@
+{
+ "camera":{"image_width":320,"aspect_ratio":1.7777777778,"samples_per_pixel":16,"max_depth":8},
+ "materials":{"blue":{"type":"lambertian","albedo":[0.14,0.36,0.85]}},
+ "objects":[{"type":"sphere","center":[0,0,-1],"radius":0.5,"material":"blue"}]
+}
