@@ -10,6 +10,13 @@ A Rust path tracer with JSON scenes, CPU tile scheduling, wgpu compute, Vulkan r
 
 Choose a thumbnail to open the full PNG. For interactive comparisons, open the linked HTML files from a local checkout. The [image index](docs/render-index.md) also lists diagnostic passes, references and convergence tests.
 
+### Book scenes and PPM conversions
+
+| Final preview | Final scene |
+|---|---|
+| [![Final preview](docs/showcase/final_preview.png)](docs/showcase/final_preview.png) | [![Final scene preview](docs/showcase/final_scene_preview.png)](docs/showcase/final_scene_preview.png) |
+|8400 × 800 | 1200 × 675 | |
+
 ### Glass and light
 
 | | | |
@@ -28,10 +35,10 @@ SMS handles the tabletop caustics through four glass balls. The matched version 
 
 ### Portraits and interiors
 
-| | | |
-|---|---|---|
-|[![Ajax](docs/showcase/thumbs/rooms-site-ajax.jpg)](benchmarks/rooms/site/ajax.png)<br>Ajax|[![Dragon](docs/showcase/thumbs/rooms-site-dragon.jpg)](benchmarks/rooms/site/dragon.png)<br>Dragon|[![Veach room](docs/showcase/thumbs/rooms-site-veach-bidir.jpg)](benchmarks/rooms/site/veach-bidir.png)<br>Veach room|
-|[![Water caustic](docs/showcase/thumbs/rooms-site-water-caustic.jpg)](benchmarks/rooms/site/water-caustic.png)<br>Water caustic|||
+| | 
+|---|
+|[![Veach room](docs/showcase/thumbs/rooms-site-veach-bidir.jpg)](benchmarks/rooms/site/veach-bidir.png)<br>Veach room|
+[![Water caustic](docs/showcase/thumbs/rooms-site-water-caustic.jpg)](benchmarks/rooms/site/water-caustic.png)<br>Water caustic|
 
 [Reference slider](benchmarks/rooms/site/index.html) · [Scene details](docs/rooms.md). Both interiors use 50 camera samples per pixel and forward photon tracing.
 
@@ -44,6 +51,28 @@ SMS handles the tabletop caustics through four glass balls. The matched version 
 |[![Kettle](docs/showcase/thumbs/studies-site-kettle.jpg)](benchmarks/studies/site/kettle.png)<br>Kettle|||
 
 [Study settings and asset import](docs/surface-studies.md) · [Local gallery](benchmarks/studies/site/index.html)
+
+### Shop window � SMS at 1600 � 1600
+
+[![Shop window with gold and glass caustics](docs/showcase/shop/beauty.jpg)](docs/showcase/shop/beauty.png)
+
+The square view keeps the original horizontal field of view and shows more of the shop above and below the shoes. The Rust camera pass uses 200 samples per pixel and a maximum of 50 interactions. Select a layer to open the full PNG.
+
+| Ordinary lighting | Approximate glints |
+|---|---|
+| [![Ordinary lighting](docs/showcase/shop/ordinary.jpg)](docs/showcase/shop/ordinary.png) | [![Glints](docs/showcase/shop/glints.jpg)](docs/showcase/shop/glints.png) |
+| **Single reflection � gold** | **Two refractions � glass** |
+| [![Gold caustics](docs/showcase/shop/single.jpg)](docs/showcase/shop/single.png) | [![Glass caustics](docs/showcase/shop/multi.jpg)](docs/showcase/shop/multi.png) |
+
+The caustic layers use a seeded specular manifold solver with 1,536 � 1,536 launch directions per light. Each layer is added in linear RGB before display encoding. [Render settings](docs/showcase/shop/settings.json) � [Solver and reproduction](docs/shop-sms.md) � [Earlier wide render with forward tracing](benchmarks/sms_figures/site/rust-13_scene-layers-42.png)
+
+#### Inside the glass pedestal
+
+[![Clear glass and scattering glass at the same exposure](docs/showcase/shop/pedestal.png)](docs/showcase/shop/volume/beauty.png)
+
+Left shows the clear pedestal. Right shows the same light scattering within the glass wall. The second render uses an assumed scattering coefficient of 0.06 per scene unit. The camera and transmitted caustics both account for the loss of unscattered light.
+
+[Full frame](docs/showcase/shop/volume/beauty.png) � [Scattering only](docs/showcase/shop/volume/scatter.png) � [Ordinary](docs/showcase/shop/volume/ordinary.png) � [Glints](docs/showcase/shop/volume/glints.png) � [Gold](docs/showcase/shop/volume/single.png) � [Glass](docs/showcase/shop/volume/multi.png) � [How it works](docs/shop-sms.md#light-inside-the-center-pedestal)
 
 ### Specular paths and glints
 
@@ -81,15 +110,6 @@ SMS handles the tabletop caustics through four glass balls. The matched version 
 | | | |
 |---|---|---|
 |[![Diffusion and focus](docs/showcase/thumbs/benchmarks-transport-portrait.jpg)](benchmarks/transport/portrait.png)<br>Diffusion and focus|[![Studio lighting](docs/showcase/thumbs/benchmarks-transport-studio.jpg)](benchmarks/transport/studio.png)<br>Studio lighting|[![Glints](docs/showcase/thumbs/benchmarks-transport-glints-128.jpg)](benchmarks/transport/glints-128.png)<br>Glints|
-
-### Book scenes and PPM conversions
-
-| | | |
-|---|---|---|
-|[![Final, 500 spp](docs/showcase/thumbs/docs-showcase-final.jpg)](docs/showcase/final.png)<br>Final, 500 spp|[![Final preview](docs/showcase/thumbs/docs-showcase-final_preview.jpg)](docs/showcase/final_preview.png)<br>Final preview|[![Next Week preview](docs/showcase/thumbs/docs-showcase-final_scene_preview.jpg)](docs/showcase/final_scene_preview.png)<br>Next Week preview|
-|[![Glass](docs/showcase/thumbs/docs-showcase-glass.jpg)](docs/showcase/glass.png)<br>Glass|[![Original image](docs/showcase/thumbs/docs-showcase-image.jpg)](docs/showcase/image.png)<br>Original image||
-
-The four nonempty root PPMs were copied losslessly to PNG. The empty file `FINAL.ppm` had no pixels to recover. [Final](docs/showcase/final.png) is a fresh Vulkan pipeline render of [final.json](scenes/final.json) at 1200 × 675 and depth 50.
 
 ## Live preview
 

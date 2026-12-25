@@ -2,6 +2,11 @@ use super::*;
 #[cfg(feature = "gpu")]
 #[path = "optical.rs"]
 pub(super) mod optical;
+#[path = "shop_sms.rs"]
+mod shop_sms;
+#[path = "shop_volume.rs"]
+mod shop_volume;
+use shop_volume::Medium;
 #[path = "studies.rs"]
 pub(super) mod studies;
 
@@ -217,6 +222,7 @@ impl Light {
     }
 }
 struct Shop {
+    extinction: f64,
     camera: Camera,
     m: Vec<Mat>,
     lights: Vec<Light>,
@@ -288,6 +294,7 @@ impl Shop {
             })
             .collect();
         Ok(Self {
+            extinction: 0.,
             camera: Camera::new(&doc["camera"]),
             tree: Node::build(&mut f, 0),
             m,
@@ -330,16 +337,22 @@ impl Shop {
             .is_none_or(|h| h.p.distance(o) + 0.001 >= p.distance(o))
     }
 
-    fn shade(&self, mut o: V, mut d: V) -> [V; 2] {
-        let mut out = [V::ZERO; 2];
+    fn shade(&self, mut o: V, mut d: V, max_depth: usize, medium: Option<&Medium>) -> [V; 3] {
+        let mut out = [V::ZERO; 3];
+        let mut inside = false;
         let mut w = V::ONE;
-        for _ in 0..10 {
+        for _ in 0..max_depth {
             let Some(h) = self.trace(o, d, false) else {
                 out[0] += w * self.sky(d);
                 break;
             };
             let m = &self.m[h.id];
             let n = m.normal(h);
+            if inside && let Some(volume) = medium {
+                let (glow, transmittance) = volume.gather(o, d, h.z);
+                out[2] += w * glow;
+                w *= transmittance;
+            }
             let reflected = d.reflect(n);
             o = h.p;
             if m.glass {
@@ -353,6 +366,9 @@ impl Shop {
                     out[0] += w * f * self.sky(reflected);
                     w *= 1. - f;
                     if !m.window {
+                        if medium.is_some_and(|v| v.boundary(h.id)) {
+                            inside = !inside;
+                        }
                         d = scatter(-d, n, r).unwrap()
                     }
                 } else {
@@ -495,34 +511,130 @@ impl Shop {
     }
 }
 pub fn render(a: &Args, doc: &Value, dir: &Path, path: &Path) -> Result<()> {
-    if !matches!(a.variant.as_str(), "layers" | "beauty") {
-        return Err("Use layers or beauty for the partial teaser".into());
+    if !matches!(
+        a.variant.as_str(),
+        "layers" | "beauty" | "camera" | "sms-layers" | "caustics" | "combine" | "volume"
+    ) {
+        return Err(
+            "Use layers, beauty, sms-layers, camera, caustics, volume or combine for the shop"
+                .into(),
+        );
     }
     let start = Instant::now();
-    let s = Shop::load(doc, dir)?;
+    let mut s = Shop::load(doc, dir)?;
     let w = a.width;
-    let h = (w as f64 * 940. / 1920.).round() as usize;
-    let caustics = s.photons(a, h);
-    let ordinary: Vec<_> = (0..w * h)
-        .into_par_iter()
-        .map(|i| {
-            let mut rng =
-                StdRng::seed_from_u64(a.seed ^ (i as u64).wrapping_mul(0x9e3779b97f4a7c15));
-            let mut v = [V::ZERO; 2];
-            for _ in 0..a.spp {
-                let uv =
-                    (U::new((i % w) as _, (i / w) as _) + pair(&mut rng)) / U::new(w as _, h as _);
-                let sample = s.shade(s.camera.eye, s.camera.ray(uv.x, uv.y));
-                for k in 0..2 {
-                    v[k] += sample[k] / a.spp as f64
-                }
+    let h = a
+        .height
+        .unwrap_or_else(|| (w as f64 * 940. / 1920.).round() as usize);
+    if a.height.is_some() {
+        s.camera.u = s.camera.u.normalize() * (s.camera.r.length() * h as f64 / w as f64);
+    }
+    let max_depth = a.max_depth.unwrap_or(10);
+
+    let pieces = |variant: &str| a.out.join(format!("{}-{variant}-{}", a.scene, a.seed));
+    let read = |variant: &str, names: [&str; 2]| -> Result<(Vec<[V; 2]>, Value)> {
+        let base = pieces(variant);
+        let meta: Value = serde_json::from_slice(&fs::read(base.with_extension("json"))?)?;
+        if meta["width"] != w
+            || meta["height"] != h
+            || meta["max_depth"] != max_depth
+            || meta["spp"] != a.spp
+            || (variant == "caustics" && meta["rays_per_light"] != a.grid * a.grid)
+        {
+            return Err("Shop pass settings mismatch".into());
+        }
+        let mut results = vec![[V::ZERO; 2]; w * h];
+        for (k, name) in names.iter().enumerate() {
+            let image = image::open(
+                a.out
+                    .join(format!("{}-{variant}-{}-{name}.exr", a.scene, a.seed)),
+            )?
+            .into_rgb32f();
+            if image.dimensions() != (w as u32, h as u32) {
+                return Err("Shop pass size mismatch".into());
             }
-            v
-        })
-        .collect();
+            for (dst, src) in results.iter_mut().zip(image.pixels()) {
+                dst[k] = V::from_array(src.0.map(f64::from));
+            }
+        }
+        Ok((results, meta))
+    };
+    let mut volume_pass = Vec::new();
+    let ordinary: Vec<_> = if a.variant == "volume" {
+        if !a.sigma_s.is_finite() || a.sigma_s <= 0. {
+            return Err("Expected positive finite --sigma-s".into());
+        }
+        let mut base = read("camera", ["ordinary", "glints"])?.0;
+        s.extinction = a.sigma_s;
+        let medium = Medium::build(&s, doc, a)?;
+        volume_pass = vec![V::ZERO; w * h];
+        base.par_iter_mut()
+            .zip(volume_pass.par_iter_mut())
+            .enumerate()
+            .for_each(|(i, (pixel, glow))| {
+                if !medium.contains_pixel(i % w, i / w, w, h) {
+                    return;
+                }
+                let mut rng =
+                    StdRng::seed_from_u64(a.seed ^ (i as u64).wrapping_mul(0x9e3779b97f4a7c15));
+                *pixel = [V::ZERO; 2];
+                for _ in 0..a.spp {
+                    let uv = (U::new((i % w) as _, (i / w) as _) + pair(&mut rng))
+                        / U::new(w as _, h as _);
+                    let sample = s.shade(
+                        s.camera.eye,
+                        s.camera.ray(uv.x, uv.y),
+                        max_depth,
+                        Some(&medium),
+                    );
+                    for k in 0..2 {
+                        pixel[k] += sample[k] / a.spp as f64;
+                    }
+                    *glow += sample[2] / a.spp as f64;
+                }
+            });
+        base
+    } else if a.variant == "combine" {
+        read("camera", ["ordinary", "glints"])?.0
+    } else if a.variant == "caustics" {
+        vec![]
+    } else {
+        (0..w * h)
+            .into_par_iter()
+            .map(|i| {
+                let mut rng =
+                    StdRng::seed_from_u64(a.seed ^ (i as u64).wrapping_mul(0x9e3779b97f4a7c15));
+                let mut v = [V::ZERO; 2];
+                for _ in 0..a.spp {
+                    let uv = (U::new((i % w) as _, (i / w) as _) + pair(&mut rng))
+                        / U::new(w as _, h as _);
+                    let sample = s.shade(s.camera.eye, s.camera.ray(uv.x, uv.y), max_depth, None);
+                    for k in 0..2 {
+                        v[k] += sample[k] / a.spp as f64
+                    }
+                }
+                v
+            })
+            .collect()
+    };
+    let (caustics, solver) = match a.variant.as_str() {
+        "camera" => (vec![], Value::Null),
+        "combine" => {
+            let (pixels, meta) = read("caustics", ["single", "multi"])?;
+            (pixels, meta["solver"].clone())
+        }
+        "sms-layers" | "caustics" | "volume" => s.manifold(a, h, doc)?,
+        _ => (s.photons(a, h), Value::Null),
+    };
     let mut sum = vec![V::ZERO; w * h];
     let mut means = vec![];
     for (i, name) in ["ordinary", "glints", "single", "multi"].iter().enumerate() {
+        if i < 2 && a.variant == "caustics" {
+            continue;
+        }
+        if i == 2 && a.variant == "camera" {
+            break;
+        }
         let pixels: Vec<_> = if i < 2 { &ordinary } else { &caustics }
             .iter()
             .map(|a| a[i % 2])
@@ -537,7 +649,7 @@ pub fn render(a: &Args, doc: &Value, dir: &Path, path: &Path) -> Result<()> {
         for (p, v) in sum.iter_mut().zip(&pixels) {
             *p += v
         }
-        if a.variant == "layers" {
+        if a.variant != "beauty" {
             save(
                 &path.with_file_name(format!(
                     "{}-{name}",
@@ -549,8 +661,35 @@ pub fn render(a: &Args, doc: &Value, dir: &Path, path: &Path) -> Result<()> {
             )?
         }
     }
+    if !volume_pass.is_empty() {
+        means.push(
+            volume_pass
+                .iter()
+                .sum::<V>()
+                .to_array()
+                .map(|v| v / (w * h) as f64),
+        );
+        for (p, g) in sum.iter_mut().zip(&volume_pass) {
+            *p += *g;
+        }
+        save(
+            &a.out.join(format!("{}-volume-{}-scatter", a.scene, a.seed)),
+            w,
+            h,
+            &volume_pass,
+        )?;
+    }
     save(path, w, h, &sum)?;
-    let data = json!({"status":"partial","method":"direct and environment, rough glints, forward flux","scene":a.scene,"width":w,"height":h,"seed":a.seed,"threads":a.threads,"spp":a.spp,"rays_per_light":a.grid*a.grid,"triangles":s.f.len(),"seconds":start.elapsed().as_secs_f64(),"layer_means":means,"nonfinite":0});
+    let method = match a.variant.as_str() {
+        "volume" => "seeded SMS, rough glints and isotropic single scattering in the pedestal",
+        "camera" => "direct and environment, rough glints",
+        "caustics" => "seeded specular manifold solve",
+        "combine" | "sms-layers" => {
+            "direct and environment, rough glints, seeded specular manifold solve"
+        }
+        _ => "direct and environment, rough glints, forward flux",
+    };
+    let data = json!({"status":"partial","method":method,"sigma_s":s.extinction,"solver":solver,"variant":a.variant,"scene":a.scene,"width":w,"height":h,"seed":a.seed,"threads":a.threads,"spp":a.spp,"max_depth":max_depth,"rays_per_light":if a.variant=="camera"{0}else{a.grid*a.grid},"triangles":s.f.len(),"seconds":start.elapsed().as_secs_f64(),"layer_means":means,"nonfinite":0});
     fs::write(
         path.with_extension("json"),
         serde_json::to_string_pretty(&data)?,

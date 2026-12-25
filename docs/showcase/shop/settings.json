@@ -1,0 +1,171 @@
+{
+  "camera": {
+    "height": 1600,
+    "layer_means": [
+      [
+        0.08512682133396555,
+        0.08167851915569108,
+        0.0764667445767683
+      ],
+      [
+        0.0036678546956019397,
+        0.0036058210304694507,
+        0.0030537389783677517
+      ]
+    ],
+    "max_depth": 50,
+    "method": "Direct and environment lighting with approximate glints",
+    "nonfinite": 0,
+    "rays_per_light": 0,
+    "scene": "13_scene",
+    "seconds": 1799.728635,
+    "seed": 42,
+    "spp": 200,
+    "status": "partial",
+    "threads": 20,
+    "triangles": 173504,
+    "width": 1600
+  },
+  "caustics": {
+    "height": 1600,
+    "layer_means": [
+      [
+        0.0057143340778230915,
+        0.004377179903612476,
+        0.0019134779458770995
+      ],
+      [
+        0.004095549884468411,
+        0.004095549884468411,
+        0.010648429699618408
+      ]
+    ],
+    "max_depth": 50,
+    "method": "seeded specular manifold solve",
+    "nonfinite": 0,
+    "rays_per_light": 2359296,
+    "scene": "13_scene",
+    "seconds": 146.6562585,
+    "seed": 42,
+    "solver": [
+      {
+        "candidate_seeds": 0,
+        "light": 0,
+        "multi": false,
+        "unique_roots": 0
+      },
+      {
+        "candidate_seeds": 223233,
+        "light": 1,
+        "multi": false,
+        "unique_roots": 5606
+      },
+      {
+        "candidate_seeds": 238698,
+        "light": 2,
+        "multi": false,
+        "unique_roots": 27073
+      },
+      {
+        "candidate_seeds": 518418,
+        "light": 3,
+        "multi": false,
+        "unique_roots": 88088
+      },
+      {
+        "candidate_seeds": 744230,
+        "light": 4,
+        "multi": true,
+        "unique_roots": 172074
+      },
+      {
+        "candidate_seeds": 334122,
+        "light": 5,
+        "multi": false,
+        "unique_roots": 102120
+      }
+    ],
+    "spp": 200,
+    "status": "partial",
+    "threads": 12,
+    "triangles": 173504,
+    "variant": "caustics",
+    "width": 1600
+  },
+  "combine": {
+    "height": 1600,
+    "layer_means": [
+      [
+        0.08512682118152966,
+        0.08167851923541253,
+        0.07646674435072578
+      ],
+      [
+        0.0036678546944827846,
+        0.003605821030072765,
+        0.0030537389784229857
+      ],
+      [
+        0.005714334078656307,
+        0.004377179904452409,
+        0.0019134779457148437
+      ],
+      [
+        0.0040955498853631036,
+        0.0040955498853631036,
+        0.010648429698432427
+      ]
+    ],
+    "max_depth": 50,
+    "method": "direct and environment, rough glints, seeded specular manifold solve",
+    "nonfinite": 0,
+    "rays_per_light": 2359296,
+    "scene": "13_scene",
+    "seconds": 14.4799869,
+    "seed": 42,
+    "solver": [
+      {
+        "candidate_seeds": 0,
+        "light": 0,
+        "multi": false,
+        "unique_roots": 0
+      },
+      {
+        "candidate_seeds": 223233,
+        "light": 1,
+        "multi": false,
+        "unique_roots": 5606
+      },
+      {
+        "candidate_seeds": 238698,
+        "light": 2,
+        "multi": false,
+        "unique_roots": 27073
+      },
+      {
+        "candidate_seeds": 518418,
+        "light": 3,
+        "multi": false,
+        "unique_roots": 88088
+      },
+      {
+        "candidate_seeds": 744230,
+        "light": 4,
+        "multi": true,
+        "unique_roots": 172074
+      },
+      {
+        "candidate_seeds": 334122,
+        "light": 5,
+        "multi": false,
+        "unique_roots": 102120
+      }
+    ],
+    "spp": 200,
+    "status": "partial",
+    "threads": 20,
+    "triangles": 173504,
+    "variant": "combine",
+    "width": 1600
+  }
+}

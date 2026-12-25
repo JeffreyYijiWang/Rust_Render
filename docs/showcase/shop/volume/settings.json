@@ -1,0 +1,111 @@
+{
+  "camera": {
+    "height": 1600,
+    "layer_means": [
+      [
+        0.08512682133396555,
+        0.08167851915569108,
+        0.0764667445767683
+      ],
+      [
+        0.0036678546956019397,
+        0.0036058210304694507,
+        0.0030537389783677517
+      ]
+    ],
+    "max_depth": 50,
+    "method": "Direct and environment lighting with approximate glints",
+    "nonfinite": 0,
+    "rays_per_light": 0,
+    "scene": "13_scene",
+    "seconds": 1799.728635,
+    "seed": 42,
+    "spp": 200,
+    "status": "partial",
+    "threads": 20,
+    "triangles": 173504,
+    "width": 1600
+  },
+  "volume": {
+    "height": 1600,
+    "layer_means": [
+      [
+        0.08495356051342882,
+        0.08151042710123152,
+        0.07625885948305595
+      ],
+      [
+        0.0036670573129558974,
+        0.0036051921638337006,
+        0.003053485484638543
+      ],
+      [
+        0.0057143340778230915,
+        0.004377179903612476,
+        0.0019134779458770995
+      ],
+      [
+        0.0037611787908006086,
+        0.0037611787908006086,
+        0.009779064856081347
+      ],
+      [
+        0.0010804944317570875,
+        0.0010804275697684689,
+        0.0028087922296745936
+      ]
+    ],
+    "max_depth": 50,
+    "method": "seeded SMS, rough glints and isotropic single scattering in the pedestal",
+    "nonfinite": 0,
+    "rays_per_light": 2359296,
+    "scene": "13_scene",
+    "seconds": 254.9705183,
+    "seed": 42,
+    "sigma_s": 0.06,
+    "solver": [
+      {
+        "candidate_seeds": 0,
+        "light": 0,
+        "multi": false,
+        "unique_roots": 0
+      },
+      {
+        "candidate_seeds": 223233,
+        "light": 1,
+        "multi": false,
+        "unique_roots": 5606
+      },
+      {
+        "candidate_seeds": 238698,
+        "light": 2,
+        "multi": false,
+        "unique_roots": 27073
+      },
+      {
+        "candidate_seeds": 518418,
+        "light": 3,
+        "multi": false,
+        "unique_roots": 88088
+      },
+      {
+        "candidate_seeds": 744230,
+        "light": 4,
+        "multi": true,
+        "unique_roots": 172074
+      },
+      {
+        "candidate_seeds": 334122,
+        "light": 5,
+        "multi": false,
+        "unique_roots": 102120
+      }
+    ],
+    "spp": 200,
+    "status": "partial",
+    "threads": 20,
+    "triangles": 173504,
+    "variant": "volume",
+    "width": 1600
+  }
+}

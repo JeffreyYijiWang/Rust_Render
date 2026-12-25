@@ -1,5 +1,7 @@
 # Specular manifold sampling studies
 
+The [1600 × 1600 shop study](shop-sms.md) adds a separate manifold solve and a comparison with light scattering inside the pedestal. The original wide gallery below retains its forward-traced caustics.
+
 ## Which program made each image?
 
 The Rust executable built from [examples/sms_figures.rs](../examples/sms_figures.rs) renders every scene in this gallery. It uses the project's optics, geometry and normal-map code with specialized CPU routines for the figures. The authors' Mitsuba XML files supply scene definitions. The importer converts those files into JSON. Neither the renderer nor the publishing scripts invoke Mitsuba. The original scene assets include third-party geometry, textures and an HDR panorama.

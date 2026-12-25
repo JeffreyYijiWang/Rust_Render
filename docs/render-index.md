@@ -3,6 +3,17 @@
 The README highlights final frames. This index also includes components, low-sample runs, validation plots and reference images. Files marked reference or comparison can contain external source imagery.
 
 
+## Shop window · 1600 × 1600
+
+| Layer | Clear glass | Scattering glass |
+|---|---|---|
+| Combined | [PNG](showcase/shop/beauty.png) | [PNG](showcase/shop/volume/beauty.png) |
+| Ordinary lighting | [PNG](showcase/shop/ordinary.png) | [PNG](showcase/shop/volume/ordinary.png) |
+| Glints | [PNG](showcase/shop/glints.png) | [PNG](showcase/shop/volume/glints.png) |
+| Single reflection | [PNG](showcase/shop/single.png) | [PNG](showcase/shop/volume/single.png) |
+| Double refraction | [PNG](showcase/shop/multi.png) | [PNG](showcase/shop/volume/multi.png) |
+| Inside the pedestal | — | [PNG](showcase/shop/volume/scatter.png) |
+
 ## benchmarks/disney
 
 - [after](../benchmarks/disney/after.png) Â· 320 Ã— 320

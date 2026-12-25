@@ -29,6 +29,15 @@ struct Args {
     variant: String,
     #[arg(long, default_value_t = 96)]
     width: usize,
+    /// Shop only. Preserve horizontal coverage and adjust vertical field of view.
+    #[arg(long)]
+    height: Option<usize>,
+    /// Shop camera path limit.
+    #[arg(long)]
+    max_depth: Option<usize>,
+    /// Figure 13 volume variant, scattering coefficient per scene unit.
+    #[arg(long, default_value_t = 0.06)]
+    sigma_s: f64,
     #[arg(long, default_value_t = 4)]
     spp: usize,
     #[arg(long, default_value_t = 42)]
@@ -421,9 +430,15 @@ fn main() -> Result<()> {
         || !args
             .scene
             .chars()
-            .all(|c| c.is_ascii_alphanumeric() || matches!(c,'_'|'-'))
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-'))
     {
         return Err("Expected positive thread count and fixture identifier".into());
+    }
+    if args.height.is_some_and(|h| !(8..=4096).contains(&h))
+        || args.max_depth.is_some_and(|n| !(1..=1024).contains(&n))
+        || (!args.scene.starts_with("13_") && (args.height.is_some() || args.max_depth.is_some()))
+    {
+        return Err("Shop only: height 8..4096, max-depth 1..1024".into());
     }
     let study = Path::new("scenes/studies").join(format!("{}.json", args.scene));
     if study.is_file() {
