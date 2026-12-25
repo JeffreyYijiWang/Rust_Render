@@ -1,5 +1,202 @@
 # Rust Ray Tracer
 
+A Rust path tracer with JSON scenes, CPU tile scheduling, wgpu compute, Vulkan ray tracing and an interactive progressive viewer.
+
+[Final renders](#final-renders) · [Live preview](#live-preview) · [Performance](#measured-speedup) · [Architecture](#renderer-states) · [Build and run](#offline-and-interactive-rendering) · [Full render index](docs/render-index.md)
+
+[![Glass Lab with matched sphere caustics](benchmarks/glasslab-sms/site/matched-denoised.png)](benchmarks/glasslab-sms/site/matched-denoised.png)
+
+## Final renders
+
+Choose a thumbnail to open the full PNG. For interactive comparisons, open the linked HTML files from a local checkout. The [image index](docs/render-index.md) also lists diagnostic passes, references and convergence tests.
+
+### Glass and light
+
+| | | |
+|---|---|---|
+|[![Glass Lab](docs/showcase/thumbs/optical-site-glasslab-denoised.jpg)](benchmarks/optical/site/glasslab-denoised.png)<br>Glass Lab|[![Bicycle](docs/showcase/thumbs/optical-site-bicycle-denoised.jpg)](benchmarks/optical/site/bicycle-denoised.png)<br>Bicycle|[![Glass Lab, unfiltered](docs/showcase/thumbs/optical-site-glasslab-raw.jpg)](benchmarks/optical/site/glasslab-raw.png)<br>Glass Lab, unfiltered|
+
+### Glass Lab comparison
+
+| | | |
+|---|---|---|
+|[![Path tracing](docs/showcase/thumbs/glasslab-sms-site-pt-denoised.jpg)](benchmarks/glasslab-sms/site/pt-denoised.png)<br>Path tracing|[![Matched SMS](docs/showcase/thumbs/glasslab-sms-site-matched-denoised.jpg)](benchmarks/glasslab-sms/site/matched-denoised.png)<br>Matched SMS|[![Unclamped SMS](docs/showcase/thumbs/glasslab-sms-site-full-denoised.jpg)](benchmarks/glasslab-sms/site/full-denoised.png)<br>Unclamped SMS|
+
+[Compare the raw and denoised frames](benchmarks/glasslab-sms/site/index.html) · [Bicycle without denoising](benchmarks/optical/site/bicycle-raw.png) · [Method](docs/glasslab-sms.md)
+
+SMS handles the tabletop caustics through four glass balls. The matched version retains the original light limit. Unclamping also changes the brightness.
+
+### Portraits and interiors
+
+| | | |
+|---|---|---|
+|[![Ajax](docs/showcase/thumbs/rooms-site-ajax.jpg)](benchmarks/rooms/site/ajax.png)<br>Ajax|[![Dragon](docs/showcase/thumbs/rooms-site-dragon.jpg)](benchmarks/rooms/site/dragon.png)<br>Dragon|[![Veach room](docs/showcase/thumbs/rooms-site-veach-bidir.jpg)](benchmarks/rooms/site/veach-bidir.png)<br>Veach room|
+|[![Water caustic](docs/showcase/thumbs/rooms-site-water-caustic.jpg)](benchmarks/rooms/site/water-caustic.png)<br>Water caustic|||
+
+[Reference slider](benchmarks/rooms/site/index.html) · [Scene details](docs/rooms.md). Both interiors use 50 camera samples per pixel and forward photon tracing.
+
+### Surface studies
+
+| | | |
+|---|---|---|
+|[![Teapot](docs/showcase/thumbs/studies-site-teapot.jpg)](benchmarks/studies/site/teapot.png)<br>Teapot|[![Material test ball](docs/showcase/thumbs/studies-site-testball.jpg)](benchmarks/studies/site/testball.png)<br>Material test ball|[![Shoes](docs/showcase/thumbs/studies-site-shoes.jpg)](benchmarks/studies/site/shoes.png)<br>Shoes|
+|[![Slab](docs/showcase/thumbs/studies-site-slab.jpg)](benchmarks/studies/site/slab.png)<br>Slab|[![Curved surface](docs/showcase/thumbs/studies-site-curved.jpg)](benchmarks/studies/site/curved.png)<br>Curved surface|[![Water](docs/showcase/thumbs/studies-site-water.jpg)](benchmarks/studies/site/water.png)<br>Water|
+|[![Kettle](docs/showcase/thumbs/studies-site-kettle.jpg)](benchmarks/studies/site/kettle.png)<br>Kettle|||
+
+[Study settings and asset import](docs/surface-studies.md) · [Local gallery](benchmarks/studies/site/index.html)
+
+### Specular paths and glints
+
+| | | |
+|---|---|---|
+|[![Gaussian glass, forward tracing](docs/showcase/thumbs/sms_figures-site-rust-6_sphere_sms-web-42.jpg)](benchmarks/sms_figures/site/rust-6_sphere_sms-web-42.png)<br>Gaussian glass, forward tracing|[![Smooth glass, angle SMS](docs/showcase/thumbs/sms_figures-site-rust-8_sphere-angle-42.jpg)](benchmarks/sms_figures/site/rust-8_sphere-angle-42.png)<br>Smooth glass, angle SMS|[![Half-vector control](docs/showcase/thumbs/sms_figures-site-rust-8_sphere-half-42.jpg)](benchmarks/sms_figures/site/rust-8_sphere-half-42.png)<br>Half-vector control|
+|[![Gold, forward tracing](docs/showcase/thumbs/sms_figures-site-rust-9_plane-web-42.jpg)](benchmarks/sms_figures/site/rust-9_plane-web-42.png)<br>Gold, forward tracing|[![Wave glass, forward tracing](docs/showcase/thumbs/sms_figures-site-rust-9_sphere-web-42.jpg)](benchmarks/sms_figures/site/rust-9_sphere-web-42.png)<br>Wave glass, forward tracing|[![Shop window, layered approximation](docs/showcase/thumbs/sms_figures-site-rust-13_scene-layers-42.jpg)](benchmarks/sms_figures/site/rust-13_scene-layers-42.png)<br>Shop window, layered approximation|
+
+### Ring and transport
+
+| | | |
+|---|---|---|
+|[![Ring caustic](docs/showcase/thumbs/benchmarks-ring-ring.jpg)](benchmarks/ring/ring.png)<br>Ring caustic|[![Stationary paths](docs/showcase/thumbs/benchmarks-ring-paths.jpg)](benchmarks/ring/paths.png)<br>Stationary paths|[![Solver basins](docs/showcase/thumbs/benchmarks-ring-basins.jpg)](benchmarks/ring/basins.png)<br>Solver basins|
+
+[Figure methods](docs/sms-figures.md) · [Ring experiment](docs/sms-ring.md) · [Paper comparison](benchmarks/ring/comparison.png)
+
+### Measured and analytic materials
+
+| | | |
+|---|---|---|
+|[![MERL 100 spheres](docs/showcase/thumbs/disney-merl-merl-spheres.jpg)](benchmarks/disney/merl/merl-spheres.png)<br>MERL 100 spheres|[![MERL 100 slices](docs/showcase/thumbs/disney-merl-merl-slices.jpg)](benchmarks/disney/merl/merl-slices.png)<br>MERL 100 slices|[![Disney in outdoor light](docs/showcase/thumbs/disney-merl-disney.jpg)](benchmarks/disney/merl/disney.png)<br>Disney in outdoor light|
+|[![Fabric spheres](docs/showcase/thumbs/disney-merl-fabric-spheres.jpg)](benchmarks/disney/merl/fabric-spheres.png)<br>Fabric spheres|[![Fabric slices](docs/showcase/thumbs/disney-merl-fabric-slices.jpg)](benchmarks/disney/merl/fabric-slices.png)<br>Fabric slices|[![Roughness sweep](docs/showcase/thumbs/disney-merl-roughness-total.jpg)](benchmarks/disney/merl/roughness-total.png)<br>Roughness sweep|
+
+### Shading controls
+
+| | | |
+|---|---|---|
+|[![Disney parameter grid](docs/showcase/thumbs/images-brdf-disney_grid_1600.jpg)](benchmarks/images/brdf/disney_grid_1600.png)<br>Disney parameter grid|[![Sheen and tint](docs/showcase/thumbs/images-brdf-sheen_study.jpg)](benchmarks/images/brdf/sheen_study.png)<br>Sheen and tint|[![Material comparison](docs/showcase/thumbs/images-brdf-comparison.jpg)](benchmarks/images/brdf/comparison.png)<br>Material comparison|
+|[![Anisotropy](docs/showcase/thumbs/images-brdf-anisotropic_grid.jpg)](benchmarks/images/brdf/anisotropic_grid.png)<br>Anisotropy|[![Clearcoat](docs/showcase/thumbs/images-brdf-clearcoat_grid.jpg)](benchmarks/images/brdf/clearcoat_grid.png)<br>Clearcoat|[![Fresnel](docs/showcase/thumbs/images-brdf-fresnel_grid.jpg)](benchmarks/images/brdf/fresnel_grid.png)<br>Fresnel|
+|[![Metallicity](docs/showcase/thumbs/images-brdf-metallic_grid.jpg)](benchmarks/images/brdf/metallic_grid.png)<br>Metallicity|[![Roughness](docs/showcase/thumbs/images-brdf-roughness_grid.jpg)](benchmarks/images/brdf/roughness_grid.png)<br>Roughness|[![Local subsurface](docs/showcase/thumbs/images-brdf-subsurface_grid.jpg)](benchmarks/images/brdf/subsurface_grid.png)<br>Local subsurface|
+|[![Transmission](docs/showcase/thumbs/images-brdf-transmission_grid.jpg)](benchmarks/images/brdf/transmission_grid.png)<br>Transmission|[![Volume scattering](docs/showcase/thumbs/images-brdf-volume_scattering.jpg)](benchmarks/images/brdf/volume_scattering.png)<br>Volume scattering|[![Parameter maps](docs/showcase/thumbs/images-brdf-mapped.jpg)](benchmarks/images/brdf/mapped.png)<br>Parameter maps|
+
+### Lighting and optics
+
+| | | |
+|---|---|---|
+|[![Diffusion and focus](docs/showcase/thumbs/benchmarks-transport-portrait.jpg)](benchmarks/transport/portrait.png)<br>Diffusion and focus|[![Studio lighting](docs/showcase/thumbs/benchmarks-transport-studio.jpg)](benchmarks/transport/studio.png)<br>Studio lighting|[![Glints](docs/showcase/thumbs/benchmarks-transport-glints-128.jpg)](benchmarks/transport/glints-128.png)<br>Glints|
+
+### Book scenes and PPM conversions
+
+| | | |
+|---|---|---|
+|[![Final, 500 spp](docs/showcase/thumbs/docs-showcase-final.jpg)](docs/showcase/final.png)<br>Final, 500 spp|[![Final preview](docs/showcase/thumbs/docs-showcase-final_preview.jpg)](docs/showcase/final_preview.png)<br>Final preview|[![Next Week preview](docs/showcase/thumbs/docs-showcase-final_scene_preview.jpg)](docs/showcase/final_scene_preview.png)<br>Next Week preview|
+|[![Glass](docs/showcase/thumbs/docs-showcase-glass.jpg)](docs/showcase/glass.png)<br>Glass|[![Original image](docs/showcase/thumbs/docs-showcase-image.jpg)](docs/showcase/image.png)<br>Original image||
+
+The four nonempty root PPMs were copied losslessly to PNG. The empty file `FINAL.ppm` had no pixels to recover. [Final](docs/showcase/final.png) is a fresh Vulkan pipeline render of [final.json](scenes/final.json) at 1200 × 675 and depth 50.
+
+## Live preview
+
+[![Center-out progressive rendering in the material lab](docs/showcase/preview-small.gif)](docs/showcase/preview.gif)
+
+[Full 1600 × 1600 GIF](docs/showcase/preview.gif) · [Frame timings](docs/showcase/frames.csv) · [Recorder source](examples/record_preview.rs)
+
+The 30-second loop follows 45 frame updates from the CPU preview engine. Center-out tiles fill the view, then increasing batches refine the material gallery to 32 spp at depth 10. The readout reports capture time including PNG writes and mean samples across the frame. Playback compresses 116 seconds and holds the last frame for three seconds. The recorder runs headlessly and captures the framebuffer before window presentation. It adds the labels during GIF encoding.
+
+### Try the viewer
+
+~~~powershell
+cargo run --release --features preview,gpu,vulkan -- scenes/transport.json --interactive --backend hybrid --watch --samples 256 --output snapshot.png
+~~~
+
+| Try this | What to watch |
+|---|---|
+| Move with WASD, right-drag, then stop | The moving view uses reduced resolution and depth. Refinement resumes after 200 ms by default. |
+| Alt + left drag, wheel, Home | Orbit the target, change movement speed, then restore the original camera. |
+| Use brackets, comma and period | Adjust defocus and focus distance. Try [the lens scene](scenes/depth_of_field.json). |
+| Press B, N, H, J or M | Switch between the original integrator, normals, albedo, depth and power MIS. |
+| Press T, G, Z, X or I | Change tone mapping, display transfer, exposure or invalid-color highlighting. |
+| Press 1 through 6 | Select sequential, Rayon, Crossbeam, hybrid CPU, wgpu or Vulkan on supported hardware. |
+| Press Space, R, P or Tab | Pause, restart accumulation, save the current image or toggle statistics. |
+| Edit the JSON and save, or press L | Reload the scene. A failed reload keeps the last valid scene. |
+| Ctrl + click a sphere in [the material gallery](scenes/brdf/material_gallery.json), then C, Y and Page Up | Duplicate the selected material, choose a property and increase it. V applies a preset and O saves an edited scene. |
+
+![Transport scene and preview buffers](docs/showcase/viewer.png)
+
+In the sample-count view, lighter pixels received more samples. The variation view displays the standard deviation of sampled luminance. Reproduce these CPU views with `--adaptive --min-samples 4 --debug-view samples` or `--debug-view variance`.
+
+![Tone mapping and exposure examples](docs/showcase/display.png)
+
+![Lens, texture, light, medium and glass examples](docs/showcase/scenes.png)
+
+[Controls](docs/camera-controls.md) · [Checkpoints and resume](docs/progressive-rendering.md) · [Adaptive sampling](docs/adaptive-sampling.md) · [Camera, HDR lighting and diffusion](docs/lighting-sss-camera.md)
+
+### Record a scene
+
+Use a new capture directory for each run. The Python tools use Pillow 10.1 or later and Matplotlib for charts. The standard renderer needs neither Python package.
+
+~~~powershell
+cargo run --release --example record_preview -- scenes/brdf/material_gallery.json --width 1600 --height 1600 --backend hybrid --tile-order center-out --increasing --batch-size 16 --samples 32 --depth 10 --output target/film
+python tools/preview_gif.py target/film target/film.gif --title "MATERIAL LAB"
+python tools/preview_gif.py target/film target/thumbnail.gif 480 --title "MATERIAL LAB"
+cargo build --release --bin Render
+python tools/feature_plates.py target/release/Render.exe
+~~~
+
+## Measured speedup
+
+![Render time and relative speed across seven backends](docs/showcase/speed.png)
+
+| Backend | Median seconds | Range in seconds | Speedup |
+|---|---:|---:|---:|
+| Sequential | 10.817 | 10.740–11.644 | 1.00× |
+| Rayon | 1.894 | 1.875–1.913 | 5.71× |
+| Crossbeam | 2.200 | 2.010–2.249 | 4.92× |
+| Hybrid CPU | 2.146 | 1.859–2.245 | 5.04× |
+| wgpu compute | 2.080 | 2.003–2.085 | 5.20× |
+| Vulkan query | 1.332 | 1.231–1.460 | 8.12× |
+| Vulkan pipeline | 1.416 | 1.277–1.531 | 7.64× |
+
+[Raw timings](docs/showcase/speed.csv) · [Benchmark script](tools/render_diagnostics.py) · [Scene](scenes/transport.json)
+
+The fastest median came from Vulkan queries. The Vulkan ranges overlap. Rayon had the lowest CPU median. Results apply to this workload on Windows with a Core i9-13900H, 20 logical workers and an RTX 4070 Laptop GPU. Hybrid uses Rayon workers with a Crossbeam results channel.
+
+Each release backend ran once for warm-up and three times for measurement in alternating order. Each process traced 3,145,728 primary samples at 384 × 256, 32 spp, depth 12, MIS and seed 42. Speedup divides sequential median execution time by backend median execution time. This compares current implementations on one revision. Device setup, shader preparation, dispatch and readback count toward execution time. JSON loading, CPU world construction and PNG encoding are outside that timer. Device dispatch alone is recorded separately in the CSV. Interactive frame rates can differ because the viewer can reuse device resources.
+
+~~~powershell
+cargo build --release --features gpu,preview,vulkan --bin Render
+python tools/render_diagnostics.py target/release/Render.exe
+python tools/render_diagnostics.py --plot
+~~~
+
+## Renderer states
+
+[Architecture and data flow](docs/architecture.md) · [Scene loader](src/parser.rs) · [Offline dispatch](src/dispatch.rs) · [Viewer coordinator](src/viewer.rs)
+
+```mermaid
+stateDiagram-v2
+    [*] --> Load
+    Load --> Offline : scene and output
+    Load --> Viewer : interactive
+    Load --> Benchmark : benchmark flags
+    Benchmark --> [*] : report
+    Offline --> Save : target reached
+    Save --> [*]
+    state Viewer {
+        [*] --> Refining
+        Refining --> Refining : accumulate next batch
+        Refining --> Ready : sample target reached
+        Refining --> Paused : Space
+        Paused --> Refining : Space
+        Ready --> Motion : camera input
+        Refining --> Motion : camera input
+        Motion --> Motion : reduced resolution and depth
+        Motion --> Refining : idle threshold
+        Ready --> Restart : edit or reset
+        Refining --> Restart : backend or scene change
+        Restart --> Refining : discard stale frames
+    }
+    Viewer --> [*] : close
+```
+
+The viewer assigns each camera or scene revision an epoch. A worker publishes only frames matching the active epoch. Exposure adjustments reuse the accumulated image. Saving a snapshot leaves the viewer open.
+
 ## Material lab
 
 ![Studio material gallery at 512 samples per pixel](benchmarks/images/brdf/gallery-compute.png)

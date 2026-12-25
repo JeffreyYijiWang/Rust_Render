@@ -1,5 +1,35 @@
 # From JSON to pixels
 
+```mermaid
+flowchart TD
+    CLI["Render CLI · main.rs"] --> Parse["parser.rs · JSON and CLI overrides"]
+    Parse --> Scene["Scene · camera, world, lights, materials"]
+    Scene --> Offline["dispatch.rs · offline"]
+    Scene --> Viewer["viewer.rs · coordinator"]
+    Scene --> Compare["compare.rs · benchmark"]
+    Compare --> Offline
+    Offline --> CPU["renderer.rs · CPU tiles"]
+    Offline --> Pack["packed.rs · device buffers"]
+    Viewer --> CPU
+    Viewer --> Pack
+    CPU --> Path["integrator.rs · CPU path sampling"]
+    Path --> Film["Linear accumulation"]
+    Pack --> Compute["wgpu · trace.wgsl"]
+    Pack --> RT["Vulkan · ray queries or RT pipeline"]
+    Compute --> Film
+    RT --> Film
+    Film --> Output["output.rs · PNG or PPM"]
+    Film --> Display["Exposure, tone map, transfer function"]
+    Display --> Window["Pixels or minifb"]
+    Window -->|Camera or scene edits| Viewer
+    CPU -->|Preview callback| Recorder["record_preview · frame PNGs and CSV"]
+    Recorder --> GIF["preview_gif.py · time-lapse"]
+```
+
+Sequential, Rayon, Crossbeam and hybrid all use the CPU tile engine. Hybrid combines a Rayon pool with a bounded results channel. Device backends run their own shaders. Offline `auto` tries Vulkan, wgpu and then Rayon. Nonprogressive CPU PPM output can stream bands without keeping a whole image in memory.
+
+The [mesh and optics studies](../examples/sms_figures.rs) have a separate example entry point. Their imported scene presets, custom integrators and EXR publishing steps sit outside this CLI diagram. [Glass Lab](glasslab-sms.md) combines GPU path tracing with a CPU manifold solve for selected paths.
+
 The Render executable parses arguments, installs cancellation and selects rendering, benchmarking or viewing. The render library owns scene loading and transport so tests and applications can call it without invoking the CLI.
 
 1. [Parse](../src/parser.rs) camera, named resources, object descriptions and renderer settings. CLI overrides apply before building geometry.
